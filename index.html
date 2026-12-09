@@ -154,32 +154,133 @@ footer{padding:26px 0 40px;color:var(--ink-3);font-size:14px;display:flex;flex-w
   .cta .btn{width:100%;justify-content:center;text-align:center}
 }
 @media (min-width:960px){h1 em{white-space:nowrap}h1{font-size:clamp(34px,4.1vw,58px)}}
-/* Табы-переключатели ниш в блоке «Работы» (добавка к шаблону витрины). */
-.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:-12px 0 32px}
-.tab{
-  appearance:none;border:1px solid var(--line);background:var(--paper);color:var(--ink-2);
-  font:600 14px/1 var(--body);padding:13px 18px;border-radius:999px;cursor:pointer;
-  display:inline-flex;align-items:center;justify-content:center;gap:9px;text-align:center;
-  transition:background .2s ease,color .2s ease,border-color .2s ease,transform .12s ease,box-shadow .2s ease;
+/* Галерея работ в духе шаблона VS-44: список слева, один кадр справа.
+   Табы ниш + мокап сайта + описание и ссылка. Цвета – переменные витрины. */
+
+#cases { display: none; }
+
+/* ── Табы ниш ─────────────────────────────────────────────────── */
+.tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: -12px 0 30px; }
+.tab {
+  appearance: none; border: 1px solid var(--line); background: var(--paper); color: var(--ink-2);
+  font: 600 13px/1.2 var(--body); padding: 12px 15px; border-radius: 999px; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+  text-align: center; hyphens: none;
+  transition: background .2s ease, color .2s ease, border-color .2s ease, transform .12s ease, box-shadow .2s ease;
 }
-.tab .n{
-  font:600 11px/1 var(--display);letter-spacing:.02em;min-width:22px;padding:4px 0;
-  border-radius:999px;background:var(--soft);color:var(--ink-2);transition:background .2s,color .2s;
+.tab .n {
+  font: 600 11px/1 var(--display); min-width: 22px; padding: 4px 0; border-radius: 999px;
+  background: var(--soft); color: var(--ink-2); transition: background .2s, color .2s;
 }
-.tab:hover{background:var(--soft);color:var(--ink);border-color:var(--soft)}
-.tab:active{transform:translateY(1px)}
-.tab[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:0 12px 24px -16px var(--accent)}
-.tab[aria-pressed="true"] .n{background:rgba(255,255,255,.18);color:#fff}
-.tab:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
-.case[hidden]{display:none}
-.case.in{animation:caseIn .45s cubic-bezier(.2,.8,.2,1) both}
-@keyframes caseIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){.case.in{animation:none}}
-@media (max-width:700px){
-  .tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:-8px 0 26px}
-  .tab{width:100%;padding:13px 8px;font-size:12.5px;gap:6px}
-  .tab .n{min-width:20px;font-size:10.5px;padding:3px 0}
-  .tab[data-filter="all"]{grid-column:1/-1;font-size:13.5px}
+.tab:hover { background: var(--soft); color: var(--ink); border-color: var(--soft); }
+.tab:active { transform: translateY(1px); }
+.tab[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; box-shadow: 0 12px 24px -16px var(--accent); }
+.tab[aria-pressed="true"] .n { background: rgba(255, 255, 255, .18); color: #fff; }
+.tab:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+/* ── Галерея ──────────────────────────────────────────────────── */
+.gal {
+  display: grid; grid-template-columns: minmax(270px, 36%) 1fr;
+  gap: clamp(18px, 2.6vw, 40px); align-items: center;
+  padding: clamp(16px, 2.4vw, 30px);
+  border: 1px solid var(--line); border-radius: var(--r); background: #fff;
+}
+.gal[hidden] { display: none; }
+.gal.in { animation: galIn .5s cubic-bezier(.2, .8, .2, 1) both; }
+@keyframes galIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+
+/* список */
+.gal__list { display: flex; flex-direction: column; justify-content: center; min-width: 0; }
+.gal__label {
+  display: flex; justify-content: space-between; gap: 12px; margin-bottom: 14px;
+  font: 600 11px/1.2 var(--display); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3);
+}
+.gal__row {
+  appearance: none; display: grid; grid-template-columns: auto 1fr; column-gap: 12px; align-items: baseline;
+  width: 100%; padding: 12px 0; border: 0; border-bottom: 1px solid var(--line);
+  background: none; text-align: left; color: var(--ink-3); cursor: pointer;
+  transition: color .3s ease, padding .4s cubic-bezier(.2, .7, .2, 1);
+}
+.gal__row:first-of-type { border-top: 1px solid var(--line); }
+.gal__row[aria-current="true"] { color: var(--ink); padding-left: 12px; }
+.gal__row:hover { color: var(--ink-2); }
+.gal__row[aria-current="true"]:hover { color: var(--ink); }
+.gal__row:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; border-radius: 6px; }
+.gal__num { font: 600 11px/1 var(--display); letter-spacing: .08em; color: var(--ink-3); }
+.gal__name {
+  font: 600 clamp(16px, 1.6vw, 21px)/1.18 var(--display); letter-spacing: -.01em;
+  hyphens: none; overflow-wrap: normal;
+}
+.gal__more { grid-column: 2; display: grid; grid-template-rows: 0fr; transition: grid-template-rows .4s cubic-bezier(.2, .7, .2, 1); }
+.gal__row[aria-current="true"] .gal__more { grid-template-rows: 1fr; }
+.gal__more > span {
+  overflow: hidden; padding-top: 4px; font: 400 13.5px/1.45 var(--body); color: var(--ink-2); hyphens: none;
+}
+
+/* кадр */
+.gal__stage { display: grid; gap: 14px; min-width: 0; align-content: start; }
+.gal__frame {
+  border-radius: 14px; overflow: hidden; background: #fff;
+  box-shadow: 0 30px 50px -34px rgba(20, 21, 26, .5), 0 0 0 1px var(--line);
+}
+.gal__bar { display: flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px; background: #F3F4F7; }
+.gal__bar i { width: 9px; height: 9px; border-radius: 50%; background: #D8DAE1; }
+.gal__bar span {
+  margin-left: 8px; font: 400 11px/1 var(--body); color: var(--ink-3);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.gal__pane { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: #F3F4F7; }
+.gal__shot {
+  position: absolute; inset: 0; display: block; width: 100%; height: 100%;
+  max-width: none; object-fit: cover; object-position: top center;
+  visibility: hidden; transform: scale(1.05);
+}
+.gal__shot[data-l="on"] {
+  visibility: visible; z-index: 2; clip-path: inset(0); transform: none;
+  transition: clip-path .8s cubic-bezier(.7, 0, .2, 1), transform 1.2s cubic-bezier(.2, .7, .2, 1);
+}
+.gal__shot[data-l="was"] { visibility: visible; z-index: 1; transform: none; }
+.gal__shot[data-l="after"] { clip-path: inset(0 0 0 100%); }
+.gal__shot[data-l="before"] { clip-path: inset(0 100% 0 0); }
+
+/* описание и ссылка */
+.gal__meta { display: grid; gap: 8px; padding: 0 2px; }
+.gal__note { margin: 0; font: 400 15px/1.5 var(--body); color: var(--ink-2); min-height: 3em; }
+.gal__open {
+  display: inline-flex; align-items: center; gap: 8px; width: fit-content;
+  font: 600 15px/1 var(--body); color: var(--accent); text-decoration: none;
+  padding: 4px 0; border-radius: 4px;
+}
+.gal__open:hover { text-decoration: underline; }
+.gal__open:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.gal__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+@media (prefers-reduced-motion: reduce) {
+  .gal.in { animation: none; }
+  .gal__shot, .gal__row, .gal__more { transition: none !important; }
+}
+
+/* ── Телефон ──────────────────────────────────────────────────── */
+@media (max-width: 900px) {
+  .gal { grid-template-columns: 1fr; gap: 16px; padding: 14px; align-items: start; }
+  .gal__stage { order: 1; }
+  .gal__list { order: 2; }
+  .gal__label { margin-bottom: 10px; }
+  .gal__row { padding: 11px 0; }
+  .gal__name { font-size: 17px; }
+  .gal__note { font-size: 14.5px; min-height: 0; }
+  .gal__pane { aspect-ratio: 16 / 11; }
+}
+
+@media (max-width: 700px) {
+  .tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: -8px 0 24px; }
+  .tab { width: 100%; min-height: 56px; padding: 11px 10px; font-size: 12.5px; gap: 6px; }
+  .tab .n { min-width: 20px; font-size: 10.5px; padding: 3px 0; }
+}
+
+@media (max-width: 380px) {
+  .gal__bar { height: 28px; }
+  .gal__bar span { font-size: 10px; }
 }
 
 </style>
@@ -233,7 +334,8 @@ h1,h2{color:var(--deep)}
 
   <section class="block" id="works">
     <div class="block-head reveal"><div><div class="eyebrow">Работы</div><h2>Сайты, которые я сделала</h2></div><p id="worksNote"></p></div>
-    <div class="tabs" id="tabs" role="group" aria-label="Фильтр работ по нишам" hidden></div>
+    <div class="tabs" id="tabs" role="group" aria-label="Ниши работ" hidden></div>
+    <div id="gallery" hidden></div>
     <div id="cases"></div>
   </section>
 
@@ -266,7 +368,7 @@ h1,h2{color:var(--deep)}
 <footer class="wrap"><span id="foot"></span><span></span><span>Сайт собран с DeepSeek Harness</span></footer>
 <div class="toast" id="toast" role="status"></div>
 
-<script id="data" type="application/json">{"name":"Снежанна Киселева","city":"","cityIn":"","photo":"","palette":"Б","messengers":{"telegram":"SnejannaAstakhova","whatsapp":"","max":"https://max.ru/u/f9LHodD0cOIXhDqIVTOgobcQ0hez2IxxDNEVsLofWh38yjNFlXOq3e8I9XE","vk":"https://vk.ru/club235809022"},"message":"Здравствуйте! Хочу заказать сайт. Посмотрел ваши работы на витрине – расскажите, как начать?","services":[{"title":"Лендинг","desc":"Одностраничный сайт под ваш бизнес: структура, тексты, дизайн, адаптив от телефона до компьютера.","price":"от 10 000 ₽"},{"title":"Перенос на Тильду или другой хостинг","desc":"Перенесу готовый сайт на ваш домен или в Тильду, подключу формы заявок.","price":"3 000 ₽"},{"title":"Сопровождение","desc":"Правки и обновления по вашим словам: новые блоки, цены, фото, тексты.","price":"5 000 ₽/мес"}],"cases":[{"title":"Flystudio","niche":"Студия фитнеса и растяжки","city":"Махачкала","url":"https://svetlana351-ship-it.github.io/flystudio/","folder":"flystudio-vs45-prod","kind":"demo","about":"Сайт женской студии фитнеса и растяжки: направления, расписание, абонементы и запись.","desktop":"assets/case-svetlana351-ship-it-github-io-flystudio-desktop.webp","mobile":"assets/case-svetlana351-ship-it-github-io-flystudio-mobile.webp","group":"fitnes"},{"title":"Universal","niche":"Тренажёрный зал и единоборства","city":"","url":"https://svetlana351-ship-it.github.io/universal/","folder":"universal-vs45-prod","kind":"demo","about":"Сайт тренажёрного зала с секциями единоборств: залы, тренеры, форматы и пробное занятие.","desktop":"assets/case-svetlana351-ship-it-github-io-universal-desktop.webp","mobile":"assets/case-svetlana351-ship-it-github-io-universal-mobile.webp","group":"fitnes"},{"title":"ДоброСтрой","niche":"Строительство домов и бань","city":"Курган","url":"https://svetlana351-ship-it.github.io/dobrostroy/","folder":"ohota/dobrostroy-108031427017-demo","kind":"demo","about":"Сайт строителей домов и бань: проекты, этапы работ, цены и расчёт.","desktop":"assets/case-svetlana351-ship-it-github-io-dobrostroy-desktop.webp","mobile":"assets/case-svetlana351-ship-it-github-io-dobrostroy-mobile.webp","group":"stroitelstvo"},{"title":"Гармония","niche":"Дома из арболита","city":"Курган","url":"https://svetlana351-ship-it.github.io/garmonia/","folder":"ohota/garmoniya-203398082060-demo","kind":"demo","about":"Сайт домов из арболита: проекты, свойства материала, сроки строительства.","desktop":"assets/case-svetlana351-ship-it-github-io-garmonia-desktop.webp","mobile":"assets/case-svetlana351-ship-it-github-io-garmonia-mobile.webp","group":"stroitelstvo"},{"title":"КЭТ","niche":"Каркасные дома и бани","city":"Калуга","url":"https://svetlana351-ship-it.github.io/ket-karkas-dom/","folder":"ohota/karkas-energoeffektivnye-10719325895-demo","kind":"demo","about":"Каркасные энергоэффективные дома и бани под ключ: проекты, цены, этапы.","desktop":"assets/case-svetlana351-ship-it-github-io-ket-karkas-dom-desktop.webp","mobile":"assets/case-svetlana351-ship-it-github-io-ket-karkas-dom-mobile.webp","group":"stroitelstvo"},{"title":"Кедровый Терем","niche":"Дома и бани из кедра","city":"Калуга","url":"https://svetlana351-ship-it.github.io/kedrovii-terem/","folder":"ohota/kedrovy-terem-112145925198-demo","kind":"demo","about":"Дома и бани из кедра: проекты, материал, приёмка работ.","desktop":"assets/case-svetlana351-ship-it-github-io-kedrovii-terem-desktop.webp","mobile":"assets/case-svetlana351-ship-it-github-io-kedrovii-terem-mobile.webp","group":"stroitelstvo"},{"title":"Арт Сити Строй","niche":"Строительство и отделка","city":"Калуга","url":"https://svetlana351-ship-it.github.io/art-siti-stroi/","folder":"ohota/stroiteli-2682953862-demo","kind":"demo","about":"Строительство домов и отделка: примеры работ, услуги и цены.","desktop":"assets/case-svetlana351-ship-it-github-io-art-siti-stroi-desktop.webp","mobile":"assets/case-svetlana351-ship-it-github-io-art-siti-stroi-mobile.webp","group":"stroitelstvo"},{"title":"Фундамент-строй","niche":"Винтовые сваи и фундаменты","city":"Курган","url":"https://svetlana351-ship-it.github.io/fundament-stroi/","folder":"ohota/fundament-stroy-18793545648-demo","kind":"demo","about":"Винтовые сваи и фундаменты: виды работ, расчёт и выезд на участок.","desktop":"assets/case-svetlana351-ship-it-github-io-fundament-stroi-desktop.webp","mobile":"assets/case-svetlana351-ship-it-github-io-fundament-stroi-mobile.webp","group":"stroitelstvo"},{"title":"My Fitness","niche":"Тренажёрный зал","city":"Махачкала","url":"https://svetlana351-ship-it.github.io/my-fitness/","folder":"ohota/my-fitness-199075722100-brief","kind":"demo","about":"Тренажёрный зал: абонементы, залы и запись на пробное занятие.","desktop":"assets/case-svetlana351-ship-it-github-io-my-fitness-desktop.webp","mobile":"assets/case-svetlana351-ship-it-github-io-my-fitness-mobile.webp","group":"fitnes"},{"title":"Total Body","niche":"Женская студия фитнеса","city":"Махачкала","url":"https://svetlana351-ship-it.github.io/total-bodi/","folder":"ohota/total-body-225202447031-brief","kind":"demo","about":"Женская студия фитнеса и растяжки: направления, гамаки, рассрочка.","desktop":"assets/case-svetlana351-ship-it-github-io-total-bodi-desktop.webp","mobile":"assets/case-svetlana351-ship-it-github-io-total-bodi-mobile.webp","group":"fitnes"},{"title":"Premium Fit","niche":"Мужской фитнес-клуб","city":"Махачкала","url":"https://svetlana351-ship-it.github.io/premium-fit/","folder":"ohota/premium-fit-1551448608-brief","kind":"demo","about":"Мужской фитнес-клуб: залы, тренеры и форматы занятий.","desktop":"assets/case-svetlana351-ship-it-github-io-premium-fit-desktop.webp","mobile":"assets/case-svetlana351-ship-it-github-io-premium-fit-mobile.webp","group":"fitnes"},{"title":"Компьютерный Инженер-центр","niche":"Ремонт техники","city":"Миасс","url":"https://svetlana351-ship-it.github.io/inzener-zentr-miass/","folder":"ohota/miass-inzhener-95508094869-demo","kind":"demo","about":"Ремонт ноутбуков, компьютеров, телевизоров: услуги, диагностика, приём техники.","desktop":"assets/case-svetlana351-ship-it-github-io-inzener-zentr-miass-desktop.webp","mobile":"assets/case-svetlana351-ship-it-github-io-inzener-zentr-miass-mobile.webp","group":"remont"},{"title":"Компьютерный Друг","niche":"Ремонт техники","city":"Миасс","url":"https://svetlana351-ship-it.github.io/komputer-drug/","folder":"ohota/miass-kompyutery-drug-221351122997-demo","kind":"demo","about":"Ремонт телефонов и ноутбуков: услуги, цены и гарантия.","desktop":"assets/case-svetlana351-ship-it-github-io-komputer-drug-desktop.webp","mobile":"assets/case-svetlana351-ship-it-github-io-komputer-drug-mobile.webp","group":"remont"},{"title":"Мобильный Сервис","niche":"Ремонт телефонов","city":"Миасс","url":"https://svetlana351-ship-it.github.io/mobil-servis/","folder":"ohota/miass-mobilny-servis-1838764494-demo","kind":"demo","about":"Ремонт телефонов: услуги, сроки и приём аппарата.","desktop":"assets/case-svetlana351-ship-it-github-io-mobil-servis-desktop.webp","mobile":"assets/case-svetlana351-ship-it-github-io-mobil-servis-mobile.webp","group":"remont"},{"title":"Вольт","niche":"Сервисный центр","city":"Миасс","url":"https://svetlana351-ship-it.github.io/volt-miass/","folder":"ohota/miass-volt-1888194765-brief","kind":"demo","about":"Ремонт телефонов, телевизоров и электроники: услуги и приём техники.","desktop":"assets/case-svetlana351-ship-it-github-io-volt-miass-desktop.webp","mobile":"assets/case-svetlana351-ship-it-github-io-volt-miass-mobile.webp","group":"remont"},{"title":"Принтспирит","niche":"Ремонт оргтехники","city":"Миасс","url":"https://svetlana351-ship-it.github.io/printspirit/","folder":"ohota/miass-printspirit-161728196416-brief","kind":"demo","about":"Заправка картриджей и ремонт принтеров: услуги для дома и офиса.","desktop":"assets/case-svetlana351-ship-it-github-io-printspirit-desktop.webp","mobile":"assets/case-svetlana351-ship-it-github-io-printspirit-mobile.webp","group":"remont"},{"title":"Миасс Электрик","niche":"Электромонтаж","city":"Миасс","url":"https://svetlana351-ship-it.github.io/miass-elektrik/","folder":"ohota/miass-tok-168563312264-brief","kind":"demo","about":"Электромонтаж в квартирах, домах и на предприятиях: услуги и диагностика.","desktop":"assets/case-svetlana351-ship-it-github-io-miass-elektrik-desktop.webp","mobile":"assets/case-svetlana351-ship-it-github-io-miass-elektrik-mobile.webp","group":"remont"},{"title":"Поздравление от Деда Мороза","niche":"Праздничная страница","city":"","url":"https://svetlana351-ship-it.github.io/ded-moroz-pozdravlenie/","folder":"ded-moroz-pozdravlenie","kind":"demo","about":"Новогодняя страница-открытка с личным поздравлением по имени.","desktop":"assets/case-svetlana351-ship-it-github-io-ded-moroz-pozdravlenie-desktop.webp","mobile":"assets/case-svetlana351-ship-it-github-io-ded-moroz-pozdravlenie-mobile.webp","group":"other"}],"legal":{"status":"самозанятый","fio":"","inn":"","ogrnip":"","email":""},"h1":"Сайты для малого бизнеса\u003cbr>\u003cem>по всей России\u003c/em>","lead":"Соберу демо вашего сайта до разговора: смотрите результат и решаете. Работаю удалённо, по всей России."}</script>
+<script id="data" type="application/json">{"name":"Снежанна Киселева","city":"","cityIn":"","photo":"","palette":"Б","messengers":{"telegram":"SnejannaAstakhova","whatsapp":"","max":"https://max.ru/u/f9LHodD0cOIXhDqIVTOgobcQ0hez2IxxDNEVsLofWh38yjNFlXOq3e8I9XE","vk":"https://vk.ru/club235809022"},"message":"Здравствуйте! Хочу заказать сайт. Посмотрел ваши работы на витрине – расскажите, как начать?","services":[{"title":"Лендинг","desc":"Одностраничный сайт под ваш бизнес: структура, тексты, дизайн, адаптив от телефона до компьютера.","price":"от 10 000 ₽"},{"title":"Перенос на Тильду или другой хостинг","desc":"Перенесу готовый сайт на ваш домен или в Тильду, подключу формы заявок.","price":"3 000 ₽"},{"title":"Сопровождение","desc":"Правки и обновления по вашим словам: новые блоки, цены, фото, тексты.","price":"5 000 ₽/мес"}],"cases":[{"group":"fitnes","title":"Flystudio","niche":"Студия фитнеса и растяжки","city":"Махачкала","url":"https://svetlana351-ship-it.github.io/flystudio/","folder":"flystudio-vs45-prod","about":"Студия фитнеса и растяжки: расписание, абонементы и запись на занятие.","kind":"demo","desktop":"assets/case-svetlana351-ship-it-github-io-flystudio-desktop.webp","mobile":"assets/case-svetlana351-ship-it-github-io-flystudio-mobile.webp"},{"group":"fitnes","title":"Universal","niche":"Тренажёрный зал и единоборства","city":"Махачкала","url":"https://svetlana351-ship-it.github.io/universal/","folder":"universal-vs45-prod","about":"Тренажёрный зал и секции единоборств: залы, тренеры и форматы занятий.","kind":"demo","desktop":"assets/case-svetlana351-ship-it-github-io-universal-desktop.webp","mobile":"assets/case-svetlana351-ship-it-github-io-universal-mobile.webp"},{"group":"fitnes","title":"Total Body","niche":"Женская студия фитнеса","city":"Махачкала","url":"https://svetlana351-ship-it.github.io/total-bodi/","folder":"ohota/total-body-225202447031-brief","about":"Женская студия фитнеса и растяжки: направления, гамаки и пробное занятие.","kind":"demo","desktop":"assets/case-svetlana351-ship-it-github-io-total-bodi-desktop.webp","mobile":"assets/case-svetlana351-ship-it-github-io-total-bodi-mobile.webp"},{"group":"stroy","title":"Кедровый Терем","niche":"Дома и бани из кедра","city":"Калуга","url":"https://svetlana351-ship-it.github.io/kedrovii-terem/","folder":"ohota/kedrovy-terem-112145925198-demo","about":"Дома и бани из кедра: проекты, материал и приёмка работ.","kind":"demo","desktop":"assets/case-svetlana351-ship-it-github-io-kedrovii-terem-desktop.webp","mobile":"assets/case-svetlana351-ship-it-github-io-kedrovii-terem-mobile.webp"},{"group":"stroy","title":"Гармония","niche":"Дома из арболита","city":"Курган","url":"https://svetlana351-ship-it.github.io/garmonia/","folder":"ohota/garmoniya-203398082060-demo","about":"Дома из арболита: проекты, свойства материала и сроки строительства.","kind":"demo","desktop":"assets/case-svetlana351-ship-it-github-io-garmonia-desktop.webp","mobile":"assets/case-svetlana351-ship-it-github-io-garmonia-mobile.webp"},{"group":"stroy","title":"Фундамент-строй","niche":"Винтовые сваи и фундаменты","city":"Курган","url":"https://svetlana351-ship-it.github.io/fundament-stroi/","folder":"ohota/fundament-stroy-18793545648-demo","about":"Винтовые сваи и фундаменты: виды работ, расчёт и выезд на участок.","kind":"demo","desktop":"assets/case-svetlana351-ship-it-github-io-fundament-stroi-desktop.webp","mobile":"assets/case-svetlana351-ship-it-github-io-fundament-stroi-mobile.webp"},{"group":"stroy","title":"Арт Сити Строй","niche":"Строительство и отделка","city":"Калуга","url":"https://svetlana351-ship-it.github.io/art-siti-stroi/","folder":"ohota/stroiteli-2682953862-demo","about":"Строительство домов и отделка: примеры работ, услуги и цены.","kind":"demo","desktop":"assets/case-svetlana351-ship-it-github-io-art-siti-stroi-desktop.webp","mobile":"assets/case-svetlana351-ship-it-github-io-art-siti-stroi-mobile.webp"},{"group":"multi","title":"Земля и Свет","niche":"Коттеджные посёлки","city":"Подмосковье","url":"https://svetlana351-ship-it.github.io/poselki-site/","folder":"D:/KimiData/kimi/Workspaces/дизайнер/poselki-site","about":"Коттеджные посёлки Подмосковья: генплан, дома и коммуникации.","kind":"demo","desktop":"assets/case-svetlana351-ship-it-github-io-poselki-site-desktop.webp","mobile":"assets/case-svetlana351-ship-it-github-io-poselki-site-mobile.webp"},{"group":"multi","title":"NORDIKA","niche":"Дизайн интерьера","city":"","url":"https://svetlana351-ship-it.github.io/nordika-landing/","folder":"moya-galereya/works/VS-01","about":"Скандинавский премиум-лендинг: интерьеры, проекты и подача студии.","kind":"demo","desktop":"assets/case-svetlana351-ship-it-github-io-nordika-landing-desktop.webp","mobile":"assets/case-svetlana351-ship-it-github-io-nordika-landing-mobile.webp"},{"group":"vet","title":"Ветклиника (демо)","niche":"Ветеринарная клиника","city":"","url":"https://svetlana351-ship-it.github.io/vetclinic-demo/","folder":"kimi-sites/examples/demo-vetclinic","about":"Ветеринарная клиника полного цикла: приём, стационар и врачи.","kind":"demo","desktop":"assets/case-svetlana351-ship-it-github-io-vetclinic-demo-desktop.webp","mobile":"assets/case-svetlana351-ship-it-github-io-vetclinic-demo-mobile.webp"},{"group":"vet","title":"Айболит Плюс","niche":"Ветклиника","city":"Волгоград","url":"https://svetlana351-ship-it.github.io/vetclinic-v2/","folder":"D:/KimiData/kimi/Workspaces/дизайнер/vetclinic-v2-repo","about":"Ветклиника в Волгограде: услуги, врачи и запись на приём.","kind":"demo","desktop":"assets/case-svetlana351-ship-it-github-io-vetclinic-v2-desktop.webp","mobile":"assets/case-svetlana351-ship-it-github-io-vetclinic-v2-mobile.webp"},{"group":"nout","title":"Компьютерный Друг","niche":"Ремонт телефонов и ноутбуков","city":"Миасс","url":"https://svetlana351-ship-it.github.io/komputer-drug/","folder":"ohota/miass-kompyutery-drug-221351122997-demo","about":"Ремонт телефонов и ноутбуков: услуги, цены и гарантия.","kind":"demo","desktop":"assets/case-svetlana351-ship-it-github-io-komputer-drug-desktop.webp","mobile":"assets/case-svetlana351-ship-it-github-io-komputer-drug-mobile.webp"},{"group":"nout","title":"Компьютерный Инженер-центр","niche":"Ремонт ноутбуков и ПК","city":"Миасс","url":"https://svetlana351-ship-it.github.io/inzener-zentr-miass/","folder":"ohota/miass-inzhener-95508094869-demo","about":"Ремонт ноутбуков, компьютеров и телевизоров: диагностика и приём техники.","kind":"demo","desktop":"assets/case-svetlana351-ship-it-github-io-inzener-zentr-miass-desktop.webp","mobile":"assets/case-svetlana351-ship-it-github-io-inzener-zentr-miass-mobile.webp"},{"group":"nout","title":"Принтспирит","niche":"Ремонт оргтехники","city":"Миасс","url":"https://svetlana351-ship-it.github.io/printspirit/","folder":"ohota/miass-printspirit-161728196416-brief","about":"Заправка картриджей и ремонт принтеров: для дома и офиса.","kind":"demo","desktop":"assets/case-svetlana351-ship-it-github-io-printspirit-desktop.webp","mobile":"assets/case-svetlana351-ship-it-github-io-printspirit-mobile.webp"},{"group":"nout","title":"Вольт","niche":"Ремонт электроники","city":"Миасс","url":"https://svetlana351-ship-it.github.io/volt-miass/","folder":"ohota/miass-volt-1888194765-brief","about":"Ремонт телефонов, телевизоров и электроники: приём техники.","kind":"demo","desktop":"assets/case-svetlana351-ship-it-github-io-volt-miass-desktop.webp","mobile":"assets/case-svetlana351-ship-it-github-io-volt-miass-mobile.webp"},{"group":"avto","title":"RM Service","niche":"Автосервис","city":"Волгоград","url":"https://svetlana351-ship-it.github.io/volgograd-rm-service/","folder":"ohota/volgograd-rm-service-244706340045-brief","about":"Автосервис: ремонт в день обращения, диагностика и запись.","kind":"demo","desktop":"assets/case-svetlana351-ship-it-github-io-volgograd-rm-service-desktop.webp","mobile":"assets/case-svetlana351-ship-it-github-io-volgograd-rm-service-mobile.webp"},{"group":"avto","title":"АвтоЛегион-Сервис","niche":"Автосервис","city":"Волгоград","url":"https://svetlana351-ship-it.github.io/avtolegion-servis/","folder":"ohota/volgograd-avtolegion-servis-1426169190-brief","about":"Автосервис на Новорядской: несколько цехов и услуг в одном месте.","kind":"demo","desktop":"assets/case-svetlana351-ship-it-github-io-avtolegion-servis-desktop.webp","mobile":"assets/case-svetlana351-ship-it-github-io-avtolegion-servis-mobile.webp"}],"legal":{"status":"самозанятый","fio":"","inn":"","ogrnip":"","email":""},"h1":"Сайты для малого бизнеса\u003cbr>\u003cem>по всей России\u003c/em>","lead":"Соберу демо вашего сайта до разговора: смотрите результат и решаете. Работаю удалённо, по всей России.","groupLabels":[["fitnes","Фитнес"],["stroy","Строительство домов и бань"],["multi","Многостраничники"],["vet","Ветклиника"],["nout","Ремонт ноутбуков"],["avto","Автосервисы"]]}</script>
 <script>
 (() => {
   const D = JSON.parse(document.getElementById('data').textContent);
@@ -365,61 +467,173 @@ h1,h2{color:var(--deep)}
 })();
 </script>
 <script>
-/* Фильтр работ по нишам. Данные о группе – в vitrina.json (поле group у кейса). */
+/* Галерея работ в духе VS-44: табы ниш, список работ и один кадр-мокап.
+   Данные – из витрины (vitrina.json): cases[].group и groupLabels. */
 (() => {
-  const holder = document.getElementById('tabs');
-  if (!holder) return;
-  const data = JSON.parse(document.getElementById('data').textContent);
-  const items = [...document.querySelectorAll('#cases .case')];
-  if (!items.length) return;
+  const tabsEl = document.getElementById('tabs');
+  const galleryEl = document.getElementById('gallery');
+  const dataEl = document.getElementById('data');
+  if (!tabsEl || !galleryEl || !dataEl) return;
 
-  const LABELS = [
-    ['fitnes', 'Фитнес'],
-    ['stroitelstvo', 'Строительство'],
-    ['remont', 'Ремонт техники'],
-    ['other', 'Другое']
-  ];
-  const groups = (data.cases || []).map((c, i) => ({ el: items[i], group: c.group || 'other' })).filter((x) => x.el);
-  const count = (key) => (key === 'all' ? groups.length : groups.filter((g) => g.group === key).length);
+  const data = JSON.parse(dataEl.textContent);
+  const cases = (data.cases || []).filter((c) => c.desktop);
+  const labels = data.groupLabels || [];
+  if (!cases.length || !labels.length) return;
 
-  const buttons = [];
-  const makeButton = (key, label) => {
+  const groups = labels
+    .map(([key, label]) => ({ key, label, items: cases.filter((c) => c.group === key) }))
+    .filter((g) => g.items.length);
+  if (!groups.length) return;
+
+  const pad2 = (v) => (v < 10 ? '0' + v : String(v));
+  const layerOf = (i, active, previous) => (i === active ? 'on' : i === previous ? 'was' : i > active ? 'after' : 'before');
+
+  const galleries = new Map();
+  const tabButtons = [];
+
+  function buildGallery(group) {
+    const section = document.createElement('section');
+    section.className = 'gal';
+    section.dataset.group = group.key;
+    section.setAttribute('aria-label', group.label);
+    section.hidden = true;
+
+    const list = document.createElement('div');
+    list.className = 'gal__list';
+
+    const stage = document.createElement('div');
+    stage.className = 'gal__stage';
+    const frame = document.createElement('div');
+    frame.className = 'gal__frame';
+    frame.innerHTML = '<div class="gal__bar"><i></i><i></i><i></i><span></span></div><div class="gal__pane"></div>';
+    const meta = document.createElement('div');
+    meta.className = 'gal__meta';
+    meta.innerHTML = '<p class="gal__note"></p><a class="gal__open" target="_blank" rel="noopener">Открыть сайт <span aria-hidden="true">→</span></a>';
+    const live = document.createElement('p');
+    live.className = 'gal__sr';
+    live.setAttribute('aria-live', 'polite');
+    stage.append(frame, meta, live);
+    section.append(list, stage);
+
+    const pane = frame.querySelector('.gal__pane');
+    const barUrl = frame.querySelector('.gal__bar span');
+    const note = meta.querySelector('.gal__note');
+    const open = meta.querySelector('.gal__open');
+
+    const rows = group.items.map((c, i) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'gal__row';
+      btn.dataset.i = String(i);
+      btn.setAttribute('aria-current', i === 0 ? 'true' : 'false');
+      btn.innerHTML =
+        `<span class="gal__num">${pad2(i + 1)}</span>` +
+        `<span class="gal__name"></span>` +
+        `<span class="gal__more"><span></span></span>`;
+      btn.querySelector('.gal__name').textContent = c.title || 'Без названия';
+      btn.querySelector('.gal__more > span').textContent = [c.niche, c.city].filter(Boolean).join(' · ');
+      list.append(btn);
+      return btn;
+    });
+
+    const imgs = group.items.map((c, i) => {
+      const img = document.createElement('img');
+      img.className = 'gal__shot';
+      img.dataset.l = layerOf(i, 0, -1);
+      img.src = c.desktop;
+      img.alt = i === 0 ? `Сайт ${c.title}` : '';
+      img.loading = 'lazy';
+      img.decoding = 'async';
+      img.draggable = false;
+      pane.append(img);
+      return img;
+    });
+
+    const state = { active: 0, previous: -1 };
+
+    function sync() {
+      const { active, previous } = state;
+      rows.forEach((btn, i) => {
+        const on = i === active;
+        btn.setAttribute('aria-current', on ? 'true' : 'false');
+        btn.tabIndex = 0;
+      });
+      imgs.forEach((img, i) => {
+        img.dataset.l = layerOf(i, active, previous);
+        img.alt = i === active ? `Сайт ${group.items[i].title}` : '';
+      });
+      const c = group.items[active];
+      barUrl.textContent = String(c.url || '').replace(/^https?:\/\//, '');
+      note.textContent = c.about || '';
+      open.href = c.url || '#';
+      live.textContent = `${c.title}, ${active + 1} из ${group.items.length}`;
+    }
+
+    function show(i) {
+      if (i === state.active) return;
+      state.previous = state.active;
+      state.active = i;
+      sync();
+    }
+
+    rows.forEach((btn, i) => {
+      btn.addEventListener('mouseenter', () => show(i));
+      btn.addEventListener('focus', () => show(i));
+      btn.addEventListener('click', () => show(i));
+    });
+
+    section.addEventListener('keydown', (e) => {
+      let d = 0;
+      if (e.key === 'ArrowDown' || e.key === 'ArrowRight') d = 1;
+      else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') d = -1;
+      else return;
+      e.preventDefault();
+      const n = group.items.length;
+      show((state.active + d + n) % n);
+      rows[state.active].focus();
+    });
+
+    sync();
+    return { el: section, show, state };
+  }
+
+  // табы
+  groups.forEach((group, index) => {
     const b = document.createElement('button');
     b.type = 'button';
     b.className = 'tab';
-    b.setAttribute('aria-pressed', String(key === 'all'));
-    b.dataset.filter = key;
-    const text = document.createElement('span');
-    text.textContent = label;
-    const n = document.createElement('span');
-    n.className = 'n';
-    n.textContent = count(key);
-    b.append(text, n);
-    b.addEventListener('click', () => apply(key));
-    holder.append(b);
-    buttons.push(b);
-  };
+    b.dataset.filter = group.key;
+    b.setAttribute('aria-pressed', index === 0 ? 'true' : 'false');
+    b.innerHTML = `<span></span><span class="n">${group.items.length}</span>`;
+    b.firstChild.textContent = group.label;
+    b.addEventListener('click', () => showGroup(group.key));
+    tabsEl.append(b);
+    tabButtons.push(b);
+  });
+  tabsEl.hidden = false;
 
-  makeButton('all', 'Все работы');
-  LABELS.forEach(([key, label]) => { if (count(key)) makeButton(key, label); });
-  holder.hidden = false;
+  // галереи
+  groups.forEach((group) => {
+    const g = buildGallery(group);
+    galleries.set(group.key, g);
+    galleryEl.append(g.el);
+  });
+  galleryEl.hidden = false;
 
-  function apply(key) {
-    buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.filter === key)));
-    const visible = groups.filter((g) => key === 'all' || g.group === key);
-    const hidden = groups.filter((g) => !visible.includes(g));
-    hidden.forEach((g) => { g.el.hidden = true; g.el.classList.remove('in'); });
-    // переставляем видимые подряд – тогда чередование «слева/справа» и пунктирные линии остаются ровными
-    visible.forEach((g, i) => {
-      g.el.hidden = false;
-      g.el.style.animationDelay = `${Math.min(i * 40, 240)}ms`;
-      document.getElementById('cases').append(g.el);
+  function showGroup(key) {
+    tabButtons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.filter === key)));
+    galleries.forEach((g, k) => {
+      const on = k === key;
+      g.el.hidden = !on;
+      if (on) {
+        g.el.classList.remove('in');
+        void g.el.offsetWidth;
+        g.el.classList.add('in');
+      }
     });
-    requestAnimationFrame(() => visible.forEach((g) => {
-      g.el.classList.add('in');
-      g.el.querySelectorAll('.phone').forEach((p) => p.classList.add('live'));
-    }));
   }
+
+  showGroup(groups[0].key);
 })();
 </script>
 </body>
