@@ -311,6 +311,7 @@ body{
   background:var(--paper);
   color:var(--ink);
   font-weight:500;
+  overflow-x:clip;
   -webkit-font-smoothing:antialiased;
 }
 /* градиент держится на месте и не растягивается на всю длину страницы */
@@ -340,14 +341,27 @@ h1 em{color:var(--gold-hi)}
 .btn-main:hover{background:var(--gold-hi)}
 .btn-ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
 .btn-ghost:hover{background:rgba(192,150,79,.14);color:var(--gold-hi);box-shadow:inset 0 0 0 1.5px var(--gold)}
-.btn{font-weight:600;min-height:48px;padding:15px 26px}
+.btn{font-weight:600;min-height:48px;padding:15px 26px;position:relative;overflow:hidden;isolation:isolate}
 .top .btn{min-height:36px;padding:11px 18px}
+/* волна по кнопке при наведении и с клавиатуры */
+.btn::after{
+  content:"";position:absolute;top:-45%;bottom:-45%;left:0;width:30%;
+  background:linear-gradient(100deg,rgba(255,250,240,0) 0%,rgba(255,250,240,.65) 50%,rgba(255,250,240,0) 100%);
+  transform:translateX(-160%) rotate(12deg);opacity:0;pointer-events:none;z-index:2;
+}
+.btn:hover::after,.btn:focus-visible::after{animation:btnWave .85s cubic-bezier(.35,0,.25,1) .02s}
+@keyframes btnWave{
+  0%{transform:translateX(-160%) rotate(12deg);opacity:0}
+  18%{opacity:1}
+  100%{transform:translateX(430%) rotate(12deg);opacity:0}
+}
+@media (prefers-reduced-motion:reduce){.btn::after{display:none}}
 .gal__open{color:var(--gold-hi)}
 .case-text .open{color:var(--gold-hi)}
 
 /* ── шапка ─────────────────────────────────────────────────── */
-.top{background:rgba(58,9,17,.82);border-bottom-color:transparent}
-.top.scrolled{border-color:var(--line)}
+.top{background:rgba(48,8,15,.94);border-bottom-color:transparent}
+.top.scrolled{border-color:var(--line);box-shadow:0 14px 30px -22px #000}
 .brand{color:var(--ink)}
 .brand i{background:var(--gold-btn);color:var(--gold-ink)}
 
@@ -410,6 +424,12 @@ section.block{border-top-color:var(--line)}
 .price li{border-bottom-color:var(--line);position:relative;isolation:isolate}
 .price p{color:var(--ink-2)}
 .price .sum{color:var(--gold-hi)}
+/* три колонки ровно друг под другом: одинаковая ширина у колонки цен,
+   поэтому столбики описаний начинаются по одной прямой */
+@media (min-width:760px){
+  .price li{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) 172px}
+  .price .sum{justify-self:end;text-align:right}
+}
 /* мини-блоки услуг подсвечиваются при наведении: подложка шире текста,
    строки-разделители остаются на месте */
 .price li::before{
@@ -450,21 +470,22 @@ footer{color:var(--ink-3)}
 
 </style>
 <style id="vs45">
-/* Заголовок главной «пером» по мотивам VS-45 из галереи Снежанны:
-   сначала проступает контур букв, затем снизу поднимается золотая заливка
-   с волной. Цвета – из темы (бордо и золото), не из VS-45.
+/* Заголовок главной как блок VS-45 из галереи Снежанны:
+   светлый контур букв, снизу поднимается золотая заливка с волной,
+   на гребне волны висят капли, при наведении золото сливается вниз.
+   Краски из VS-45: контур #F3EAD7, золото #D9A441.
    Заливка – псевдоэлемент ::after с тем же текстом, поэтому в разметке
    заголовок остаётся один раз: поисковик и диктор читают его без повтора.
-   Классы и переменную --pen-clip ставит _vs45.js; без JS заголовок
+   Классы, капли и переменную --pen-clip ставит _vs45.js; без JS заголовок
    остаётся обычным золотым. */
 
-.pen{position:relative}
+.pen{position:relative;cursor:default}
 
 /* контур: прозрачные буквы + светлая обводка, проявляется сверху вниз */
 .pen__outline{
   display:block;
   color:transparent;-webkit-text-fill-color:transparent;
-  -webkit-text-stroke:.9px var(--ink);
+  -webkit-text-stroke:1.2px #F3EAD7;
   -webkit-mask-image:linear-gradient(#000 0 0);
   -webkit-mask-repeat:no-repeat;
   -webkit-mask-position:50% 0;
@@ -473,28 +494,36 @@ footer{color:var(--ink-3)}
 }
 @keyframes penStroke{to{-webkit-mask-size:100% 100%}}
 
-/* заливка: тот же текст золотом, видна только над волной */
+/* заливка: тот же текст золотом VS-45, видна только над волной.
+   Фон задаётся градиентом, а не цветом: background-clip:text обрезает
+   только фоновую картинку, сплошной цвет не обрезается. */
 .pen::after{
   content:attr(data-text);
   position:absolute;inset:0;pointer-events:none;
   white-space:pre-line;
   color:transparent;-webkit-text-fill-color:transparent;
-  background:linear-gradient(180deg,#DBB36C 0%,var(--gold-btn) 58%,#BE8C3C 100%);
+  background:linear-gradient(#D9A441,#D9A441);
   -webkit-background-clip:text;background-clip:text;
   clip-path:var(--pen-clip,polygon(0 100%,100% 100%,100% 100%,0 100%));
   will-change:clip-path;
 }
-.pen--done::after{clip-path:none;will-change:auto}
+
+/* капли на гребне волны */
+.pen__drop{
+  position:absolute;z-index:2;border-radius:50%;
+  background:#D9A441;pointer-events:none;
+  box-shadow:0 0 0 1px rgba(217,164,65,.35),0 0 8px rgba(217,164,65,.5);
+}
 
 @media (max-width:700px){
-  .pen__outline{-webkit-text-stroke-width:.7px}
+  .pen__outline{-webkit-text-stroke-width:.85px}
 }
 @media (prefers-reduced-motion:reduce){
   .pen__outline{
     -webkit-mask-size:100% 100%;animation:none;
     -webkit-text-stroke-width:0;color:inherit;-webkit-text-fill-color:currentColor;
   }
-  .pen::after{display:none}
+  .pen::after,.pen__drop{display:none}
 }
 
 </style>
@@ -550,7 +579,7 @@ footer{color:var(--ink-3)}
   </section>
 </main>
 
-<footer class="wrap"><span id="foot"></span><span></span><span>Сайт собран с DeepSeek Harness</span></footer>
+<footer class="wrap"><span id="foot"></span></footer>
 <div class="toast" id="toast" role="status"></div>
 
 <script id="data" type="application/json">{"name":"Снежанна Киселева","city":"","cityIn":"","photo":"","palette":"Б","messengers":{"telegram":"SnejannaAstakhova","whatsapp":"","max":"https://max.ru/u/f9LHodD0cOIXhDqIVTOgobcQ0hez2IxxDNEVsLofWh38yjNFlXOq3e8I9XE","vk":"https://vk.ru/club235809022"},"message":"Здравствуйте! Хочу заказать сайт. Посмотрел ваши работы на витрине – расскажите, как начать?","services":[{"title":"Лендинг","desc":"Одностраничный сайт под ваш бизнес: структура, тексты, дизайн, адаптив от телефона до компьютера.","price":"от 10 000 ₽"},{"title":"Перенос на Тильду\nили другой хостинг","desc":"Перенесу готовый сайт на ваш домен или в Тильду, подключу формы заявок.","price":"3 000 ₽"},{"title":"Сопровождение","desc":"Правки и обновления по вашим словам: новые блоки, цены, фото, тексты.","price":"5 000 ₽/мес"}],"cases":[{"group":"fitnes","title":"Flystudio","niche":"Студия фитнеса и растяжки","city":"Махачкала","url":"https://svetlana351-ship-it.github.io/flystudio/","folder":"flystudio-vs45-prod","about":"Студия фитнеса и растяжки: расписание, абонементы и запись на занятие.","kind":"demo","desktop":"assets/case-svetlana351-ship-it-github-io-flystudio-desktop.webp","mobile":"assets/case-svetlana351-ship-it-github-io-flystudio-mobile.webp"},{"group":"fitnes","title":"Universal","niche":"Тренажёрный зал и единоборства","city":"Махачкала","url":"https://svetlana351-ship-it.github.io/universal/","folder":"universal-vs45-prod","about":"Тренажёрный зал и секции единоборств: залы, тренеры и форматы занятий.","kind":"demo","desktop":"assets/case-svetlana351-ship-it-github-io-universal-desktop.webp","mobile":"assets/case-svetlana351-ship-it-github-io-universal-mobile.webp"},{"group":"fitnes","title":"Total Body","niche":"Женская студия фитнеса","city":"Махачкала","url":"https://svetlana351-ship-it.github.io/total-bodi/","folder":"ohota/total-body-225202447031-brief","about":"Женская студия фитнеса и растяжки: направления, гамаки и пробное занятие.","kind":"demo","desktop":"assets/case-svetlana351-ship-it-github-io-total-bodi-desktop.webp","mobile":"assets/case-svetlana351-ship-it-github-io-total-bodi-mobile.webp"},{"group":"stroy","title":"Кедровый Терем","niche":"Дома и бани из кедра","city":"Калуга","url":"https://svetlana351-ship-it.github.io/kedrovii-terem/","folder":"ohota/kedrovy-terem-112145925198-demo","about":"Дома и бани из кедра: проекты, материал и приёмка работ.","kind":"demo","desktop":"assets/case-svetlana351-ship-it-github-io-kedrovii-terem-desktop.webp","mobile":"assets/case-svetlana351-ship-it-github-io-kedrovii-terem-mobile.webp"},{"group":"stroy","title":"Гармония","niche":"Дома из арболита","city":"Курган","url":"https://svetlana351-ship-it.github.io/garmonia/","folder":"ohota/garmoniya-203398082060-demo","about":"Дома из арболита: проекты, свойства материала и сроки строительства.","kind":"demo","desktop":"assets/case-svetlana351-ship-it-github-io-garmonia-desktop.webp","mobile":"assets/case-svetlana351-ship-it-github-io-garmonia-mobile.webp"},{"group":"stroy","title":"Фундамент-строй","niche":"Винтовые сваи и фундаменты","city":"Курган","url":"https://svetlana351-ship-it.github.io/fundament-stroi/","folder":"ohota/fundament-stroy-18793545648-demo","about":"Винтовые сваи и фундаменты: виды работ, расчёт и выезд на участок.","kind":"demo","desktop":"assets/case-svetlana351-ship-it-github-io-fundament-stroi-desktop.webp","mobile":"assets/case-svetlana351-ship-it-github-io-fundament-stroi-mobile.webp"},{"group":"stroy","title":"Арт Сити Строй","niche":"Строительство и отделка","city":"Калуга","url":"https://svetlana351-ship-it.github.io/art-siti-stroi/","folder":"ohota/stroiteli-2682953862-demo","about":"Строительство домов и отделка: примеры работ, услуги и цены.","kind":"demo","desktop":"assets/case-svetlana351-ship-it-github-io-art-siti-stroi-desktop.webp","mobile":"assets/case-svetlana351-ship-it-github-io-art-siti-stroi-mobile.webp"},{"group":"multi","title":"Земля и Свет","niche":"Коттеджные посёлки","city":"Подмосковье","url":"https://svetlana351-ship-it.github.io/poselki-site/","folder":"D:/KimiData/kimi/Workspaces/дизайнер/poselki-site","about":"Коттеджные посёлки Подмосковья: генплан, дома и коммуникации.","kind":"demo","desktop":"assets/case-svetlana351-ship-it-github-io-poselki-site-desktop.webp","mobile":"assets/case-svetlana351-ship-it-github-io-poselki-site-mobile.webp"},{"group":"multi","title":"NORDIKA","niche":"Дизайн интерьера","city":"","url":"https://svetlana351-ship-it.github.io/nordika-landing/","folder":"moya-galereya/works/VS-01","about":"Скандинавский премиум-лендинг: интерьеры, проекты и подача студии.","kind":"demo","desktop":"assets/case-svetlana351-ship-it-github-io-nordika-landing-desktop.webp","mobile":"assets/case-svetlana351-ship-it-github-io-nordika-landing-mobile.webp"},{"group":"vet","title":"Ветклиника (демо)","niche":"Ветеринарная клиника","city":"","url":"https://svetlana351-ship-it.github.io/vetclinic-demo/","folder":"kimi-sites/examples/demo-vetclinic","about":"Ветеринарная клиника полного цикла: приём, стационар и врачи.","kind":"demo","desktop":"assets/case-svetlana351-ship-it-github-io-vetclinic-demo-desktop.webp","mobile":"assets/case-svetlana351-ship-it-github-io-vetclinic-demo-mobile.webp"},{"group":"vet","title":"Айболит Плюс","niche":"Ветклиника","city":"Волгоград","url":"https://svetlana351-ship-it.github.io/vetclinic-v2/","folder":"D:/KimiData/kimi/Workspaces/дизайнер/vetclinic-v2-repo","about":"Ветклиника в Волгограде: услуги, врачи и запись на приём.","kind":"demo","desktop":"assets/case-svetlana351-ship-it-github-io-vetclinic-v2-desktop.webp","mobile":"assets/case-svetlana351-ship-it-github-io-vetclinic-v2-mobile.webp"},{"group":"nout","title":"Компьютерный Друг","niche":"Ремонт телефонов и ноутбуков","city":"Миасс","url":"https://svetlana351-ship-it.github.io/komputer-drug/","folder":"ohota/miass-kompyutery-drug-221351122997-demo","about":"Ремонт телефонов и ноутбуков: услуги, цены и гарантия.","kind":"demo","desktop":"assets/case-svetlana351-ship-it-github-io-komputer-drug-desktop.webp","mobile":"assets/case-svetlana351-ship-it-github-io-komputer-drug-mobile.webp"},{"group":"nout","title":"Компьютерный Инженер-центр","niche":"Ремонт ноутбуков и ПК","city":"Миасс","url":"https://svetlana351-ship-it.github.io/inzener-zentr-miass/","folder":"ohota/miass-inzhener-95508094869-demo","about":"Ремонт ноутбуков, компьютеров и телевизоров: диагностика и приём техники.","kind":"demo","desktop":"assets/case-svetlana351-ship-it-github-io-inzener-zentr-miass-desktop.webp","mobile":"assets/case-svetlana351-ship-it-github-io-inzener-zentr-miass-mobile.webp"},{"group":"nout","title":"Принтспирит","niche":"Ремонт оргтехники","city":"Миасс","url":"https://svetlana351-ship-it.github.io/printspirit/","folder":"ohota/miass-printspirit-161728196416-brief","about":"Заправка картриджей и ремонт принтеров: для дома и офиса.","kind":"demo","desktop":"assets/case-svetlana351-ship-it-github-io-printspirit-desktop.webp","mobile":"assets/case-svetlana351-ship-it-github-io-printspirit-mobile.webp"},{"group":"nout","title":"Вольт","niche":"Ремонт электроники","city":"Миасс","url":"https://svetlana351-ship-it.github.io/volt-miass/","folder":"ohota/miass-volt-1888194765-brief","about":"Ремонт телефонов, телевизоров и электроники: приём техники.","kind":"demo","desktop":"assets/case-svetlana351-ship-it-github-io-volt-miass-desktop.webp","mobile":"assets/case-svetlana351-ship-it-github-io-volt-miass-mobile.webp"},{"group":"avto","title":"RM Service","niche":"Автосервис","city":"Волгоград","url":"https://svetlana351-ship-it.github.io/volgograd-rm-service/","folder":"ohota/volgograd-rm-service-244706340045-brief","about":"Автосервис: ремонт в день обращения, диагностика и запись.","kind":"demo","desktop":"assets/case-svetlana351-ship-it-github-io-volgograd-rm-service-desktop.webp","mobile":"assets/case-svetlana351-ship-it-github-io-volgograd-rm-service-mobile.webp"},{"group":"avto","title":"АвтоЛегион-Сервис","niche":"Автосервис","city":"Волгоград","url":"https://svetlana351-ship-it.github.io/avtolegion-servis/","folder":"ohota/volgograd-avtolegion-servis-1426169190-brief","about":"Автосервис на Новорядской: несколько цехов и услуг в одном месте.","kind":"demo","desktop":"assets/case-svetlana351-ship-it-github-io-avtolegion-servis-desktop.webp","mobile":"assets/case-svetlana351-ship-it-github-io-avtolegion-servis-mobile.webp"}],"legal":{"status":"самозанятый","fio":"","inn":"","ogrnip":"","email":""},"h1":"Сайты для малого бизнеса\u003cbr>\u003cem>по всей России\u003c/em>","lead":"Соберу демо вашего сайта до разговора: смотрите результат и решаете. Работаю удалённо, по всей России.","groupLabels":[["fitnes","Фитнес"],["stroy","Строительство домов и бань"],["multi","Многостраничники"],["vet","Ветклиника"],["nout","Ремонт ноутбуков"],["avto","Автосервисы"]],"heroFan":["Flystudio","NORDIKA","Total Body"]}</script>
@@ -824,10 +853,10 @@ footer{color:var(--ink-3)}
 })();
 </script>
 <script>
-// Заголовок главной «пером»: контур проступает сверху вниз, затем снизу
-// поднимается золотая заливка с волной (приём VS-45 из галереи Снежанны).
-// Текст в разметке остаётся один раз: заливка – псевдоэлемент ::after
-// с тем же текстом в data-text, поэтому поисковик и диктор не видят повтора.
+// Заголовок главной как блок VS-45: контур проступает сверху вниз, затем снизу
+// поднимается золотая заливка с волной и каплями на гребне. Наведение сливает
+// золото вниз, уход – поднимает обратно (то же поведение, что в галерее).
+// Текст в разметке один: заливка – ::after с data-text, капли – пустые <i>.
 (() => {
   const h = document.getElementById('h1');
   if (!h || !h.innerHTML.trim()) return;
@@ -850,38 +879,119 @@ footer{color:var(--ink-3)}
   h.textContent = '';
   h.appendChild(outline);
 
-  const DUR = 2000;      // сколько поднимается золото
-  const DELAY = 650;     // пауза после контура
-  const POINTS = 18;     // изломов волны по ширине
+  // капли: точки на гребне волны у самих букв, как в VS-45.
+  // Где кончается строка – знает Range, поэтому капли не висят в пустоте.
+  const dropEls = [];
+  const makeDrops = () => {
+    dropEls.forEach((d) => d.el.remove());
+    dropEls.length = 0;
+    const box = h.getBoundingClientRect();
+    if (!box.width || !box.height) return;
+    const range = document.createRange();
+    range.selectNodeContents(outline);
+    const rects = [...range.getClientRects()].filter((r) => r.width > 12 && r.height > 6);
+    // куски одной строки склеиваем: у них совпадает вертикальный центр
+    const lines = [];
+    for (const r of rects) {
+      const mid = r.top + r.height / 2;
+      const line = lines.find((l) => Math.abs(l.mid - mid) < r.height * 0.6);
+      if (line) {
+        line.left = Math.min(line.left, r.left);
+        line.right = Math.max(line.right, r.right);
+        line.top = Math.min(line.top, r.top);
+        line.bottom = Math.max(line.bottom, r.bottom);
+      } else {
+        lines.push({ mid, left: r.left, right: r.right, top: r.top, bottom: r.bottom });
+      }
+    }
+    lines.forEach((line, i) => {
+      const topPct = ((line.top - box.top) / box.height) * 100;
+      const botPct = ((line.bottom - box.top) / box.height) * 100;
+      for (const f of [0.72, 0.34]) {
+        const x = line.left + (line.right - line.left) * f;
+        const el = document.createElement('i');
+        el.className = 'pen__drop';
+        el.setAttribute('aria-hidden', 'true');
+        h.appendChild(el);
+        dropEls.push({
+          el,
+          xf: (x - box.left) / box.width,
+          line: [topPct, botPct],
+          size: 4 + ((i * 2 + dropEls.length) % 4),
+        });
+      }
+    });
+  };
+
+  const INTRO = 2000;     // подъём золота при открытии
+  const DELAY = 650;      // пауза после контура
+  const DRAIN = 900;      // наведение: золото уходит вниз
+  const REFILL = 1300;    // уход курсора: поднимается обратно
+  const POINTS = 18;      // изломов волны по ширине
   const easeOut = (t) => 1 - Math.pow(1 - t, 3);
-  let start = 0;
+
+  const state = { from: 0, to: 0, start: 0, dur: 0, value: 0 };
+  const go = (to, dur, delay = 0) => {
+    state.from = state.value;
+    state.to = to;
+    state.start = performance.now() + delay;
+    state.dur = dur;
+    if (!raf) raf = requestAnimationFrame(frame);
+  };
+
   let raf = 0;
+  const waveAt = (xFrac, p, H) => {
+    // волна сильнее на разгоне и затихает, когда поверхность встаёт
+    const amp = 11 * (1 - p) * (0.55 + 0.45 * Math.sin(p * Math.PI));
+    const tilt = (1 - p) * 10; // правый край чуть отстаёт – как при письме
+    const wave =
+      Math.sin(xFrac * Math.PI * 2.1 + p * 3.6) * amp +
+      Math.sin(xFrac * Math.PI * 4.7 + p * 2.1) * amp * 0.45;
+    return { y: 100 - p * 100 + ((wave - xFrac * tilt) / H) * 100, amp };
+  };
 
   const frame = (now) => {
-    if (!start) start = now + DELAY;
-    const raw = Math.min(1, Math.max(0, (now - start) / DUR));
-    const p = easeOut(raw);
+    const t = state.dur ? Math.min(1, Math.max(0, (now - state.start) / state.dur)) : 1;
+    state.value = state.from + (state.to - state.from) * easeOut(t);
+    const p = state.value;
     const H = Math.max(1, h.getBoundingClientRect().height);
-    // волна сильнее на разгоне и затихает, когда поверхность встаёт
-    const amp = 11 * (1 - p) * (0.55 + 0.45 * Math.sin(raw * Math.PI));
-    const tilt = (1 - p) * 10; // правый край чуть отстаёт – как при письме
 
     let pts = '';
     for (let i = 0; i <= POINTS; i++) {
-      const x = (i / POINTS) * 100;
-      const wave =
-        Math.sin((x / 100) * Math.PI * 2.1 + raw * 3.6) * amp +
-        Math.sin((x / 100) * Math.PI * 4.7 + raw * 2.1) * amp * 0.45;
-      const y = 100 - p * 100 + ((wave - (x / 100) * tilt) / H) * 100;
-      pts += `,${x.toFixed(2)}% ${Math.max(-2, Math.min(100, y)).toFixed(2)}%`;
+      const x = i / POINTS;
+      const { y } = waveAt(x, p, H);
+      pts += `,${(x * 100).toFixed(2)}% ${Math.max(-2, Math.min(100, y)).toFixed(2)}%`;
     }
     h.style.setProperty('--pen-clip', `polygon(0% 100%${pts},100% 100%)`);
 
-    if (raw < 1) raf = requestAnimationFrame(frame);
-    else h.classList.add('pen--done');
+    for (const d of dropEls) {
+      const { y } = waveAt(d.xf, p, H);
+      const inLine = y > d.line[0] - 2 && y < d.line[1] + 1;
+      const size = d.size * (0.7 + 0.5 * (1 - p));
+      d.el.style.width = d.el.style.height = `${size.toFixed(1)}px`;
+      d.el.style.left = `calc(${(d.xf * 100).toFixed(2)}% - ${(size / 2).toFixed(1)}px)`;
+      d.el.style.top = `calc(${Math.max(0, Math.min(100, y)).toFixed(2)}% - ${(size / 2).toFixed(1)}px)`;
+      d.el.style.opacity = inLine && p > 0.03 && p < 0.985 ? Math.min(1, (1 - p) * 2.4).toFixed(2) : 0;
+    }
+
+    if (t < 1) raf = requestAnimationFrame(frame);
+    else { raf = 0; if (p >= 0.999) h.style.setProperty('--pen-clip', 'none'); }
   };
 
-  const begin = () => { cancelAnimationFrame(raf); start = 0; raf = requestAnimationFrame(frame); };
+  // наведение: золото уходит вниз и возвращается
+  h.addEventListener('mouseenter', () => go(0, DRAIN));
+  h.addEventListener('mouseleave', () => go(1, REFILL));
+
+  const begin = () => {
+    makeDrops();
+    state.value = 0;
+    go(1, INTRO, DELAY);
+  };
+  let resizeTimer = 0;
+  window.addEventListener('resize', () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(makeDrops, 250);
+  });
   // ждём шрифты, иначе слои поедут при подмене Philosopher
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(begin);
   else begin();
