@@ -273,12 +273,18 @@ footer{padding:26px 0 40px;color:var(--ink-3);font-size:14px;display:flex;flex-w
 }
 
 @media (max-width: 700px) {
-  .tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: -8px 0 24px; }
-  .tab { width: 100%; min-height: 56px; padding: 11px 10px; font-size: 12.5px; gap: 6px; }
+  /* minmax(0,1fr) – иначе длинное слово ниши раздувает столбец и кнопки
+     уезжают за правый край экрана (поймано 10.12.2026 на 320 px) */
+  .tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: -8px 0 24px; }
+  .tab { width: 100%; min-width: 0; min-height: 56px; padding: 11px 10px; font-size: 12.5px; gap: 6px; }
+  .tab > span:first-child { min-width: 0; }
   .tab .n { min-width: 20px; font-size: 10.5px; padding: 3px 0; }
 }
 
 @media (max-width: 380px) {
+  /* на узких телефонах в два столбца ниши не влезают – ставим в один */
+  .tabs { grid-template-columns: 1fr; }
+  .tab { min-height: 48px; font-size: 13px; }
   .gal__bar { height: 28px; }
   .gal__bar span { font-size: 10px; }
 }
