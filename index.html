@@ -9,10 +9,10 @@
 <meta property="og:description" content="Соберу демо вашего сайта до разговора: смотрите результат и решаете. Работаю удалённо, по всей России.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="assets/case-svetlana351-ship-it-github-io-flystudio-desktop.webp">
-<meta name="color-scheme" content="light">
+<meta name="color-scheme" content="dark">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700&family=Golos+Text:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Philosopher:wght@400;700&display=swap" rel="stylesheet">
 <style>
 /* Витрина веб-мастера. Палитра задаётся тремя переменными в :root – их меняет сборка (vitrina.mjs). */
 :root{
@@ -284,34 +284,159 @@ footer{padding:26px 0 40px;color:var(--ink-3);font-size:14px;display:flex;flex-w
 }
 
 </style>
-<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2216%22%20fill%3D%22%233A25AD%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2242%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2226%22%20font-weight%3D%22700%22%20fill%3D%22%23fff%22%20text-anchor%3D%22middle%22%3E%D0%A1%D0%9A%3C%2Ftext%3E%3C%2Fsvg%3E">
-<style id="figma-palette">
-/* Палитра по макету Figma от 06.12.2026. Менять здесь, а не в index.html. */
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2216%22%20fill%3D%22%23430B15%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2243%22%20font-family%3D%22Georgia%2Cserif%22%20font-size%3D%2226%22%20font-weight%3D%22700%22%20fill%3D%22%23CFA047%22%20text-anchor%3D%22middle%22%3E%D0%A1%D0%9A%3C%2Ftext%3E%3C%2Fsvg%3E">
+<style id="ref-theme">
+/* Тема «Бордо и золото» по референсу Снежанны от 10.12.2026:
+   фон – бордовый градиент с тёплым свечением справа, текст и украшения – золото
+   с надписи «привет», заголовки – Philosopher Bold, наборный текст – Manrope Medium.
+   Менять цвета здесь, а не в index.html: сборка подставляет этот файл целиком. */
+
 :root{
-  --accent:#3A25AD; --deep:#221567; --pink:#DC51BC; --soft:#F7D0EE;
-  --paper:#FEF4FC; --green:#0C7A58;
+  color-scheme:dark;
+  /* бордо с референса: тёмный угол #430B15, свечение #6D1925, низ #5F1520 */
+  --wine:#430B15; --wine-deep:#3A0911; --wine-mid:#5F1520; --wine-hi:#6D1925;
+  /* золото: слово «привет» #BF944E, плашка кнопки #CFA047 */
+  --gold:#C0964F; --gold-hi:#D9B26A; --gold-btn:#CFA047; --gold-ink:#3E0A12;
+  --paper:#470D18; --soft:rgba(192,150,79,.10);
+  --ink:#F2E3C6; --ink-2:#D9C09A; --ink-3:#C6AC84;
+  --line:rgba(192,150,79,.26);
+  --accent:#C0964F;
+  --display:"Philosopher",Georgia,serif;
+  --body:"Manrope","Golos Text",system-ui,sans-serif;
+  --r:22px;
 }
-body{background:var(--paper)}
-.top{background:#DC51BC}
-.top.scrolled{border-color:rgba(255,255,255,.28)}
-h1,h2{color:var(--deep)}
-.eyebrow{color:var(--green)}
-.case-text .open{color:var(--green)}
-.price .sum{color:var(--deep)}
-.steps h3{color:var(--deep)}
-.steps li::before{background:var(--pink)}
-.final{background:var(--pink)}
-.final h2{color:#fff}
-.final .btn-ghost{background:var(--soft);color:#5E5496}
-.final .btn-ghost:hover{background:#FBE6F6}
-.badge.demo{background:#EDF5F1}
-.browser .bar{background:#EDF5F1}
-.phone .screen{background:#EDF5F1}
-.typing{background:#EDF5F1}
-.chat{background:var(--soft)}
-.hero .btn-main{background:var(--pink);box-shadow:0 12px 26px -14px var(--pink)}
-.btn{min-height:48px;padding:15px 26px}
+
+html{background:var(--wine-deep)}
+body{
+  background:var(--paper);
+  color:var(--ink);
+  font-weight:500;
+  -webkit-font-smoothing:antialiased;
+}
+/* градиент держится на месте и не растягивается на всю длину страницы */
+body::before{
+  content:""; position:fixed; inset:0; z-index:-1; pointer-events:none;
+  background:
+    radial-gradient(115% 90% at 80% 24%, #7A1E2A 0%, rgba(109,25,37,0) 64%),
+    radial-gradient(85% 80% at 10% 96%, #5A1220 0%, rgba(88,18,32,0) 58%),
+    linear-gradient(148deg, var(--wine) 0%, #4E101A 48%, var(--wine-mid) 100%);
+}
+::selection{background:rgba(207,160,71,.35);color:#FFF6E4}
+
+/* ── типографика ───────────────────────────────────────────── */
+h1,h2,h3,.brand,.facts b,.price .sum,.gal__name,.gal__label,.gal__num,
+.steps li::before,.case-text h3,.chat .who b,.hello b{font-family:var(--display);font-weight:700}
+h1,h2,h3{letter-spacing:0;color:var(--gold)}
+h1 em{color:var(--gold-hi)}
+.eyebrow{color:var(--gold-hi);font-weight:600}
+.lead,.block-head p,.facts{color:var(--ink-2)}
+.facts b{color:var(--gold-hi)}
+.gal__note,.gal__more > span{font-weight:500}
+
+/* ── кнопки и ссылки ───────────────────────────────────────── */
+:focus-visible{outline-color:var(--gold-hi)}
+.btn-main{background:var(--gold-btn);color:var(--gold-ink);font-weight:600;
+  box-shadow:0 14px 30px -16px rgba(0,0,0,.75)}
+.btn-main:hover{background:var(--gold-hi)}
+.btn-ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+.btn-ghost:hover{background:rgba(192,150,79,.14);color:var(--gold-hi);box-shadow:inset 0 0 0 1.5px var(--gold)}
+.btn{font-weight:600;min-height:48px;padding:15px 26px}
 .top .btn{min-height:36px;padding:11px 18px}
+.gal__open{color:var(--gold-hi)}
+.case-text .open{color:var(--gold-hi)}
+
+/* ── шапка ─────────────────────────────────────────────────── */
+.top{background:rgba(58,9,17,.82);border-bottom-color:transparent}
+.top.scrolled{border-color:var(--line)}
+.brand{color:var(--ink)}
+.brand i{background:var(--gold-btn);color:var(--gold-ink)}
+
+/* ── первый экран ──────────────────────────────────────────── */
+.hello{background:var(--gold-btn);color:var(--gold-ink);border-radius:14px;
+  padding:5px 18px 5px 5px;box-shadow:0 10px 24px -16px rgba(0,0,0,.8)}
+.hello b{background:var(--gold-ink);color:var(--gold-hi)}
+.hello img{border:2px solid var(--gold-ink)}
+.fan::before{background:radial-gradient(closest-side,rgba(192,150,79,.14),transparent 72%)}
+.fan.empty{background:rgba(192,150,79,.08);color:var(--ink-3)}
+
+/* ── телефоны и рамки браузера ─────────────────────────────── */
+.phone{background:#2B0810;box-shadow:0 40px 60px -30px rgba(0,0,0,.7),inset 0 0 0 2px rgba(192,150,79,.32)}
+.phone .notch{background:#2B0810}
+.phone .screen{background:#4A0F1A}
+.browser{background:#4A0F1A;box-shadow:0 30px 50px -30px rgba(0,0,0,.75),0 0 0 1px var(--line)}
+.browser .bar{background:#52111C}
+.browser .bar i{background:rgba(192,150,79,.45)}
+.browser .bar span{color:var(--ink-3)}
+
+/* ── разделы, карточки работ (скрытый список под галереей) ─── */
+section.block{border-top-color:var(--line)}
+.case + .case{border-top-color:var(--line)}
+.badge.real{background:var(--gold-btn);color:var(--gold-ink)}
+.badge.demo{background:rgba(192,150,79,.10);color:var(--ink-2)}
+.badge.study{color:var(--gold-hi);box-shadow:inset 0 0 0 1.5px var(--gold)}
+.quote{background:rgba(192,150,79,.08)}
+.quote cite{color:var(--ink-3)}
+
+/* ── табы ниш ──────────────────────────────────────────────── */
+.tab{background:transparent;border-color:var(--line);color:var(--ink-2)}
+.tab .n{background:rgba(192,150,79,.16);color:var(--ink-3)}
+.tab:hover{background:rgba(192,150,79,.14);color:var(--ink);border-color:var(--line)}
+.tab:focus-visible{outline-color:var(--gold-hi)}
+.tab[aria-pressed="true"]{background:var(--gold-btn);border-color:var(--gold-btn);color:var(--gold-ink);
+  box-shadow:0 12px 26px -14px rgba(0,0,0,.85)}
+.tab[aria-pressed="true"] .n{background:rgba(62,10,18,.20);color:var(--gold-ink)}
+.tab[aria-pressed="true"]:hover{background:var(--gold-hi);border-color:var(--gold-hi);color:var(--gold-ink)}
+
+/* ── галерея работ ─────────────────────────────────────────── */
+.gal{background:linear-gradient(180deg,rgba(192,150,79,.10),rgba(192,150,79,.03));
+  border-color:var(--line)}
+.gal__label{color:var(--ink-3)}
+.gal__row{color:var(--ink-3);border-bottom-color:var(--line)}
+.gal__row:first-of-type{border-top-color:var(--line)}
+.gal__row:hover{color:var(--ink-2)}
+.gal__row[aria-current="true"]{color:var(--gold-hi)}
+.gal__row[aria-current="true"]:hover{color:var(--gold-hi)}
+.gal__row[aria-current="true"] .gal__num{color:var(--gold-hi)}
+.gal__more > span{color:var(--ink-2)}
+.gal__frame{background:#4A0F1A;box-shadow:0 30px 50px -30px rgba(0,0,0,.8),0 0 0 1px var(--line)}
+.gal__bar{background:#52111C}
+.gal__bar i{background:rgba(192,150,79,.45)}
+.gal__bar span{color:var(--ink-3)}
+.gal__pane{background:#52111C}
+.gal__note{color:var(--ink-2)}
+
+/* ── услуги и шаги ─────────────────────────────────────────── */
+.price{border-top-color:var(--line)}
+.price li{border-bottom-color:var(--line)}
+.price p{color:var(--ink-2)}
+.price .sum{color:var(--gold-hi)}
+.steps li{background:rgba(192,150,79,.08);box-shadow:inset 0 0 0 1px rgba(192,150,79,.18)}
+.steps li::before{background:var(--gold-btn);color:var(--gold-ink)}
+.steps p{color:var(--ink-2)}
+
+/* ── финальный блок с перепиской ───────────────────────────── */
+.final{background:linear-gradient(160deg,#360812 0%,#4A0F1A 55%,#58151F 100%);
+  color:var(--ink);box-shadow:inset 0 0 0 1px rgba(192,150,79,.22)}
+.final h2{color:var(--gold-hi)}
+.final p{color:var(--ink-2)}
+.final .eyebrow{color:var(--gold)}
+.final .btn-ghost{background:rgba(192,150,79,.10);color:var(--ink);
+  box-shadow:inset 0 0 0 1.5px rgba(192,150,79,.4)}
+.final .btn-ghost:hover{background:rgba(192,150,79,.2);color:var(--gold-hi)}
+.chat{background:#4C1019;color:var(--ink);
+  box-shadow:0 30px 60px -30px rgba(0,0,0,.8),inset 0 0 0 1px var(--line)}
+.chat .who{border-bottom-color:var(--line)}
+.chat .who b{background:var(--gold-btn);color:var(--gold-ink)}
+.chat .who small{color:var(--gold-hi)}
+.bubble{background:var(--gold-btn);color:var(--gold-ink);font-weight:500}
+.bubble-time{color:var(--ink-3)}
+.typing{background:rgba(192,150,79,.16)}
+.typing i{background:var(--ink-3)}
+
+/* ── подвал и всплывающая плашка ───────────────────────────── */
+footer{color:var(--ink-3)}
+.toast{background:var(--gold-btn);color:var(--gold-ink);font-weight:600}
+
 </style>
 </head>
 <body>
@@ -351,7 +476,7 @@ h1,h2{color:var(--deep)}
 
   <section class="final reveal" id="write">
     <div>
-      <div class="eyebrow" style="color:rgba(255,255,255,.6)">Написать</div>
+      <div class="eyebrow" style="color:var(--gold-hi)">Написать</div>
       <h2 id="finalTitle">Покажу демо вашего сайта</h2>
       <p>Нажмите на мессенджер – сообщение уже набрано, останется отправить. Отвечаю в течение дня.</p>
       <div class="cta" data-cta></div>
@@ -388,7 +513,7 @@ h1,h2{color:var(--deep)}
 
   const cases = D.cases || [];
   const real = cases.filter((c) => c.kind === 'real').length;
-  const niches = [...new Set(cases.map((c) => c.niche).filter(Boolean))];
+  const niches = (D.groupLabels && D.groupLabels.length) ? D.groupLabels.map((g) => g[0]) : [...new Set(cases.map((c) => c.niche).filter(Boolean))];
   const word = (n, a, b, c) => { const m = n % 10, h = n % 100; return m === 1 && h !== 11 ? a : m >= 2 && m <= 4 && (h < 12 || h > 14) ? b : c; };
   $('facts').innerHTML = [
     cases.length ? `<span><b>${cases.length}</b>${word(cases.length, 'сайт', 'сайта', 'сайтов')} в работах</span>` : '',
