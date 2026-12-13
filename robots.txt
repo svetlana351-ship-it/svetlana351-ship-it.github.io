@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://snezhanna.com/sitemap.xml
+Sitemap: https://www.snezhanna.com/sitemap.xml
