@@ -540,10 +540,1146 @@ footer{color:var(--ink-3)}
 
 </style>
 <meta name="yandex-verification" content="bade1b7e0bbda883">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Сколько стоит сайт?","acceptedAnswer":{"@type":"Answer","text":"Три пакета: Старт – 15 000 ₽, Стандарт – 25 000 ₽, Под ключ – 35 000 ₽. Перенос на ваш домен или в Тильду – 3 000 ₽, сопровождение – 5 000 ₽ в месяц. Цена точная, без «от»."}},{"@type":"Question","name":"Можно посмотреть результат до оплаты?","acceptedAnswer":{"@type":"Answer","text":"Да. Соберу демо вашего сайта за 3 дня по карточке на Картах или вашему описанию – бесплатно. Платите, только если понравится."}},{"@type":"Question","name":"Сколько времени занимает работа?","acceptedAnswer":{"@type":"Answer","text":"Демо – 3 дня. Дальше правим словами, пока не понравится. Срок готового сайта называю, когда увижу объём и ваши материалы."}},{"@type":"Question","name":"Что нужно от меня, чтобы начать?","acceptedAnswer":{"@type":"Answer","text":"Название, услуги и цены, пара фотографий и ваши пожелания по цветам. Если есть карточка на Картах или старый сайт – хватит ссылки, остальное соберу сама."}},{"@type":"Question","name":"Смогу ли я сам менять тексты и цены?","acceptedAnswer":{"@type":"Answer","text":"Лендинг собираю своим кодом – он быстро открывается на телефоне. Если хотите менять тексты и цены сами, перенесу сайт в Тильду: там правится без меня."}},{"@type":"Question","name":"Кто покупает домен и хостинг?","acceptedAnswer":{"@type":"Answer","text":"Домен оформляем на вас – он останется вашим, даже если мы больше не работаем. Помогу выбрать и подключить, доступы передаю вам."}},{"@type":"Question","name":"Откуда фотографии?","acceptedAnswer":{"@type":"Answer","text":"Лучше ваши: живые фото вызывают больше доверия. Если своих нет – обсудим: соберу сайт на цвете и типографике или подберём снимки вместе."}},{"@type":"Question","name":"А если демо не понравится?","acceptedAnswer":{"@type":"Answer","text":"Ничего не платите. Скажете, что не так, – переделаю или остановимся на этом."}},{"@type":"Question","name":"Делаете интернет-магазины?","acceptedAnswer":{"@type":"Answer","text":"Лендинги и сайты-визитки – да. Магазины с корзиной и оплатой не беру: если нужен такой, скажу сразу, чтобы не тратить ваше время."}},{"@type":"Question","name":"Будет ли сайт виден в поиске?","acceptedAnswer":{"@type":"Answer","text":"Сделаю заголовок и описание страницы, аккуратную разметку и понятные адреса. Продвижением не занимаюсь – сайт будет готов к работе с вашим SEO-специалистом."}},{"@type":"Question","name":"Что после сдачи?","acceptedAnswer":{"@type":"Answer","text":"Сайт ваш. В пакете «Под ключ» первый месяц поддержки уже входит. Дальше, если понадобятся новые блоки, другие цены или фото, – сопровождение за 5 000 ₽ в месяц, правлю по вашим словам."}},{"@type":"Question","name":"А вы работаете в моём городе?","acceptedAnswer":{"@type":"Answer","text":"Работаю удалённо по всей России – и не только: один из сайтов в работах сделан для мастера из Берлина. Город не важен, важны услуги и цены."}},{"@type":"Question","name":"Как происходит оплата?","acceptedAnswer":{"@type":"Answer","text":"Стоимость и порядок оплаты согласуем до начала работ. Демо бесплатное, поэтому вы платите уже за то, что видели."}}]}</script>
+<style id="nav-css">
+/* ── Меню в шапке и блок «Пакеты и цены» ────────────────────────────────
+   Собрано 13.12.2026 по просьбе Снежанны: «давай меню оформим, добавь
+   в него „Пакеты и цены“». Стили живут отдельным файлом, потому что
+   _build.mjs подставляет их целиком после темы – иначе палитра
+   «бордо и золото» перебивает размеры и отступы меню.
+
+   Карточки пакетов собраны по раскладке элемента №12 из «Моей галереи»
+   (папка VS-47, «Тарифы: Starter, Pro, Premium»): три карточки в ряд,
+   средняя выше и выделена, плашка сверху, цена крупно, кнопка на всю
+   ширину сразу под ценой, список возможностей с галочками в кружке.
+   Из чужого оформления взята только раскладка – цвета, шрифты и радиусы
+   свои: бордо, золото, Philosopher и Manrope. */
+
+/* заголовки секций не должны прятаться под закреплённой шапкой */
+#works,
+#packages,
+#included,
+#how,
+#faq,
+#write {
+  scroll-margin-top: 84px;
+}
+
+/* ── меню на компьютере ───────────────────────────────────────────────── */
+.nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(14px, 2vw, 30px);
+  margin-left: auto;
+  margin-right: clamp(14px, 2vw, 28px);
+}
+
+.nav a {
+  position: relative;
+  font: 600 14.5px/1 var(--body);
+  color: var(--ink-2);
+  text-decoration: none;
+  padding: 10px 2px;
+  border-radius: 8px;
+  white-space: nowrap;
+  transition: color .2s ease;
+}
+
+.nav a::after {
+  content: "";
+  position: absolute;
+  left: 2px;
+  right: 2px;
+  bottom: 4px;
+  height: 1.5px;
+  background: var(--gold);
+  border-radius: 2px;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform .28s cubic-bezier(.2, .7, .2, 1);
+}
+
+.nav a:hover,
+.nav a:focus-visible {
+  color: var(--gold-hi);
+}
+
+.nav a:hover::after,
+.nav a:focus-visible::after {
+  transform: scaleX(1);
+}
+
+.nav a:focus-visible {
+  outline: 3px solid var(--gold-hi);
+  outline-offset: 4px;
+}
+
+/* ── кнопка-бургер: видна только на телефоне ──────────────────────────── */
+.burger {
+  display: none;
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 5px;
+  flex: none;
+  transition: background .2s ease;
+}
+
+.burger span {
+  display: block;
+  width: 22px;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+  transition: transform .25s ease, opacity .2s ease;
+}
+
+.burger:hover {
+  background: rgba(192, 150, 79, .16);
+}
+
+.burger:focus-visible {
+  outline: 3px solid var(--gold-hi);
+  outline-offset: 3px;
+}
+
+.top.menu-open .burger span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.top.menu-open .burger span:nth-child(2) {
+  opacity: 0;
+}
+
+.top.menu-open .burger span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* ── меню на телефоне: выпадает из шапки, ссылки столбиком ────────────── */
+@media (max-width: 900px) {
+  .burger {
+    display: inline-flex;
+    margin-left: auto;
+    order: 3;
+  }
+
+  .top .btn {
+    order: 5;
+  }
+
+  .nav {
+    order: 4;
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    margin: 0;
+    padding: 6px 16px 14px;
+    background: rgba(48, 8, 15, .985);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+    box-shadow: 0 22px 34px -26px #000;
+  }
+
+  .top.menu-open .nav {
+    display: flex;
+  }
+
+  .nav a {
+    padding: 15px 4px;
+    font-size: 16px;
+    color: var(--ink);
+    border-bottom: 1px solid rgba(192, 150, 79, .18);
+    border-radius: 0;
+  }
+
+  .nav a:last-child {
+    border-bottom: 0;
+  }
+
+  .nav a::after {
+    display: none;
+  }
+
+  .nav a:hover,
+  .nav a:focus-visible {
+    color: var(--gold-hi);
+  }
+}
+
+/* тесно в шапке на узком телефоне: кнопка и подпись у логотипа мельче,
+   но имя остаётся – до 360 px влезает */
+@media (max-width: 460px) {
+  .top .btn {
+    padding: 10px 15px;
+    font-size: 13.5px;
+  }
+}
+
+@media (max-width: 420px) {
+  .brand {
+    font-size: 13.5px;
+    gap: 8px;
+  }
+
+  .brand i {
+    width: 28px;
+    height: 28px;
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 340px) {
+  .brand span {
+    display: none;
+  }
+}
+
+/* ── цифры на первом экране: работы, ниши, цена, демо ─────────────────── */
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: 34px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+  color: var(--ink-2);
+}
+
+.facts span {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+  padding: 0 clamp(10px, 1.4vw, 18px);
+  border-left: 1px solid var(--line);
+}
+
+.facts span:first-child {
+  padding-left: 0;
+  border-left: 0;
+}
+
+.facts b {
+  display: block;
+  margin: 0;
+  font: 700 clamp(19px, 2vw, 24px)/1 var(--display);
+  color: var(--gold-hi);
+  letter-spacing: -.01em;
+  white-space: nowrap;
+}
+
+.facts i {
+  font-style: normal;
+  font: 500 13px/1.3 var(--body);
+  color: var(--ink-2);
+}
+
+/* на телефоне клетки встают 2×2, разделители только между столбцами */
+@media (max-width: 640px) {
+  .facts {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px 0;
+    margin-top: 28px;
+    padding-top: 20px;
+  }
+
+  .facts span {
+    padding: 0 0 0 16px;
+  }
+
+  .facts span:nth-child(odd) {
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  .facts b {
+    font-size: 20px;
+  }
+
+  .facts i {
+    font-size: 13px;
+  }
+}
+
+/* ── «Что входит в каждый сайт»: тихий список в две колонки ───────────── */
+.incl {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--line);
+}
+
+@media (min-width: 860px) {
+  .incl {
+    grid-template-columns: 1fr 1fr;
+    column-gap: clamp(24px, 4vw, 56px);
+  }
+}
+
+.incl li {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  padding: 20px 0 20px 22px;
+  border-bottom: 1px solid var(--line);
+}
+
+.incl li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 29px;
+  width: 10px;
+  height: 1.5px;
+  background: var(--gold-btn);
+}
+
+.incl b {
+  font: 700 17px/1.25 var(--display);
+  color: var(--gold-hi);
+  letter-spacing: 0;
+  hyphens: none;
+}
+
+.incl span {
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+
+.incl-note {
+  margin: 22px 0 0;
+  max-width: 72ch;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--ink-3);
+}
+
+@media (max-width: 640px) {
+  .incl li {
+    padding: 18px 0 18px 20px;
+  }
+
+  .incl li::before {
+    top: 26px;
+  }
+
+  .incl b {
+    font-size: 16px;
+  }
+
+  .incl span {
+    font-size: 14.5px;
+  }
+}
+
+/* ── «Частые вопросы»: аккордеон на details, без скрипта ──────────────── */
+.faq {
+  border-top: 1px solid var(--line);
+}
+
+.faq__item {
+  border-bottom: 1px solid var(--line);
+}
+
+.faq summary {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 20px 0;
+  cursor: pointer;
+  list-style: none;
+  font: 700 clamp(16px, 1.6vw, 19px)/1.35 var(--display);
+  color: var(--gold-hi);
+  hyphens: none;
+  transition: color .2s ease;
+}
+
+.faq summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq summary::after {
+  content: "+";
+  flex: none;
+  font: 400 22px/1 var(--body);
+  color: var(--gold);
+  transition: transform .25s ease;
+}
+
+.faq__item[open] summary::after {
+  content: "−";
+  transform: none;
+}
+
+.faq summary:hover {
+  color: var(--gold);
+}
+
+.faq summary:focus-visible {
+  outline: 3px solid var(--gold-hi);
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+
+.faq__a {
+  max-width: 78ch;
+  padding: 0 0 22px;
+}
+
+.faq__a p {
+  margin: 0;
+  font-size: 15.5px;
+  line-height: 1.55;
+  color: var(--ink-2);
+}
+
+@media (max-width: 640px) {
+  .faq summary {
+    padding: 17px 0;
+    font-size: 16px;
+    gap: 14px;
+  }
+
+  .faq__a p {
+    font-size: 15px;
+  }
+}
+
+/* ── «Кому подойду, а кому нет»: два блока в обводке, знаки рисуются ──── */
+.fit {
+  display: grid;
+  gap: 18px;
+}
+
+@media (min-width: 820px) {
+  .fit {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.fit__col {
+  min-width: 0;
+  padding: clamp(22px, 2.4vw, 30px);
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  background: linear-gradient(180deg, rgba(192, 150, 79, .08), rgba(192, 150, 79, .02));
+}
+
+.fit__col--no {
+  background: transparent;
+}
+
+.fit__col h3 {
+  margin: 0 0 18px;
+  font: 700 clamp(18px, 1.8vw, 22px)/1.2 var(--display);
+  color: var(--gold-hi);
+  letter-spacing: 0;
+  hyphens: none;
+}
+
+.fit__col--no h3 {
+  color: var(--ink-2);
+}
+
+.fit__list {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.fit__list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 15.5px;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+
+/* знак: тонкая линия, которая прорисовывается от начала к концу.
+   pathLength="1" в разметке – поэтому dasharray и dashoffset считаются в единицах пути */
+.fit__mark {
+  flex: none;
+  width: 21px;
+  height: 21px;
+  margin-top: 2px;
+  overflow: visible;
+}
+
+.fit__mark path {
+  fill: none;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+
+.fit__mark--check path {
+  stroke: var(--gold-btn);
+}
+
+.fit__mark--cross path {
+  stroke: var(--ink-3);
+  stroke-width: 2.2;
+}
+
+/* рисунок идёт по очереди: 140 мс между строками, старт – когда блок показался */
+.fit.in .fit__mark path {
+  animation: fitDraw .46s cubic-bezier(.6, 0, .3, 1) forwards;
+  animation-delay: calc(var(--i, 0) * 140ms + 120ms);
+}
+
+@keyframes fitDraw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .fit__list li {
+    font-size: 15px;
+    gap: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fit__mark path {
+    stroke-dashoffset: 0;
+  }
+
+  .fit.in .fit__mark path {
+    animation: none;
+  }
+}
+/* ── пакеты: ряд из трёх, средний выделен (элемент №12 → бордо и золото) ─ */
+.packs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
+  gap: clamp(14px, 1.8vw, 22px);
+}
+
+.pack {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+  padding: 30px 26px 28px;
+  border-radius: var(--r);
+  background: linear-gradient(180deg, rgba(192, 150, 79, .11), rgba(192, 150, 79, .03));
+  box-shadow: inset 0 0 0 1px var(--line);
+  transition: transform .35s cubic-bezier(.2, .8, .2, 1), box-shadow .35s ease;
+  hyphens: none;
+}
+
+.pack:hover {
+  transform: translateY(-4px);
+  box-shadow: inset 0 0 0 1px rgba(192, 150, 79, .55), 0 24px 44px -30px #000;
+}
+
+/* средняя: золотая, выше соседок, плашка висит сверху и в высоту не входит */
+.pack--lead {
+  padding-top: 38px;
+  padding-bottom: 36px;
+  background: linear-gradient(180deg, #DCB368 0%, var(--gold-btn) 58%, #C6923C 100%);
+  color: var(--gold-ink);
+  box-shadow: 0 26px 60px -30px rgba(0, 0, 0, .8);
+}
+
+.pack--lead:hover {
+  box-shadow: 0 30px 66px -26px rgba(0, 0, 0, .9);
+}
+
+.pack__badge {
+  position: absolute;
+  top: -16px;
+  left: 50%;
+  transform: translateX(-50%);
+  margin: 0;
+  padding: 8px 15px;
+  border-radius: 999px;
+  background: var(--gold-ink);
+  color: var(--gold-hi);
+  box-shadow: inset 0 0 0 1px rgba(192, 150, 79, .55);
+  font: 700 10.5px/1 var(--body);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.pack__head {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.pack h3 {
+  margin: 0;
+  font: 700 clamp(21px, 1.9vw, 25px)/1.2 var(--display);
+  color: var(--gold);
+  letter-spacing: 0;
+  hyphens: none;
+}
+
+.pack--lead h3 {
+  color: var(--gold-ink);
+}
+
+.pack__desc {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.4;
+  color: var(--ink-2);
+}
+
+.pack--lead .pack__desc {
+  color: rgba(62, 10, 18, .88);
+}
+
+.pack__price {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 2px 7px;
+  margin: 10px 0 2px;
+}
+
+.pack__price b {
+  font: 700 clamp(32px, 3vw, 40px)/1 var(--display);
+  color: var(--gold-hi);
+  letter-spacing: -.02em;
+}
+
+.pack__price span {
+  font: 500 14px/1 var(--body);
+  color: var(--ink-3);
+}
+
+.pack--lead .pack__price b {
+  color: var(--gold-ink);
+}
+
+.pack--lead .pack__price span {
+  color: rgba(62, 10, 18, .88);
+}
+
+.pack__cta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 46px;
+  padding: 0 18px;
+  border-radius: 999px;
+  background: var(--gold-btn);
+  color: var(--gold-ink);
+  font: 600 14.5px/1 var(--body);
+  text-decoration: none;
+  text-align: center;
+  transition: background .2s ease, transform .12s ease;
+}
+
+.pack__cta:hover {
+  background: var(--gold-hi);
+}
+
+.pack__cta:active {
+  transform: scale(.99);
+}
+
+.pack__cta:focus-visible {
+  outline: 3px solid var(--gold-hi);
+  outline-offset: 3px;
+}
+
+.pack--lead .pack__cta {
+  background: var(--gold-ink);
+  color: var(--gold-hi);
+}
+
+.pack--lead .pack__cta:hover {
+  background: #51101A;
+}
+
+.pack--lead .pack__cta:focus-visible {
+  outline-color: var(--gold-ink);
+  outline-offset: 4px;
+}
+
+.pack__label {
+  margin: 2px 0 0;
+  font: 600 10.5px/1.4 var(--body);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.pack--lead .pack__label {
+  color: rgba(62, 10, 18, .88);
+}
+
+.pack__list {
+  display: grid;
+  gap: 11px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pack__list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 14.5px;
+  line-height: 1.45;
+  color: var(--ink-2);
+}
+
+.pack__list svg {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin-top: 1px;
+  color: var(--gold);
+}
+
+.pack--lead .pack__list li {
+  color: rgba(62, 10, 18, .9);
+}
+
+.pack--lead .pack__list svg {
+  color: rgba(62, 10, 18, .78);
+}
+
+/* части карточек пакетов: слоган, «Кому», итог */
+.pack__tagline {
+  margin: 4px 0 0;
+  font-size: 14.5px;
+  line-height: 1.4;
+  color: var(--ink-2);
+}
+
+.pack--lead .pack__tagline {
+  color: rgba(62, 10, 18, .88);
+}
+
+.pack__who {
+  margin: 10px 0 0;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--ink-3);
+}
+
+.pack__who b {
+  font-weight: 600;
+  color: var(--ink-2);
+}
+
+.pack--lead .pack__who {
+  color: rgba(62, 10, 18, .8);
+}
+
+.pack--lead .pack__who b {
+  color: rgba(62, 10, 18, .95);
+}
+
+.pack__list li b {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.pack--lead .pack__list li b {
+  color: var(--gold-ink);
+}
+
+.pack__result {
+  margin: auto 0 0;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--gold-hi);
+}
+
+.pack--lead .pack__result {
+  border-top-color: rgba(62, 10, 18, .28);
+  color: rgba(62, 10, 18, .95);
+}
+
+/* «Ещё услуги» под карточками и строка «от вас» */
+.extras {
+  margin-top: 26px;
+  border-top: 1px solid var(--line);
+}
+
+.extras__label {
+  margin: 16px 0 0;
+  font: 600 10.5px/1.4 var(--body);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.extras__list {
+  display: grid;
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.extras__list li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 4px 20px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.extras__name {
+  font: 700 16px/1.25 var(--display);
+  color: var(--gold-hi);
+  hyphens: none;
+}
+
+.extras__desc {
+  grid-column: 1;
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--ink-2);
+}
+
+.extras__sum {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  font: 700 17px/1 var(--display);
+  color: var(--gold-hi);
+  white-space: nowrap;
+}
+
+.pack-note {
+  margin: 20px 0 0;
+  max-width: 74ch;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--ink-3);
+}
+
+/* ── промостраница: мини-блок под строками «Ещё услуги» ───────────────── */
+.promo {
+  margin-top: 18px;
+  padding: clamp(20px, 2.4vw, 28px);
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  background: linear-gradient(180deg, rgba(192, 150, 79, .09), rgba(192, 150, 79, .02));
+}
+
+.promo__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.promo__head h3 {
+  margin: 0;
+  font: 700 clamp(19px, 1.9vw, 23px)/1.2 var(--display);
+  color: var(--gold);
+  letter-spacing: 0;
+  hyphens: none;
+}
+
+.promo__price {
+  font: 700 clamp(20px, 2vw, 26px)/1 var(--display);
+  color: var(--gold-hi);
+  white-space: nowrap;
+}
+
+.promo__note {
+  margin: 8px 0 0;
+  max-width: 70ch;
+  font-size: 14.5px;
+  line-height: 1.45;
+  color: var(--ink-2);
+}
+
+.promo__list {
+  display: grid;
+  gap: 12px;
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 760px) {
+  .promo__list {
+    grid-template-columns: 1fr 1fr;
+    gap: 14px 30px;
+  }
+}
+
+.promo__list li {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding-left: 18px;
+  font-size: 14.5px;
+  line-height: 1.45;
+  color: var(--ink-2);
+}
+
+.promo__list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: .62em;
+  width: 8px;
+  height: 1.5px;
+  background: var(--gold-btn);
+}
+
+.promo__list b {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+/* ── «Что проверяю перед сдачей»: пять карточек в обводке ─────────────── */
+.checks {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.checks li {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 22px 22px 24px;
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  background: linear-gradient(180deg, rgba(192, 150, 79, .09), rgba(192, 150, 79, .02));
+  min-width: 0;
+}
+
+.checks__num {
+  font: 700 12px/1 var(--display);
+  letter-spacing: .12em;
+  color: var(--ink-3);
+}
+
+.checks li b {
+  display: block;
+  font: 700 17px/1.25 var(--display);
+  color: var(--gold-hi);
+  letter-spacing: 0;
+  hyphens: none;
+}
+
+.checks li div span {
+  display: block;
+  margin-top: 6px;
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+
+@media (min-width: 640px) and (max-width: 979px) {
+  .checks {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .checks {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .checks li {
+    padding: 20px 20px 22px;
+  }
+
+  .checks li b {
+    font-size: 16px;
+  }
+
+  .checks li div span {
+    font-size: 14.5px;
+  }
+}
+/* ── подвал: разделы, связь и политика ────────────────────────────────── */
+.foot {
+  display: block;
+  margin-top: 40px;
+  padding: 0;
+  border-top: 1px solid var(--line);
+  color: var(--ink-3);
+  font-size: 14px;
+}
+
+.foot__top {
+  display: grid;
+  gap: 26px;
+  padding-top: 38px;
+  padding-bottom: 28px;
+}
+
+@media (min-width: 820px) {
+  .foot__top {
+    grid-template-columns: 1.5fr .8fr .8fr;
+    gap: 40px;
+    padding-top: 46px;
+    padding-bottom: 34px;
+  }
+}
+
+.foot__name {
+  margin: 0;
+  font: 700 20px/1.2 var(--display);
+  color: var(--gold);
+  letter-spacing: 0;
+}
+
+.foot__note {
+  margin: 10px 0 0;
+  max-width: 38ch;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+
+.foot__col a {
+  display: block;
+  width: fit-content;
+  padding: 5px 0;
+  font-size: 14.5px;
+  color: var(--ink-2);
+  text-decoration: none;
+  transition: color .2s ease;
+}
+
+.foot__col a:hover,
+.foot__col a:focus-visible {
+  color: var(--gold-hi);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.foot__label {
+  margin: 0 0 8px;
+  font: 600 10.5px/1.4 var(--body);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.foot__bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 24px;
+  padding-top: 16px;
+  padding-bottom: 34px;
+  border-top: 1px solid var(--line);
+  font-size: 13.5px;
+  color: var(--ink-3);
+}
+
+.foot__policy {
+  color: var(--gold-hi);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(217, 178, 106, .45);
+  padding-bottom: 1px;
+  transition: color .2s ease, border-color .2s ease;
+}
+
+.foot__policy:hover,
+.foot__policy:focus-visible {
+  color: #EFCF94;
+  border-color: #EFCF94;
+}
+
+/* ── телефон: одна колонка, карточки во всю ширину ────────────────────── */
+@media (max-width: 900px) {
+  .packs {
+    grid-template-columns: 1fr;
+    align-items: stretch;
+    gap: 28px;
+  }
+
+  .pack,
+  .pack--lead {
+    padding: 26px 22px 24px;
+  }
+}
+
+@media (max-width: 520px) {
+  .pack,
+  .pack--lead {
+    border-radius: 18px;
+  }
+
+  .pack__price b {
+    font-size: 32px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pack,
+  .pack:hover {
+    transition: none;
+    transform: none;
+  }
+
+  .pack__cta,
+  .pack__cta:active {
+    transition: none;
+    transform: none;
+  }
+}
+
+</style>
 </head>
 <body>
 <header class="top"><div class="wrap">
   <a class="brand" href="#"><i id="brandInit"></i><span id="brandName"></span></a>
+  <nav class="nav" id="nav" aria-label="Разделы страницы">
+    <a href="#works">Работы</a>
+    <a href="#packages">Пакеты и цены</a>
+    <a href="#included">Что входит</a>
+    <a href="#how">Как работаю</a>
+  </nav>
+  <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="nav" aria-label="Открыть меню"><span></span><span></span><span></span></button>
   <a class="btn btn-main" href="#write">Написать</a>
 </div></header>
 
@@ -554,7 +1690,7 @@ footer{color:var(--ink-3)}
       <h1 id="h1">Сайты для малого бизнеса<br><em>по всей России</em></h1>
       <p class="lead" id="lead">Соберу демо вашего сайта до разговора: смотрите результат и решаете. Работаю удалённо, по всей России.</p>
       <div class="cta" data-cta></div>
-      <div class="facts" id="facts"><span><b>20</b> сайтов в работах</span><span><b>10</b> ниш</span></div>
+      <div class="facts" id="facts"><span><b>20</b><i>сайтов в работах</i></span><span><b>10</b><i>ниш</i></span><span><b>от 15 000 ₽</b><i>лендинг</i></span><span><b>0 ₽</b><i>демо за 3 дня</i></span></div>
     </div>
     <div class="fan" id="fan" aria-label="Мои работы"></div>
   </section>
@@ -567,14 +1703,118 @@ footer{color:var(--ink-3)}
     <noscript><ul class="works-plain"><li><a href="https://svetlana351-ship-it.github.io/flystudio/">Flystudio</a> – Студия фитнеса и растяжки, Махачкала</li><li><a href="https://svetlana351-ship-it.github.io/universal/">Universal</a> – Тренажёрный зал и единоборства, Махачкала</li><li><a href="https://svetlana351-ship-it.github.io/total-bodi/">Total Body</a> – Женская студия фитнеса, Махачкала</li><li><a href="https://svetlana351-ship-it.github.io/kedrovii-terem/">Кедровый Терем</a> – Дома и бани из кедра, Калуга</li><li><a href="https://svetlana351-ship-it.github.io/garmonia/">Гармония</a> – Дома из арболита, Курган</li><li><a href="https://svetlana351-ship-it.github.io/fundament-stroi/">Фундамент-строй</a> – Винтовые сваи и фундаменты, Курган</li><li><a href="https://svetlana351-ship-it.github.io/art-siti-stroi/">Арт Сити Строй</a> – Строительство и отделка, Калуга</li><li><a href="https://svetlana351-ship-it.github.io/poselki-site/">Земля и Свет</a> – Коттеджные посёлки, Подмосковье</li><li><a href="https://svetlana351-ship-it.github.io/nordika-landing/">NORDIKA</a> – Дизайн интерьера</li><li><a href="https://svetlana351-ship-it.github.io/vetclinic-demo/">Ветклиника (демо)</a> – Ветеринарная клиника</li><li><a href="https://svetlana351-ship-it.github.io/vetclinic-v2/">Айболит Плюс</a> – Ветклиника, Волгоград</li><li><a href="https://svetlana351-ship-it.github.io/komputer-drug/">Компьютерный Друг</a> – Ремонт телефонов и ноутбуков, Миасс</li><li><a href="https://svetlana351-ship-it.github.io/inzener-zentr-miass/">Компьютерный Инженер-центр</a> – Ремонт ноутбуков и ПК, Миасс</li><li><a href="https://svetlana351-ship-it.github.io/printspirit/">Принтспирит</a> – Ремонт оргтехники, Миасс</li><li><a href="https://svetlana351-ship-it.github.io/volt-miass/">Вольт</a> – Ремонт электроники, Миасс</li><li><a href="https://svetlana351-ship-it.github.io/volgograd-rm-service/">RM Service</a> – Автосервис, Волгоград</li><li><a href="https://svetlana351-ship-it.github.io/avtolegion-servis/">АвтоЛегион-Сервис</a> – Автосервис, Волгоград</li><li><a href="https://svetlana351-ship-it.github.io/dekor-demo/">Флёр</a> – Оформление свадеб и праздников, Казань</li><li><a href="https://svetlana351-ship-it.github.io/vertikal-doors/">Вертикаль</a> – Дверная мануфактура, Москва</li><li><a href="https://svetlana351-ship-it.github.io/handyman-demo/">FixWerk Meisterbetrieb</a> – Сантехник и электрик на выезде, Берлин</li></ul></noscript>
   </section>
 
-  <section class="block" id="services">
-    <div class="block-head reveal"><div><div class="eyebrow">Услуги и цены</div><h2>Что могу сделать для вас</h2></div><p>Точную цену назову, когда увижу задачу. Демо – бесплатно.</p></div>
-    <ul class="price reveal" id="price"><li><h3>Лендинг</h3><p>Одностраничный сайт под ваш бизнес: структура, тексты, дизайн, адаптив от телефона до компьютера.</p><span class="sum">от 10 000 ₽</span></li><li><h3>Перенос на Тильду<br>или другой хостинг</h3><p>Перенесу готовый сайт на ваш домен или в Тильду, подключу формы заявок.</p><span class="sum">3 000 ₽</span></li><li><h3>Сопровождение</h3><p>Правки и обновления по вашим словам: новые блоки, цены, фото, тексты.</p><span class="sum">5 000 ₽/мес</span></li></ul>
+  <section class="block" id="packages">
+    <div class="block-head reveal"><div><div class="eyebrow">Пакеты и цены</div><h2>Что входит и сколько стоит</h2></div><p>Три пакета с точной ценой. Демо соберу бесплатно – платите, только если понравится.</p></div>
+    <div class="packs reveal">
+    <article class="pack">
+      <div class="pack__head">
+        <h3>Старт</h3>
+        <p class="pack__price"><b>15 000</b><span>₽</span></p>
+        <p class="pack__tagline">Аккуратная страница, на которую не стыдно дать ссылку</p>
+        <p class="pack__who"><b>Кому:</b> Небольшому бизнесу, которому нужна честная страница в интернете, а не «сайт ради галочки».</p>
+      </div>
+      <a class="pack__cta" href="#write">Написать</a>
+      <p class="pack__label">Что получаете</p>
+      <ul class="pack__list"><li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"/><path d="M8.4 12.2l2.5 2.5 4.7-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Разбор ниши и конкурентов.</b> Смотрю, что предлагают соседи по рынку, как подают услуги и что пишут в ценах, – и строю страницу так, чтобы вы отличались, а не повторяли чужой сайт.</span></li><li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"/><path d="M8.4 12.2l2.5 2.5 4.7-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>5 блоков.</b> Главная, о компании, цены – без «уточняйте по телефону», услуги и как найти. Плюс кнопки связи.</span></li><li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"/><path d="M8.4 12.2l2.5 2.5 4.7-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>2 круга правок.</b> Показываю готовое, вы говорите словами, что поменять, я правлю.</span></li><li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"/><path d="M8.4 12.2l2.5 2.5 4.7-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Открывается на телефоне и компьютере.</b> Проверяю на узком экране, а не только на своём мониторе.</span></li></ul>
+      <p class="pack__result">Страница-визитка, которая выглядит дороже, чем стоит.</p>
+    </article>
+    <article class="pack pack--lead">
+      <p class="pack__badge">Основной пакет</p>
+      <div class="pack__head">
+        <h3>Стандарт</h3>
+        <p class="pack__price"><b>25 000</b><span>₽</span></p>
+        <p class="pack__tagline">Страница, которая собирает заявки, а не просто рассказывает</p>
+        <p class="pack__who"><b>Кому:</b> Тем, кому мало «просто страницы» – нужны обращения от клиентов.</p>
+      </div>
+      <a class="pack__cta" href="#write">Написать</a>
+      <p class="pack__label">Что получаете</p>
+      <ul class="pack__list"><li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"/><path d="M8.4 12.2l2.5 2.5 4.7-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Всё из Старта</b></span></li><li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"/><path d="M8.4 12.2l2.5 2.5 4.7-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>8 блоков.</b> Три дополнительных – под вашу задачу: отзывы, фото работ, частые вопросы или «как мы работаем». Подберём под нишу.</span></li><li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"/><path d="M8.4 12.2l2.5 2.5 4.7-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Форма заявки или калькулятор.</b> Клиент оставляет заявку сам, без звонка, или считает примерную стоимость – и приходит уже тёплым.</span></li><li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"/><path d="M8.4 12.2l2.5 2.5 4.7-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Фото и тексты.</b> Не нужно искать фотографа и копирайтера: если своих фото нет, сделаю картинки и тексты под нишу.</span></li><li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"/><path d="M8.4 12.2l2.5 2.5 4.7-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>4 круга правок.</b> Два из Старта плюс два дополнительных.</span></li></ul>
+      <p class="pack__result">Страница работает менеджером: встречает, объясняет и забирает контакт.</p>
+    </article>
+    <article class="pack">
+      <div class="pack__head">
+        <h3>Под ключ</h3>
+        <p class="pack__price"><b>35 000</b><span>₽</span></p>
+        <p class="pack__tagline">Сайт собран, перенесён и передан вам в руки</p>
+        <p class="pack__who"><b>Кому:</b> Тем, кто хочет сайт целиком и возможность дальше править его самому.</p>
+      </div>
+      <a class="pack__cta" href="#write">Написать</a>
+      <p class="pack__label">Что получаете</p>
+      <ul class="pack__list"><li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"/><path d="M8.4 12.2l2.5 2.5 4.7-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Всё из Стандарта</b></span></li><li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"/><path d="M8.4 12.2l2.5 2.5 4.7-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>11 блоков.</b> Полная история бизнеса: от первого экрана до карты и формы.</span></li><li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"/><path d="M8.4 12.2l2.5 2.5 4.7-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Перенос в Тильду.</b> Сайт живёт на Тильде – вы сами меняете тексты и цены, без меня и без программиста.</span></li><li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"/><path d="M8.4 12.2l2.5 2.5 4.7-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Месяц поддержки.</b> После сдачи месяц правлю цены, названия и фото без доплат, плюс 2 правки в месяц – добавить или удалить блок.</span></li></ul>
+      <p class="pack__result">Сайт готов, работает и управляется вами.</p>
+    </article>
+  </div>
+    <div class="extras reveal">
+      <p class="extras__label">Ещё услуги</p>
+      <ul class="extras__list">
+        <li><span class="extras__name">Перенос на Тильду или другой хостинг</span><span class="extras__desc">Готовый сайт – на ваш домен или в Тильду, с формами заявок.</span><b class="extras__sum">3 000 ₽</b></li>
+        <li><span class="extras__name">Сопровождение</span><span class="extras__desc">Правки и обновления по вашим словам.</span><b class="extras__sum">5 000 ₽/мес</b></li>
+      </ul>
+    </div>
+    <aside class="promo reveal">
+      <div class="promo__head"><h3>Промостраница</h3><span class="promo__price">7 000 ₽</span></div>
+      <p class="promo__note">Одна страница под акцию, распродажу или запуск – без каталога и лишних разделов.</p>
+      <ul class="promo__list"><li><b>Первый экран с оффером</b><span>Крупный заголовок с сутью акции, таймер до конца и одна яркая кнопка.</span></li><li><b>Условия акции</b><span>Сроки, какие товары участвуют, как получить скидку – промокодом или автоматом в корзине.</span></li><li><b>Витрина</b><span>6–12 отобранных позиций с пометкой «хит акции» или «лучший подарок», а не весь каталог.</span></li><li><b>Доверие</b><span>Отзывы, гарантии и сроки доставки – до Нового года это критично.</span></li><li><b>Повторный призыв</b><span>Кнопка и напоминание о дедлайне внизу страницы.</span></li></ul>
+    </aside>
+    <p class="pack-note reveal">От вас: логотип и фото, если есть, список услуг и цены, контакты и адрес. Остальное – моя работа.</p>
+  </section>
+
+  <section class="block" id="included">
+    <div class="block-head reveal"><div><div class="eyebrow">Что входит</div><h2>Что входит в каждый сайт</h2></div><p>Это не опции за доплату: без этого сайт хуже приносит заявки.</p></div>
+    <ul class="incl reveal">
+      <li><b>Первый экран с ответом</b><span>Что вы делаете, где и сколько стоит – и кнопка связи. Посетитель понимает это за пять секунд.</span></li>
+      <li><b>Структура и тексты</b><span>Собираю по вашим услугам, ценам и вопросам клиентов, а не по чужому шаблону.</span></li>
+      <li><b>Дизайн под вашу нишу</b><span>Палитра, шрифт и подача из вашего дела: у фитнеса и дверной мануфактуры сайты не должны быть похожи.</span></li>
+      <li><b>Адаптив от 360 px</b><span>Проверяю на узком телефоне и на большом мониторе: без горизонтальной прокрутки, кнопки на всю ширину.</span></li>
+      <li><b>Заявка в один тап</b><span>Кнопка открывает WhatsApp, Telegram или MAX с готовым текстом. Если удобнее почта – ставлю форму.</span></li>
+      <li><b>Заголовок и превью ссылки</b><span>Заголовок вкладки, описание для поиска и картинка, которая разворачивается, когда ссылку отправляют в мессенджер.</span></li>
+      <li><b>Демо до оплаты</b><span>Собираю по карточке на Картах или вашему описанию: смотрите результат и решаете.</span></li>
+      <li><b>Перенос на ваш адрес</b><span>Свой домен или Тильда, подключение форм заявок и проверка на телефоне после переноса.</span></li>
+    </ul>
+    <p class="incl-note">Реклама и SEO-продвижение в цену не входят – сайт будет готов к работе с вашим маркетологом.</p>
+  </section>
+
+  <section class="block" id="fit">
+    <div class="block-head reveal"><div><div class="eyebrow">Честный отбор</div><h2>Кому подойду, а кому нет</h2></div><p>Так вы не потратите время ни на мои вопросы, ни на отказ.</p></div>
+    <div class="fit reveal">
+      <div class="fit__col fit__col--yes"><h3>Подойду, если</h3><ul class="fit__list"><li style="--i:0"><svg class="fit__mark fit__mark--check" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path pathLength="1" d="M4.6 12.7 9.6 17.8 19.6 6.8"/></svg><span>Салон, студия, сервис, мастер или небольшой магазин – одна-две понятные услуги.</span></li><li style="--i:1"><svg class="fit__mark fit__mark--check" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path pathLength="1" d="M4.6 12.7 9.6 17.8 19.6 6.8"/></svg><span>Сайта нет, или старый не открывается на телефоне.</span></li><li style="--i:2"><svg class="fit__mark fit__mark--check" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path pathLength="1" d="M4.6 12.7 9.6 17.8 19.6 6.8"/></svg><span>Нужно быстро и без студии: цену и срок обсуждаем без переговоров на месяц.</span></li><li style="--i:3"><svg class="fit__mark fit__mark--check" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path pathLength="1" d="M4.6 12.7 9.6 17.8 19.6 6.8"/></svg><span>Хотите увидеть результат до оплаты.</span></li><li style="--i:4"><svg class="fit__mark fit__mark--check" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path pathLength="1" d="M4.6 12.7 9.6 17.8 19.6 6.8"/></svg><span>Готовы объяснять правки словами, без технических заданий.</span></li></ul></div>
+      <div class="fit__col fit__col--no"><h3>Не подойду, если</h3><ul class="fit__list"><li style="--i:0"><svg class="fit__mark fit__mark--cross" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path pathLength="1" d="M7.2 7.2 16.8 16.8M16.8 7.2 7.2 16.8"/></svg><span>Интернет-магазин с корзиной, оплатой и складом.</span></li><li style="--i:1"><svg class="fit__mark fit__mark--cross" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path pathLength="1" d="M7.2 7.2 16.8 16.8M16.8 7.2 7.2 16.8"/></svg><span>Реклама и продвижение – настраивать и вести не берусь.</span></li><li style="--i:2"><svg class="fit__mark fit__mark--cross" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path pathLength="1" d="M7.2 7.2 16.8 16.8M16.8 7.2 7.2 16.8"/></svg><span>Личный кабинет, интеграции с CRM и 1С, портал на тысячи страниц.</span></li><li style="--i:3"><svg class="fit__mark fit__mark--cross" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path pathLength="1" d="M7.2 7.2 16.8 16.8M16.8 7.2 7.2 16.8"/></svg><span>Сайт нужен за один день.</span></li><li style="--i:4"><svg class="fit__mark fit__mark--cross" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path pathLength="1" d="M7.2 7.2 16.8 16.8M16.8 7.2 7.2 16.8"/></svg><span>Нужен большой подрядчик с договором, сметой и штатом.</span></li></ul></div>
+    </div>
   </section>
 
   <section class="block" id="how">
     <div class="block-head reveal"><div><div class="eyebrow">Как работаю</div><h2>От демо до сайта на вашем адресе</h2></div></div>
     <ol class="steps reveal" id="steps"><li><h3>Демо до оплаты</h3><p>Собираю демо вашего сайта по карточке на Картах или вашему описанию.</p></li><li><h3>Правки словами</h3><p>Говорите, что поменять, – меняю в тот же день.</p></li><li><h3>Ваш адрес</h3><p>Переношу сайт на ваш домен или в вашу Тильду.</p></li><li><h3>Готово</h3><p>Сайт работает и приводит заявки. Остаюсь на связи.</p></li></ol>
+  </section>
+
+  <section class="block" id="checks">
+    <div class="block-head reveal"><div><div class="eyebrow">Проверка</div><h2>Что проверяю перед сдачей</h2></div><p>То, что могу показать уже сейчас.</p></div>
+    <ul class="checks reveal">
+      <li><span class="checks__num">01</span><div><b>Четыре размера телефона</b><span>360, 375, 390 и 412 px: смотрю, что ничего не наезжает и не режется.</span></div></li>
+      <li><span class="checks__num">02</span><div><b>Контраст и целые слова</b><span>Текст читается, слова не рвутся переносами, заголовки не обрезаны.</span></div></li>
+      <li><span class="checks__num">03</span><div><b>Кнопки и ссылки</b><span>Каждая открывается, заявка уходит в мессенджер или на почту.</span></div></li>
+      <li><span class="checks__num">04</span><div><b>Заголовок и превью ссылки</b><span>В поиске понятная строка, в мессенджере разворачивается картинка.</span></div></li>
+      <li><span class="checks__num">05</span><div><b>Скорость</b><span>Смотрю, сколько страница грузится на телефоне, и убираю тяжёлое.</span></div></li>
+    </ul>
+  </section>
+
+  <section class="block" id="faq">
+    <div class="block-head reveal"><div><div class="eyebrow">Вопросы</div><h2>Частые вопросы</h2></div><p>Не нашли свой – напишите в мессенджер, отвечу лично.</p></div>
+    <div class="faq reveal">
+      <details class="faq__item"><summary>Сколько стоит сайт?</summary><div class="faq__a"><p>Три пакета: Старт – 15 000 ₽, Стандарт – 25 000 ₽, Под ключ – 35 000 ₽. Перенос на ваш домен или в Тильду – 3 000 ₽, сопровождение – 5 000 ₽ в месяц. Цена точная, без «от».</p></div></details>
+      <details class="faq__item"><summary>Можно посмотреть результат до оплаты?</summary><div class="faq__a"><p>Да. Соберу демо вашего сайта за 3 дня по карточке на Картах или вашему описанию – бесплатно. Платите, только если понравится.</p></div></details>
+      <details class="faq__item"><summary>Сколько времени занимает работа?</summary><div class="faq__a"><p>Демо – 3 дня. Дальше правим словами, пока не понравится. Срок готового сайта называю, когда увижу объём и ваши материалы.</p></div></details>
+      <details class="faq__item"><summary>Что нужно от меня, чтобы начать?</summary><div class="faq__a"><p>Название, услуги и цены, пара фотографий и ваши пожелания по цветам. Если есть карточка на Картах или старый сайт – хватит ссылки, остальное соберу сама.</p></div></details>
+      <details class="faq__item"><summary>Смогу ли я сам менять тексты и цены?</summary><div class="faq__a"><p>Лендинг собираю своим кодом – он быстро открывается на телефоне. Если хотите менять тексты и цены сами, перенесу сайт в Тильду: там правится без меня.</p></div></details>
+      <details class="faq__item"><summary>Кто покупает домен и хостинг?</summary><div class="faq__a"><p>Домен оформляем на вас – он останется вашим, даже если мы больше не работаем. Помогу выбрать и подключить, доступы передаю вам.</p></div></details>
+      <details class="faq__item"><summary>Откуда фотографии?</summary><div class="faq__a"><p>Лучше ваши: живые фото вызывают больше доверия. Если своих нет – обсудим: соберу сайт на цвете и типографике или подберём снимки вместе.</p></div></details>
+      <details class="faq__item"><summary>А если демо не понравится?</summary><div class="faq__a"><p>Ничего не платите. Скажете, что не так, – переделаю или остановимся на этом.</p></div></details>
+      <details class="faq__item"><summary>Делаете интернет-магазины?</summary><div class="faq__a"><p>Лендинги и сайты-визитки – да. Магазины с корзиной и оплатой не беру: если нужен такой, скажу сразу, чтобы не тратить ваше время.</p></div></details>
+      <details class="faq__item"><summary>Будет ли сайт виден в поиске?</summary><div class="faq__a"><p>Сделаю заголовок и описание страницы, аккуратную разметку и понятные адреса. Продвижением не занимаюсь – сайт будет готов к работе с вашим SEO-специалистом.</p></div></details>
+      <details class="faq__item"><summary>Что после сдачи?</summary><div class="faq__a"><p>Сайт ваш. В пакете «Под ключ» первый месяц поддержки уже входит. Дальше, если понадобятся новые блоки, другие цены или фото, – сопровождение за 5 000 ₽ в месяц, правлю по вашим словам.</p></div></details>
+      <details class="faq__item"><summary>А вы работаете в моём городе?</summary><div class="faq__a"><p>Работаю удалённо по всей России – и не только: один из сайтов в работах сделан для мастера из Берлина. Город не важен, важны услуги и цены.</p></div></details>
+      <details class="faq__item"><summary>Как происходит оплата?</summary><div class="faq__a"><p>Стоимость и порядок оплаты согласуем до начала работ. Демо бесплатное, поэтому вы платите уже за то, что видели.</p></div></details>
+    </div>
   </section>
 
   <section class="final reveal" id="write">
@@ -593,10 +1833,35 @@ footer{color:var(--ink-3)}
   </section>
 </main>
 
-<footer class="wrap"><span id="foot"></span></footer>
+<footer class="foot">
+  <div class="wrap foot__top">
+    <div>
+      <p class="foot__name">Снежанна Киселева</p>
+      <p class="foot__note">Сайты для малого бизнеса: демо до оплаты, правки словами, перенос на ваш домен или в Тильду.</p>
+    </div>
+    <div class="foot__col">
+      <p class="foot__label">Разделы</p>
+      <a href="#works">Работы</a>
+      <a href="#packages">Пакеты и цены</a>
+      <a href="#included">Что входит</a>
+      <a href="#how">Как работаю</a>
+      <a href="#faq">Вопросы</a>
+    </div>
+    <div class="foot__col">
+      <p class="foot__label">Связаться</p>
+      <a href="https://t.me/SnejannaAstakhova">Telegram</a>
+      <a href="https://vk.ru/id20890130">ВКонтакте</a>
+      <a href="https://max.ru/u/f9LHodD0cOIXhDqIVTOgobcQ0hez2IxxDNEVsLofWh38yjNFlXOq3e8I9XE">MAX</a>
+    </div>
+  </div>
+  <div class="wrap foot__bottom">
+    <span id="foot"></span>
+    <a class="foot__policy" href="politika.html">Политика обработки персональных данных</a>
+  </div>
+</footer>
 <div class="toast" id="toast" role="status"></div>
 
-<script id="data" type="application/json">{"verification":{"yandex":"bade1b7e0bbda883"},"name":"Снежанна Киселева","city":"","cityIn":"","photo":"","palette":"Б","messengers":{"telegram":"SnejannaAstakhova","whatsapp":"","max":"https://max.ru/u/f9LHodD0cOIXhDqIVTOgobcQ0hez2IxxDNEVsLofWh38yjNFlXOq3e8I9XE","vk":"https://vk.ru/id20890130"},"message":"Здравствуйте! Хочу заказать сайт. Посмотрел ваши работы на витрине – расскажите, как начать?","services":[{"title":"Лендинг","desc":"Одностраничный сайт под ваш бизнес: структура, тексты, дизайн, адаптив от телефона до компьютера.","price":"от 10 000 ₽"},{"title":"Перенос на Тильду\nили другой хостинг","desc":"Перенесу готовый сайт на ваш домен или в Тильду, подключу формы заявок.","price":"3 000 ₽"},{"title":"Сопровождение","desc":"Правки и обновления по вашим словам: новые блоки, цены, фото, тексты.","price":"5 000 ₽/мес"}],"cases":[{"group":"fitnes","title":"Flystudio","niche":"Студия фитнеса и растяжки","city":"Махачкала","url":"https://svetlana351-ship-it.github.io/flystudio/","folder":"flystudio-vs45-prod","about":"Студия фитнеса и растяжки: расписание, абонементы и запись на занятие.","kind":"demo","desktop":"assets/case-svetlana351-ship-it-github-io-flystudio-desktop.webp","mobile":"assets/case-svetlana351-ship-it-github-io-flystudio-mobile.webp"},{"group":"fitnes","title":"Universal","niche":"Тренажёрный зал и единоборства","city":"Махачкала","url":"https://svetlana351-ship-it.github.io/universal/","folder":"universal-vs45-prod","about":"Тренажёрный зал и секции единоборств: залы, тренеры и форматы занятий.","kind":"demo","desktop":"assets/case-svetlana351-ship-it-github-io-universal-desktop.webp","mobile":"assets/case-svetlana351-ship-it-github-io-universal-mobile.webp"},{"group":"fitnes","title":"Total Body","niche":"Женская студия фитнеса","city":"Махачкала","url":"https://svetlana351-ship-it.github.io/total-bodi/","folder":"ohota/total-body-225202447031-brief","about":"Женская студия фитнеса и растяжки: направления, гамаки и пробное занятие.","kind":"demo","desktop":"assets/case-svetlana351-ship-it-github-io-total-bodi-desktop.webp","mobile":"assets/case-svetlana351-ship-it-github-io-total-bodi-mobile.webp"},{"group":"stroy","title":"Кедровый Терем","niche":"Дома и бани из кедра","city":"Калуга","url":"https://svetlana351-ship-it.github.io/kedrovii-terem/","folder":"ohota/kedrovy-terem-112145925198-demo","about":"Дома и бани из кедра: проекты, материал и приёмка работ.","kind":"demo","desktop":"assets/case-svetlana351-ship-it-github-io-kedrovii-terem-desktop.webp","mobile":"assets/case-svetlana351-ship-it-github-io-kedrovii-terem-mobile.webp"},{"group":"stroy","title":"Гармония","niche":"Дома из арболита","city":"Курган","url":"https://svetlana351-ship-it.github.io/garmonia/","folder":"ohota/garmoniya-203398082060-demo","about":"Дома из арболита: проекты, свойства материала и сроки строительства.","kind":"demo","desktop":"assets/case-svetlana351-ship-it-github-io-garmonia-desktop.webp","mobile":"assets/case-svetlana351-ship-it-github-io-garmonia-mobile.webp"},{"group":"stroy","title":"Фундамент-строй","niche":"Винтовые сваи и фундаменты","city":"Курган","url":"https://svetlana351-ship-it.github.io/fundament-stroi/","folder":"ohota/fundament-stroy-18793545648-demo","about":"Винтовые сваи и фундаменты: виды работ, расчёт и выезд на участок.","kind":"demo","desktop":"assets/case-svetlana351-ship-it-github-io-fundament-stroi-desktop.webp","mobile":"assets/case-svetlana351-ship-it-github-io-fundament-stroi-mobile.webp"},{"group":"stroy","title":"Арт Сити Строй","niche":"Строительство и отделка","city":"Калуга","url":"https://svetlana351-ship-it.github.io/art-siti-stroi/","folder":"ohota/stroiteli-2682953862-demo","about":"Строительство домов и отделка: примеры работ, услуги и цены.","kind":"demo","desktop":"assets/case-svetlana351-ship-it-github-io-art-siti-stroi-desktop.webp","mobile":"assets/case-svetlana351-ship-it-github-io-art-siti-stroi-mobile.webp"},{"group":"multi","title":"Земля и Свет","niche":"Коттеджные посёлки","city":"Подмосковье","url":"https://svetlana351-ship-it.github.io/poselki-site/","folder":"D:/KimiData/kimi/Workspaces/дизайнер/poselki-site","about":"Коттеджные посёлки Подмосковья: генплан, дома и коммуникации.","kind":"demo","desktop":"assets/case-svetlana351-ship-it-github-io-poselki-site-desktop.webp","mobile":"assets/case-svetlana351-ship-it-github-io-poselki-site-mobile.webp"},{"group":"figma","title":"NORDIKA","niche":"Дизайн интерьера","city":"","url":"https://svetlana351-ship-it.github.io/nordika-landing/","folder":"moya-galereya/works/VS-01","about":"Скандинавский премиум-лендинг: интерьеры, проекты и подача студии.","kind":"demo","desktop":"assets/case-svetlana351-ship-it-github-io-nordika-landing-desktop.webp","mobile":"assets/case-svetlana351-ship-it-github-io-nordika-landing-mobile.webp"},{"group":"vet","title":"Ветклиника (демо)","niche":"Ветеринарная клиника","city":"","url":"https://svetlana351-ship-it.github.io/vetclinic-demo/","folder":"kimi-sites/examples/demo-vetclinic","about":"Ветеринарная клиника полного цикла: приём, стационар и врачи.","kind":"demo","desktop":"assets/case-svetlana351-ship-it-github-io-vetclinic-demo-desktop.webp","mobile":"assets/case-svetlana351-ship-it-github-io-vetclinic-demo-mobile.webp"},{"group":"vet","title":"Айболит Плюс","niche":"Ветклиника","city":"Волгоград","url":"https://svetlana351-ship-it.github.io/vetclinic-v2/","folder":"D:/KimiData/kimi/Workspaces/дизайнер/vetclinic-v2-repo","about":"Ветклиника в Волгограде: услуги, врачи и запись на приём.","kind":"demo","desktop":"assets/case-svetlana351-ship-it-github-io-vetclinic-v2-desktop.webp","mobile":"assets/case-svetlana351-ship-it-github-io-vetclinic-v2-mobile.webp"},{"group":"nout","title":"Компьютерный Друг","niche":"Ремонт телефонов и ноутбуков","city":"Миасс","url":"https://svetlana351-ship-it.github.io/komputer-drug/","folder":"ohota/miass-kompyutery-drug-221351122997-demo","about":"Ремонт телефонов и ноутбуков: услуги, цены и гарантия.","kind":"demo","desktop":"assets/case-svetlana351-ship-it-github-io-komputer-drug-desktop.webp","mobile":"assets/case-svetlana351-ship-it-github-io-komputer-drug-mobile.webp"},{"group":"nout","title":"Компьютерный Инженер-центр","niche":"Ремонт ноутбуков и ПК","city":"Миасс","url":"https://svetlana351-ship-it.github.io/inzener-zentr-miass/","folder":"ohota/miass-inzhener-95508094869-demo","about":"Ремонт ноутбуков, компьютеров и телевизоров: диагностика и приём техники.","kind":"demo","desktop":"assets/case-svetlana351-ship-it-github-io-inzener-zentr-miass-desktop.webp","mobile":"assets/case-svetlana351-ship-it-github-io-inzener-zentr-miass-mobile.webp"},{"group":"nout","title":"Принтспирит","niche":"Ремонт оргтехники","city":"Миасс","url":"https://svetlana351-ship-it.github.io/printspirit/","folder":"ohota/miass-printspirit-161728196416-brief","about":"Заправка картриджей и ремонт принтеров: для дома и офиса.","kind":"demo","desktop":"assets/case-svetlana351-ship-it-github-io-printspirit-desktop.webp","mobile":"assets/case-svetlana351-ship-it-github-io-printspirit-mobile.webp"},{"group":"nout","title":"Вольт","niche":"Ремонт электроники","city":"Миасс","url":"https://svetlana351-ship-it.github.io/volt-miass/","folder":"ohota/miass-volt-1888194765-brief","about":"Ремонт телефонов, телевизоров и электроники: приём техники.","kind":"demo","desktop":"assets/case-svetlana351-ship-it-github-io-volt-miass-desktop.webp","mobile":"assets/case-svetlana351-ship-it-github-io-volt-miass-mobile.webp"},{"group":"avto","title":"RM Service","niche":"Автосервис","city":"Волгоград","url":"https://svetlana351-ship-it.github.io/volgograd-rm-service/","folder":"ohota/volgograd-rm-service-244706340045-brief","about":"Автосервис: ремонт в день обращения, диагностика и запись.","kind":"demo","desktop":"assets/case-svetlana351-ship-it-github-io-volgograd-rm-service-desktop.webp","mobile":"assets/case-svetlana351-ship-it-github-io-volgograd-rm-service-mobile.webp"},{"group":"avto","title":"АвтоЛегион-Сервис","niche":"Автосервис","city":"Волгоград","url":"https://svetlana351-ship-it.github.io/avtolegion-servis/","folder":"ohota/volgograd-avtolegion-servis-1426169190-brief","about":"Автосервис на Новорядской: несколько цехов и услуг в одном месте.","kind":"demo","desktop":"assets/case-svetlana351-ship-it-github-io-avtolegion-servis-desktop.webp","mobile":"assets/case-svetlana351-ship-it-github-io-avtolegion-servis-mobile.webp"},{"group":"prazdnik","title":"Флёр","niche":"Оформление свадеб и праздников","city":"Казань","url":"https://svetlana351-ship-it.github.io/dekor-demo/","folder":"D:/KimiData/kimi/Workspaces/дизайнер/dekor-demo","about":"Студия декора событий: оформление свадеб и праздников, три формата и монтаж до приезда гостей.","kind":"demo","desktop":"assets/case-svetlana351-ship-it-github-io-dekor-demo-desktop.webp","mobile":"assets/case-svetlana351-ship-it-github-io-dekor-demo-mobile.webp"},{"group":"dveri","title":"Вертикаль","niche":"Дверная мануфактура","city":"Москва","url":"https://svetlana351-ship-it.github.io/vertikal-doors/","folder":"D:/KimiData/kimi/Workspaces/дизайнер/dveri-site","about":"Межкомнатные двери из массива и шпона дуба: от замера до монтажа за 21 день.","kind":"demo","desktop":"assets/case-svetlana351-ship-it-github-io-vertikal-doors-desktop.webp","mobile":"assets/case-svetlana351-ship-it-github-io-vertikal-doors-mobile.webp"},{"group":"muzh","title":"FixWerk Meisterbetrieb","niche":"Сантехник и электрик на выезде","city":"Берлин","url":"https://svetlana351-ship-it.github.io/handyman-demo/","folder":"D:/KimiData/kimi/Workspaces/дизайнер/handyman-demo","about":"Сантехник и электрик в Берлине: выезд в оговорённый интервал, гарантия письменно, сайт на немецком и русском.","kind":"demo","desktop":"assets/case-svetlana351-ship-it-github-io-handyman-demo-desktop.webp","mobile":"assets/case-svetlana351-ship-it-github-io-handyman-demo-mobile.webp"}],"legal":{"status":"самозанятый","fio":"","inn":"","ogrnip":"","email":""},"h1":"Сайты для малого бизнеса\u003cbr>\u003cem>по всей России\u003c/em>","lead":"Соберу демо вашего сайта до разговора: смотрите результат и решаете. Работаю удалённо, по всей России.","groupLabels":[["fitnes","Фитнес"],["stroy","Строительство домов и бань"],["multi","Многостраничники"],["vet","Ветклиника"],["nout","Ремонт ноутбуков"],["avto","Автосервисы"],["prazdnik","Оформление праздников"],["dveri","Производство дверей"],["muzh","Муж на час · RU/DE"],["figma","Фигма"]],"heroFan":["Flystudio","NORDIKA","Total Body"]}</script>
+<script id="data" type="application/json">{"verification":{"yandex":"bade1b7e0bbda883"},"name":"Снежанна Киселева","city":"","cityIn":"","photo":"","palette":"Б","messengers":{"telegram":"SnejannaAstakhova","whatsapp":"","max":"https://max.ru/u/f9LHodD0cOIXhDqIVTOgobcQ0hez2IxxDNEVsLofWh38yjNFlXOq3e8I9XE","vk":"https://vk.ru/id20890130"},"message":"Здравствуйте! Хочу заказать сайт. Посмотрел ваши работы на витрине – расскажите, как начать?","priceFrom":"от 15 000 ₽","services":[{"title":"Старт","tagline":"Аккуратная страница, на которую не стыдно дать ссылку","who":"Небольшому бизнесу, которому нужна честная страница в интернете, а не «сайт ради галочки».","price":"15 000 ₽","points":[{"b":"Разбор ниши и конкурентов","d":"Смотрю, что предлагают соседи по рынку, как подают услуги и что пишут в ценах, – и строю страницу так, чтобы вы отличались, а не повторяли чужой сайт."},{"b":"5 блоков","d":"Главная, о компании, цены – без «уточняйте по телефону», услуги и как найти. Плюс кнопки связи."},{"b":"2 круга правок","d":"Показываю готовое, вы говорите словами, что поменять, я правлю."},{"b":"Открывается на телефоне и компьютере","d":"Проверяю на узком экране, а не только на своём мониторе."}],"result":"Страница-визитка, которая выглядит дороже, чем стоит."},{"title":"Стандарт","lead":true,"tagline":"Страница, которая собирает заявки, а не просто рассказывает","who":"Тем, кому мало «просто страницы» – нужны обращения от клиентов.","price":"25 000 ₽","points":[{"b":"Всё из Старта","d":""},{"b":"8 блоков","d":"Три дополнительных – под вашу задачу: отзывы, фото работ, частые вопросы или «как мы работаем». Подберём под нишу."},{"b":"Форма заявки или калькулятор","d":"Клиент оставляет заявку сам, без звонка, или считает примерную стоимость – и приходит уже тёплым."},{"b":"Фото и тексты","d":"Не нужно искать фотографа и копирайтера: если своих фото нет, сделаю картинки и тексты под нишу."},{"b":"4 круга правок","d":"Два из Старта плюс два дополнительных."}],"result":"Страница работает менеджером: встречает, объясняет и забирает контакт."},{"title":"Под ключ","tagline":"Сайт собран, перенесён и передан вам в руки","who":"Тем, кто хочет сайт целиком и возможность дальше править его самому.","price":"35 000 ₽","points":[{"b":"Всё из Стандарта","d":""},{"b":"11 блоков","d":"Полная история бизнеса: от первого экрана до карты и формы."},{"b":"Перенос в Тильду","d":"Сайт живёт на Тильде – вы сами меняете тексты и цены, без меня и без программиста."},{"b":"Месяц поддержки","d":"После сдачи месяц правлю цены, названия и фото без доплат, плюс 2 правки в месяц – добавить или удалить блок."}],"result":"Сайт готов, работает и управляется вами."}],"extras":[{"title":"Перенос на Тильду или другой хостинг","desc":"Готовый сайт – на ваш домен или в Тильду, с формами заявок.","price":"3 000 ₽"},{"title":"Сопровождение","desc":"Правки и обновления по вашим словам.","price":"5 000 ₽/мес"}],"promo":{"title":"Промостраница","price":"7 000 ₽","note":"Одна страница под акцию, распродажу или запуск – без каталога и лишних разделов.","points":[{"b":"Первый экран с оффером","d":"Крупный заголовок с сутью акции, таймер до конца и одна яркая кнопка."},{"b":"Условия акции","d":"Сроки, какие товары участвуют, как получить скидку – промокодом или автоматом в корзине."},{"b":"Витрина","d":"6–12 отобранных позиций с пометкой «хит акции» или «лучший подарок», а не весь каталог."},{"b":"Доверие","d":"Отзывы, гарантии и сроки доставки – до Нового года это критично."},{"b":"Повторный призыв","d":"Кнопка и напоминание о дедлайне внизу страницы."}]},"checks":[{"b":"Четыре размера телефона","d":"360, 375, 390 и 412 px: смотрю, что ничего не наезжает и не режется."},{"b":"Контраст и целые слова","d":"Текст читается, слова не рвутся переносами, заголовки не обрезаны."},{"b":"Кнопки и ссылки","d":"Каждая открывается, заявка уходит в мессенджер или на почту."},{"b":"Заголовок и превью ссылки","d":"В поиске понятная строка, в мессенджере разворачивается картинка."},{"b":"Скорость","d":"Смотрю, сколько страница грузится на телефоне, и убираю тяжёлое."}],"packNote":"От вас: логотип и фото, если есть, список услуг и цены, контакты и адрес. Остальное – моя работа.","included":[{"title":"Первый экран с ответом","desc":"Что вы делаете, где и сколько стоит – и кнопка связи. Посетитель понимает это за пять секунд."},{"title":"Структура и тексты","desc":"Собираю по вашим услугам, ценам и вопросам клиентов, а не по чужому шаблону."},{"title":"Дизайн под вашу нишу","desc":"Палитра, шрифт и подача из вашего дела: у фитнеса и дверной мануфактуры сайты не должны быть похожи."},{"title":"Адаптив от 360 px","desc":"Проверяю на узком телефоне и на большом мониторе: без горизонтальной прокрутки, кнопки на всю ширину."},{"title":"Заявка в один тап","desc":"Кнопка открывает WhatsApp, Telegram или MAX с готовым текстом. Если удобнее почта – ставлю форму."},{"title":"Заголовок и превью ссылки","desc":"Заголовок вкладки, описание для поиска и картинка, которая разворачивается, когда ссылку отправляют в мессенджер."},{"title":"Демо до оплаты","desc":"Собираю по карточке на Картах или вашему описанию: смотрите результат и решаете."},{"title":"Перенос на ваш адрес","desc":"Свой домен или Тильда, подключение форм заявок и проверка на телефоне после переноса."}],"fit":{"yes":["Салон, студия, сервис, мастер или небольшой магазин – одна-две понятные услуги.","Сайта нет, или старый не открывается на телефоне.","Нужно быстро и без студии: цену и срок обсуждаем без переговоров на месяц.","Хотите увидеть результат до оплаты.","Готовы объяснять правки словами, без технических заданий."],"no":["Интернет-магазин с корзиной, оплатой и складом.","Реклама и продвижение – настраивать и вести не берусь.","Личный кабинет, интеграции с CRM и 1С, портал на тысячи страниц.","Сайт нужен за один день.","Нужен большой подрядчик с договором, сметой и штатом."]},"faq":[{"q":"Сколько стоит сайт?","a":"Три пакета: Старт – 15 000 ₽, Стандарт – 25 000 ₽, Под ключ – 35 000 ₽. Перенос на ваш домен или в Тильду – 3 000 ₽, сопровождение – 5 000 ₽ в месяц. Цена точная, без «от»."},{"q":"Можно посмотреть результат до оплаты?","a":"Да. Соберу демо вашего сайта за 3 дня по карточке на Картах или вашему описанию – бесплатно. Платите, только если понравится."},{"q":"Сколько времени занимает работа?","a":"Демо – 3 дня. Дальше правим словами, пока не понравится. Срок готового сайта называю, когда увижу объём и ваши материалы."},{"q":"Что нужно от меня, чтобы начать?","a":"Название, услуги и цены, пара фотографий и ваши пожелания по цветам. Если есть карточка на Картах или старый сайт – хватит ссылки, остальное соберу сама."},{"q":"Смогу ли я сам менять тексты и цены?","a":"Лендинг собираю своим кодом – он быстро открывается на телефоне. Если хотите менять тексты и цены сами, перенесу сайт в Тильду: там правится без меня."},{"q":"Кто покупает домен и хостинг?","a":"Домен оформляем на вас – он останется вашим, даже если мы больше не работаем. Помогу выбрать и подключить, доступы передаю вам."},{"q":"Откуда фотографии?","a":"Лучше ваши: живые фото вызывают больше доверия. Если своих нет – обсудим: соберу сайт на цвете и типографике или подберём снимки вместе."},{"q":"А если демо не понравится?","a":"Ничего не платите. Скажете, что не так, – переделаю или остановимся на этом."},{"q":"Делаете интернет-магазины?","a":"Лендинги и сайты-визитки – да. Магазины с корзиной и оплатой не беру: если нужен такой, скажу сразу, чтобы не тратить ваше время."},{"q":"Будет ли сайт виден в поиске?","a":"Сделаю заголовок и описание страницы, аккуратную разметку и понятные адреса. Продвижением не занимаюсь – сайт будет готов к работе с вашим SEO-специалистом."},{"q":"Что после сдачи?","a":"Сайт ваш. В пакете «Под ключ» первый месяц поддержки уже входит. Дальше, если понадобятся новые блоки, другие цены или фото, – сопровождение за 5 000 ₽ в месяц, правлю по вашим словам."},{"q":"А вы работаете в моём городе?","a":"Работаю удалённо по всей России – и не только: один из сайтов в работах сделан для мастера из Берлина. Город не важен, важны услуги и цены."},{"q":"Как происходит оплата?","a":"Стоимость и порядок оплаты согласуем до начала работ. Демо бесплатное, поэтому вы платите уже за то, что видели."}],"cases":[{"group":"fitnes","title":"Flystudio","niche":"Студия фитнеса и растяжки","city":"Махачкала","url":"https://svetlana351-ship-it.github.io/flystudio/","folder":"flystudio-vs45-prod","about":"Студия фитнеса и растяжки: расписание, абонементы и запись на занятие.","kind":"demo","desktop":"assets/case-svetlana351-ship-it-github-io-flystudio-desktop.webp","mobile":"assets/case-svetlana351-ship-it-github-io-flystudio-mobile.webp"},{"group":"fitnes","title":"Universal","niche":"Тренажёрный зал и единоборства","city":"Махачкала","url":"https://svetlana351-ship-it.github.io/universal/","folder":"universal-vs45-prod","about":"Тренажёрный зал и секции единоборств: залы, тренеры и форматы занятий.","kind":"demo","desktop":"assets/case-svetlana351-ship-it-github-io-universal-desktop.webp","mobile":"assets/case-svetlana351-ship-it-github-io-universal-mobile.webp"},{"group":"fitnes","title":"Total Body","niche":"Женская студия фитнеса","city":"Махачкала","url":"https://svetlana351-ship-it.github.io/total-bodi/","folder":"ohota/total-body-225202447031-brief","about":"Женская студия фитнеса и растяжки: направления, гамаки и пробное занятие.","kind":"demo","desktop":"assets/case-svetlana351-ship-it-github-io-total-bodi-desktop.webp","mobile":"assets/case-svetlana351-ship-it-github-io-total-bodi-mobile.webp"},{"group":"stroy","title":"Кедровый Терем","niche":"Дома и бани из кедра","city":"Калуга","url":"https://svetlana351-ship-it.github.io/kedrovii-terem/","folder":"ohota/kedrovy-terem-112145925198-demo","about":"Дома и бани из кедра: проекты, материал и приёмка работ.","kind":"demo","desktop":"assets/case-svetlana351-ship-it-github-io-kedrovii-terem-desktop.webp","mobile":"assets/case-svetlana351-ship-it-github-io-kedrovii-terem-mobile.webp"},{"group":"stroy","title":"Гармония","niche":"Дома из арболита","city":"Курган","url":"https://svetlana351-ship-it.github.io/garmonia/","folder":"ohota/garmoniya-203398082060-demo","about":"Дома из арболита: проекты, свойства материала и сроки строительства.","kind":"demo","desktop":"assets/case-svetlana351-ship-it-github-io-garmonia-desktop.webp","mobile":"assets/case-svetlana351-ship-it-github-io-garmonia-mobile.webp"},{"group":"stroy","title":"Фундамент-строй","niche":"Винтовые сваи и фундаменты","city":"Курган","url":"https://svetlana351-ship-it.github.io/fundament-stroi/","folder":"ohota/fundament-stroy-18793545648-demo","about":"Винтовые сваи и фундаменты: виды работ, расчёт и выезд на участок.","kind":"demo","desktop":"assets/case-svetlana351-ship-it-github-io-fundament-stroi-desktop.webp","mobile":"assets/case-svetlana351-ship-it-github-io-fundament-stroi-mobile.webp"},{"group":"stroy","title":"Арт Сити Строй","niche":"Строительство и отделка","city":"Калуга","url":"https://svetlana351-ship-it.github.io/art-siti-stroi/","folder":"ohota/stroiteli-2682953862-demo","about":"Строительство домов и отделка: примеры работ, услуги и цены.","kind":"demo","desktop":"assets/case-svetlana351-ship-it-github-io-art-siti-stroi-desktop.webp","mobile":"assets/case-svetlana351-ship-it-github-io-art-siti-stroi-mobile.webp"},{"group":"multi","title":"Земля и Свет","niche":"Коттеджные посёлки","city":"Подмосковье","url":"https://svetlana351-ship-it.github.io/poselki-site/","folder":"D:/KimiData/kimi/Workspaces/дизайнер/poselki-site","about":"Коттеджные посёлки Подмосковья: генплан, дома и коммуникации.","kind":"demo","desktop":"assets/case-svetlana351-ship-it-github-io-poselki-site-desktop.webp","mobile":"assets/case-svetlana351-ship-it-github-io-poselki-site-mobile.webp"},{"group":"figma","title":"NORDIKA","niche":"Дизайн интерьера","city":"","url":"https://svetlana351-ship-it.github.io/nordika-landing/","folder":"moya-galereya/works/VS-01","about":"Скандинавский премиум-лендинг: интерьеры, проекты и подача студии.","kind":"demo","desktop":"assets/case-svetlana351-ship-it-github-io-nordika-landing-desktop.webp","mobile":"assets/case-svetlana351-ship-it-github-io-nordika-landing-mobile.webp"},{"group":"vet","title":"Ветклиника (демо)","niche":"Ветеринарная клиника","city":"","url":"https://svetlana351-ship-it.github.io/vetclinic-demo/","folder":"kimi-sites/examples/demo-vetclinic","about":"Ветеринарная клиника полного цикла: приём, стационар и врачи.","kind":"demo","desktop":"assets/case-svetlana351-ship-it-github-io-vetclinic-demo-desktop.webp","mobile":"assets/case-svetlana351-ship-it-github-io-vetclinic-demo-mobile.webp"},{"group":"vet","title":"Айболит Плюс","niche":"Ветклиника","city":"Волгоград","url":"https://svetlana351-ship-it.github.io/vetclinic-v2/","folder":"D:/KimiData/kimi/Workspaces/дизайнер/vetclinic-v2-repo","about":"Ветклиника в Волгограде: услуги, врачи и запись на приём.","kind":"demo","desktop":"assets/case-svetlana351-ship-it-github-io-vetclinic-v2-desktop.webp","mobile":"assets/case-svetlana351-ship-it-github-io-vetclinic-v2-mobile.webp"},{"group":"nout","title":"Компьютерный Друг","niche":"Ремонт телефонов и ноутбуков","city":"Миасс","url":"https://svetlana351-ship-it.github.io/komputer-drug/","folder":"ohota/miass-kompyutery-drug-221351122997-demo","about":"Ремонт телефонов и ноутбуков: услуги, цены и гарантия.","kind":"demo","desktop":"assets/case-svetlana351-ship-it-github-io-komputer-drug-desktop.webp","mobile":"assets/case-svetlana351-ship-it-github-io-komputer-drug-mobile.webp"},{"group":"nout","title":"Компьютерный Инженер-центр","niche":"Ремонт ноутбуков и ПК","city":"Миасс","url":"https://svetlana351-ship-it.github.io/inzener-zentr-miass/","folder":"ohota/miass-inzhener-95508094869-demo","about":"Ремонт ноутбуков, компьютеров и телевизоров: диагностика и приём техники.","kind":"demo","desktop":"assets/case-svetlana351-ship-it-github-io-inzener-zentr-miass-desktop.webp","mobile":"assets/case-svetlana351-ship-it-github-io-inzener-zentr-miass-mobile.webp"},{"group":"nout","title":"Принтспирит","niche":"Ремонт оргтехники","city":"Миасс","url":"https://svetlana351-ship-it.github.io/printspirit/","folder":"ohota/miass-printspirit-161728196416-brief","about":"Заправка картриджей и ремонт принтеров: для дома и офиса.","kind":"demo","desktop":"assets/case-svetlana351-ship-it-github-io-printspirit-desktop.webp","mobile":"assets/case-svetlana351-ship-it-github-io-printspirit-mobile.webp"},{"group":"nout","title":"Вольт","niche":"Ремонт электроники","city":"Миасс","url":"https://svetlana351-ship-it.github.io/volt-miass/","folder":"ohota/miass-volt-1888194765-brief","about":"Ремонт телефонов, телевизоров и электроники: приём техники.","kind":"demo","desktop":"assets/case-svetlana351-ship-it-github-io-volt-miass-desktop.webp","mobile":"assets/case-svetlana351-ship-it-github-io-volt-miass-mobile.webp"},{"group":"avto","title":"RM Service","niche":"Автосервис","city":"Волгоград","url":"https://svetlana351-ship-it.github.io/volgograd-rm-service/","folder":"ohota/volgograd-rm-service-244706340045-brief","about":"Автосервис: ремонт в день обращения, диагностика и запись.","kind":"demo","desktop":"assets/case-svetlana351-ship-it-github-io-volgograd-rm-service-desktop.webp","mobile":"assets/case-svetlana351-ship-it-github-io-volgograd-rm-service-mobile.webp"},{"group":"avto","title":"АвтоЛегион-Сервис","niche":"Автосервис","city":"Волгоград","url":"https://svetlana351-ship-it.github.io/avtolegion-servis/","folder":"ohota/volgograd-avtolegion-servis-1426169190-brief","about":"Автосервис на Новорядской: несколько цехов и услуг в одном месте.","kind":"demo","desktop":"assets/case-svetlana351-ship-it-github-io-avtolegion-servis-desktop.webp","mobile":"assets/case-svetlana351-ship-it-github-io-avtolegion-servis-mobile.webp"},{"group":"prazdnik","title":"Флёр","niche":"Оформление свадеб и праздников","city":"Казань","url":"https://svetlana351-ship-it.github.io/dekor-demo/","folder":"D:/KimiData/kimi/Workspaces/дизайнер/dekor-demo","about":"Студия декора событий: оформление свадеб и праздников, три формата и монтаж до приезда гостей.","kind":"demo","desktop":"assets/case-svetlana351-ship-it-github-io-dekor-demo-desktop.webp","mobile":"assets/case-svetlana351-ship-it-github-io-dekor-demo-mobile.webp"},{"group":"dveri","title":"Вертикаль","niche":"Дверная мануфактура","city":"Москва","url":"https://svetlana351-ship-it.github.io/vertikal-doors/","folder":"D:/KimiData/kimi/Workspaces/дизайнер/dveri-site","about":"Межкомнатные двери из массива и шпона дуба: от замера до монтажа за 21 день.","kind":"demo","desktop":"assets/case-svetlana351-ship-it-github-io-vertikal-doors-desktop.webp","mobile":"assets/case-svetlana351-ship-it-github-io-vertikal-doors-mobile.webp"},{"group":"muzh","title":"FixWerk Meisterbetrieb","niche":"Сантехник и электрик на выезде","city":"Берлин","url":"https://svetlana351-ship-it.github.io/handyman-demo/","folder":"D:/KimiData/kimi/Workspaces/дизайнер/handyman-demo","about":"Сантехник и электрик в Берлине: выезд в оговорённый интервал, гарантия письменно, сайт на немецком и русском.","kind":"demo","desktop":"assets/case-svetlana351-ship-it-github-io-handyman-demo-desktop.webp","mobile":"assets/case-svetlana351-ship-it-github-io-handyman-demo-mobile.webp"}],"legal":{"status":"самозанятый","fio":"Киселева Снежанна Александровна","inn":"342898724116","ogrnip":"","email":"sugrob.75@mail.ru"},"h1":"Сайты для малого бизнеса\u003cbr>\u003cem>по всей России\u003c/em>","lead":"Соберу демо вашего сайта до разговора: смотрите результат и решаете. Работаю удалённо, по всей России.","groupLabels":[["fitnes","Фитнес"],["stroy","Строительство домов и бань"],["multi","Многостраничники"],["vet","Ветклиника"],["nout","Ремонт ноутбуков"],["avto","Автосервисы"],["prazdnik","Оформление праздников"],["dveri","Производство дверей"],["muzh","Муж на час · RU/DE"],["figma","Фигма"]],"demoDays":"3 дня","heroFan":["Flystudio","NORDIKA","Total Body"],"policyFile":"politika.html"}</script>
 <script>
 (() => {
   const D = JSON.parse(document.getElementById('data').textContent);
@@ -619,10 +1884,11 @@ footer{color:var(--ink-3)}
   const niches = (D.groupLabels && D.groupLabels.length) ? D.groupLabels.map((g) => g[0]) : [...new Set(cases.map((c) => c.niche).filter(Boolean))];
   const word = (n, a, b, c) => { const m = n % 10, h = n % 100; return m === 1 && h !== 11 ? a : m >= 2 && m <= 4 && (h < 12 || h > 14) ? b : c; };
   $('facts').innerHTML = [
-    cases.length ? `<span><b>${cases.length}</b>${word(cases.length, 'сайт', 'сайта', 'сайтов')} в работах</span>` : '',
-    real ? `<span><b>${real}</b>${word(real, 'реальный заказ', 'реальных заказа', 'реальных заказов')}</span>` : '',
-    niches.length ? `<span><b>${niches.length}</b>${word(niches.length, 'ниша', 'ниши', 'ниш')}</span>` : ''
+    cases.length ? `<span><b>${cases.length}</b><i>${word(cases.length, 'сайт', 'сайта', 'сайтов')} в работах</i></span>` : '',
+    real ? `<span><b>${real}</b><i>${word(real, 'реальный заказ', 'реальных заказа', 'реальных заказов')}</i></span>` : '',
+    niches.length ? `<span><b>${niches.length}</b><i>${word(niches.length, 'ниша', 'ниши', 'ниш')}</i></span>` : ''
   ].join('');
+  $('facts').insertAdjacentHTML('beforeend', "<span><b>от 15 000 ₽</b><i>лендинг</i></span><span><b>0 ₽</b><i>демо за 3 дня</i></span>");
   const kinds = new Set(cases.map((c) => c.kind || 'demo'));
   if (kinds.size > 1) $('worksNote').textContent = [kinds.has('real') && '«Реальный заказ» – за сайт заплатил владелец', kinds.has('study') && '«Учебный кейс» – задача из обучения', kinds.has('demo') && '«Демо-проект» – сайт, собранный на пробу'].filter(Boolean).join('. ') + '.';
   else $('worksNote').textContent = real && real < cases.length ? '«Реальный заказ» – сайт, за который заплатил владелец. «Демо-проект» – собранный на пробу, «Учебный кейс» – задача из обучения.' : real ? 'Все работы – реальные заказы.' : 'Демо-проекты: так выглядят сайты, которые я собираю для бизнесов.';
@@ -676,8 +1942,6 @@ footer{color:var(--ink-3)}
         ${c.url ? `<a class="open" href="${esc(c.url)}" target="_blank" rel="noopener">Открыть сайт →</a>` : ''}
       </div>
     </article>`).join('') || '<p style="color:var(--ink-3)">Работы появятся здесь.</p>';
-
-  $('price').innerHTML = (D.services || []).map((s) => `<li><h3>${esc(s.title).replace(/\n/g, '<br>')}</h3><p>${esc(s.desc || '')}</p><span class="sum">${esc(s.price || 'по запросу')}</span></li>`).join('');
   $('steps').innerHTML = (D.steps || [
     ['Демо до оплаты', 'Собираю демо вашего сайта по карточке на Картах или вашему описанию.'],
     ['Правки словами', 'Говорите, что поменять, – меняю в тот же день.'],
@@ -1012,6 +2276,27 @@ footer{color:var(--ink-3)}
   // ждём шрифты, иначе слои поедут при подмене Philosopher
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(begin);
   else begin();
+})();
+</script>
+<script>
+(() => {
+  /* меню: бургер на телефоне */
+  const top = document.querySelector('.top');
+  const burger = document.getElementById('burger');
+  const nav = document.getElementById('nav');
+  if (!top || !burger || !nav) return;
+  const setOpen = (open) => {
+    top.classList.toggle('menu-open', open);
+    burger.setAttribute('aria-expanded', String(open));
+    burger.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
+  };
+  burger.addEventListener('click', () => setOpen(!top.classList.contains('menu-open')));
+  nav.addEventListener('click', (e) => { if (e.target.closest('a')) setOpen(false); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setOpen(false); });
+  document.addEventListener('click', (e) => {
+    if (!top.classList.contains('menu-open')) return;
+    if (!top.contains(e.target)) setOpen(false);
+  });
 })();
 </script>
 </body>
