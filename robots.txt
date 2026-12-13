@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://svetlana351-ship-it.github.io/sitemap.xml
+Sitemap: https://snezhanna.com/sitemap.xml
