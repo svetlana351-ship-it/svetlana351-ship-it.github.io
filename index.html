@@ -1863,7 +1863,7 @@ footer{color:var(--ink-3)}
     <div>
       <div class="eyebrow" style="color:var(--gold-hi)">Написать</div>
       <h2 id="finalTitle">Покажу демо вашего сайта</h2>
-      <p>Нажмите на мессенджер – сообщение уже набрано, останется отправить. Отвечаю в течение дня.</p>
+      <p>Нажмите на мессенджер – сообщение уже набрано. Вставьте его в поле ввода и отправьте. Отвечаю в течение дня.</p>
       <div class="cta" data-cta></div>
     </div>
     <div class="chat" aria-hidden="true">
@@ -1946,7 +1946,7 @@ footer{color:var(--ink-3)}
     vk: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.2 17.3c-5.5 0-8.9-3.8-9-10h2.8c.1 4.6 2.2 6.6 3.8 7V7.3h2.7v4c1.6-.2 3.3-2 3.8-4h2.7c-.4 2.5-2.2 4.3-3.5 5 1.3.6 3.4 2.2 4.2 5h-3c-.6-1.8-2.1-3.3-4.2-3.5v3.5h-.3z"/></svg>'
   };
   const links = [];
-  if (M.telegram) links.push({ k: 'telegram', label: 'Telegram', href: `https://telegram.me/${String(M.telegram).replace(/^@|https?:\/\/(?:t|telegram)\.me\//g, '')}?text=${enc}` });
+  if (M.telegram) links.push({ k: 'telegram', label: 'Telegram', href: `https://telegram.me/${String(M.telegram).replace(/^@|https?:\/\/(?:t|telegram)\.me\//g, '')}?text=${enc}`, copy: true });
   if (M.vk) { const vm = String(M.vk).match(/\/(id|club|public)(\d+)(?:[\/?#]|$)/); links.push({ k: 'vk', label: 'ВКонтакте', href: vm ? `https://vk.com/write${vm[1] === 'id' ? '' : '-'}${vm[2]}?text=${enc}` : M.vk, copy: true }); }
   if (M.whatsapp) links.push({ k: 'whatsapp', label: 'WhatsApp', href: `https://wa.me/${String(M.whatsapp).replace(/\D/g, '')}?text=${enc}` });
   if (M.max) links.push({ k: 'max', label: 'MAX', href: M.max, copy: true });
@@ -1964,7 +1964,7 @@ footer{color:var(--ink-3)}
       try { document.execCommand('copy'); } catch (_) {}
       ta.remove();
     };
-    const done = () => toast('Текст сообщения скопирован – вставьте его в чат');
+    const done = () => toast('Текст сообщения скопирован – вставьте его в поле ввода');
     if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(msg).then(done, () => { copyFallback(); done(); });
     else { copyFallback(); done(); }
   });
