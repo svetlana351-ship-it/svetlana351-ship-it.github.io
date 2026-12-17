@@ -1947,7 +1947,7 @@ footer{color:var(--ink-3)}
   };
   const links = [];
   if (M.telegram) links.push({ k: 'telegram', label: 'Telegram', href: `https://telegram.me/${String(M.telegram).replace(/^@|https?:\/\/(?:t|telegram)\.me\//g, '')}?text=${enc}` });
-  if (M.vk) { const vm = String(M.vk).match(/\/(id|club|public)(\d+)(?:[\/?#]|$)/); if (vm) links.push({ k: 'vk', label: 'ВКонтакте', href: `https://vk.com/write${vm[1] === 'id' ? '' : '-'}${vm[2]}?text=${enc}` }); else links.push({ k: 'vk', label: 'ВКонтакте', href: M.vk, copy: true }); }
+  if (M.vk) { const vm = String(M.vk).match(/\/(id|club|public)(\d+)(?:[\/?#]|$)/); links.push({ k: 'vk', label: 'ВКонтакте', href: vm ? `https://vk.com/write${vm[1] === 'id' ? '' : '-'}${vm[2]}?text=${enc}` : M.vk, copy: true }); }
   if (M.whatsapp) links.push({ k: 'whatsapp', label: 'WhatsApp', href: `https://wa.me/${String(M.whatsapp).replace(/\D/g, '')}?text=${enc}` });
   if (M.max) links.push({ k: 'max', label: 'MAX', href: M.max, copy: true });
   // бот-продавец: работы, цены и бриф круглые сутки (скилл «Бот-продавец»)
