@@ -1946,8 +1946,8 @@ footer{color:var(--ink-3)}
     vk: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.2 17.3c-5.5 0-8.9-3.8-9-10h2.8c.1 4.6 2.2 6.6 3.8 7V7.3h2.7v4c1.6-.2 3.3-2 3.8-4h2.7c-.4 2.5-2.2 4.3-3.5 5 1.3.6 3.4 2.2 4.2 5h-3c-.6-1.8-2.1-3.3-4.2-3.5v3.5h-.3z"/></svg>'
   };
   const links = [];
-  if (M.telegram) links.push({ k: 'telegram', label: 'Telegram', href: `https://t.me/${String(M.telegram).replace(/^@|https?:\/\/t\.me\//g, '')}?text=${enc}` });
-  if (M.vk) links.push({ k: 'vk', label: 'ВКонтакте', href: M.vk, copy: true });
+  if (M.telegram) links.push({ k: 'telegram', label: 'Telegram', href: `https://telegram.me/${String(M.telegram).replace(/^@|https?:\/\/(?:t|telegram)\.me\//g, '')}?text=${enc}` });
+  if (M.vk) { const vm = String(M.vk).match(/\/(id|club|public)(\d+)(?:[\/?#]|$)/); if (vm) links.push({ k: 'vk', label: 'ВКонтакте', href: `https://vk.com/write${vm[1] === 'id' ? '' : '-'}${vm[2]}?text=${enc}` }); else links.push({ k: 'vk', label: 'ВКонтакте', href: M.vk, copy: true }); }
   if (M.whatsapp) links.push({ k: 'whatsapp', label: 'WhatsApp', href: `https://wa.me/${String(M.whatsapp).replace(/\D/g, '')}?text=${enc}` });
   if (M.max) links.push({ k: 'max', label: 'MAX', href: M.max, copy: true });
   // бот-продавец: работы, цены и бриф круглые сутки (скилл «Бот-продавец»)
@@ -1957,7 +1957,16 @@ footer{color:var(--ink-3)}
   const toast = (t) => { const el = $('toast'); el.textContent = t; el.classList.add('show'); setTimeout(() => el.classList.remove('show'), 3200); };
   document.addEventListener('click', (e) => {
     const a = e.target.closest('[data-copy]'); if (!a) return;
-    try { navigator.clipboard.writeText(msg); toast('Текст сообщения скопирован – вставьте его в чат'); } catch (_) {}
+    const copyFallback = () => {
+      const ta = document.createElement('textarea');
+      ta.value = msg; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.append(ta); ta.select();
+      try { document.execCommand('copy'); } catch (_) {}
+      ta.remove();
+    };
+    const done = () => toast('Текст сообщения скопирован – вставьте его в чат');
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(msg).then(done, () => { copyFallback(); done(); });
+    else { copyFallback(); done(); }
   });
 
   // живой телефон
