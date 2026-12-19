@@ -332,12 +332,15 @@ footer{padding:26px 0 40px;color:var(--ink-3);font-size:14px;display:flex;flex-w
   color-scheme:dark;
   /* бордо с референса: тёмный угол #430B15, свечение #6D1925, низ #5F1520 */
   --wine:#430B15; --wine-deep:#3A0911; --wine-mid:#5F1520; --wine-hi:#6D1925;
-  /* золото: слово «привет» #BF944E, плашка кнопки #CFA047 */
-  --gold:#C0964F; --gold-hi:#D9B26A; --gold-btn:#CFA047; --gold-ink:#3E0A12;
+  /* золото: 19.12.2026 цвета текста подняты по контрасту.
+     На самом светлом участке фона (#7A1E2A): заголовки – 5,6:1,
+     основной текст – 8,1:1, вторичный – 7,3:1, подписи – 6,3:1.
+     Плашка кнопки осталась прежней: #CFA047. */
+  --gold:#DDBB7C; --gold-hi:#E7C98F; --gold-btn:#CFA047; --gold-ink:#3E0A12;
   --paper:#470D18; --soft:rgba(192,150,79,.10);
-  --ink:#F2E3C6; --ink-2:#D9C09A; --ink-3:#C6AC84;
+  --ink:#F2E3C6; --ink-2:#EAD8BA; --ink-3:#DCC8A6;
   --line:rgba(192,150,79,.26);
-  --accent:#C0964F;
+  --accent:#DDBB7C;
   --display:"Philosopher",Georgia,serif;
   --body:"Manrope","Golos Text",system-ui,sans-serif;
   --r:22px;
@@ -506,7 +509,6 @@ section.block{border-top-color:var(--line)}
 /* ── подвал и всплывающая плашка ───────────────────────────── */
 footer{color:var(--ink-3)}
 .toast{background:var(--gold-btn);color:var(--gold-ink);font-weight:600}
-
 
 </style>
 <style id="vs45">
@@ -1809,6 +1811,21 @@ footer{color:var(--ink-3)}
 
 .checks__num {
   font-size: 13px;
+}
+
+/* Контраст 19.12.2026: главный заголовок и текст на золотой карточке
+   читаются легче при плохом зрении. */
+.pen::after {
+  /* только картинка фона: сокращённое background сбросило бы background-clip:text */
+  background-image: linear-gradient(var(--gold-hi), var(--gold-hi));
+}
+
+.pack--lead .pack__who {
+  color: rgba(62, 10, 18, .9);
+}
+
+.pack--lead .pack__list svg {
+  color: rgba(62, 10, 18, .9);
 }
 
 </style>
