@@ -1904,11 +1904,11 @@ footer{color:var(--ink-3)}
 .vchat-msg--user{align-self:flex-end; background:linear-gradient(135deg,#E0BC78,#CFA047); border:1px solid rgba(255,255,255,.14); color:#3E0A12; border-bottom-right-radius:6px; font-weight:600}
 .vchat-msg--typing{color:var(--vc-ink-2); font-style:italic}
 
-.vchat-chips{display:flex; flex-wrap:wrap; gap:8px; flex:0 0 auto; padding:0 14px 10px}
+.vchat-chips{display:flex; flex-wrap:nowrap; gap:6px; flex:0 0 auto; padding:0 14px 10px}
 .vchat-chips[hidden]{display:none}
 .vchat-chip{
-  border:1px solid var(--vc-line); border-radius:999px; background:rgba(67,11,21,.55);
-  color:var(--vc-gold-hi); font:600 12.5px/1.25 Manrope,system-ui,sans-serif; padding:8px 12px; cursor:pointer;
+  flex:1 1 0; min-width:0; border:1px solid var(--vc-line); border-radius:999px; background:rgba(67,11,21,.55);
+  color:var(--vc-gold-hi); font:600 12.5px/1.25 Manrope,system-ui,sans-serif; padding:8px 6px; cursor:pointer; white-space:nowrap;
 }
 .vchat-chip:hover{background:rgba(217,178,106,.14); border-color:rgba(217,178,106,.55)}
 
@@ -1994,8 +1994,6 @@ footer{color:var(--ink-3)}
     max-height:calc(100vh - 24px); max-height:calc(100dvh - 24px);
     border-radius:20px;
   }
-  .vchat-chips{flex-direction:column}
-  .vchat-chip{width:100%}
   .vchat-input{font-size:16px}
   .vchat-work__actions{flex-direction:column}
   .vchat-work__btn{width:100%}
@@ -2795,9 +2793,9 @@ footer{color:var(--ink-3)}
       '</header>' +
       '<div class="vchat-messages" role="log" aria-live="polite"></div>' +
       '<div class="vchat-chips" aria-label="Быстрые вопросы">' +
-        '<button class="vchat-chip" type="button" data-q="Сколько стоит сайт?">Сколько стоит сайт?</button>' +
-        '<button class="vchat-chip" type="button" data-q="Покажите работы">Покажите работы</button>' +
-        '<button class="vchat-chip" type="button" data-q="Хочу заказать сайт">Хочу заказать сайт</button>' +
+        '<button class="vchat-chip" type="button" data-q="Сколько стоит сайт?" aria-label="Сколько стоит сайт?">Цены</button>' +
+        '<button class="vchat-chip" type="button" data-q="Покажите работы" aria-label="Покажите работы">Работы</button>' +
+        '<button class="vchat-chip" type="button" data-q="Хочу заказать сайт" aria-label="Хочу заказать сайт">Заказать</button>' +
       '</div>' +
       '<div class="vchat-actions">' +
         '<button class="vchat-lead" type="button">Оставить заявку</button>' +
