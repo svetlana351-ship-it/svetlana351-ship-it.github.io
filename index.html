@@ -2916,11 +2916,18 @@ footer{color:var(--ink-3)}
     var typing = addMsg("bot", "Показываю работы…");
     typing.classList.add("vchat-msg--typing");
     var cases = [];
-    try {
-      var res = await fetch(endpoint + "/webworks");
-      var data = await res.json().catch(function () { return {}; });
-      if (data && data.ok && Array.isArray(data.cases)) cases = data.cases;
-    } catch (_) {}
+    async function loadWorks() {
+      try {
+        var res = await fetch(endpoint + "/webworks", { cache: "no-store" });
+        var data = await res.json().catch(function () { return {}; });
+        return data && data.ok && Array.isArray(data.cases) ? data.cases : [];
+      } catch (_) { return []; }
+    }
+    cases = await loadWorks();
+    if (!cases.length) {
+      await new Promise(function (r) { setTimeout(r, 900); });
+      cases = await loadWorks();
+    }
     typing.remove();
     if (!cases.length) {
       addMsg("bot", "Работы не загрузились. Попробуйте ещё раз.");
@@ -2934,7 +2941,6 @@ footer{color:var(--ink-3)}
   async function sendMessage(raw) {
     var text = String(raw || "").trim().slice(0, 800);
     if (!text || busy) return;
-    chips.hidden = true;
     addMsg("user", text);
     input.value = "";
     autoGrow();
@@ -2986,7 +2992,6 @@ footer{color:var(--ink-3)}
 
   function openLead() {
     if (busy) return;
-    chips.hidden = true;
     var existing = messages.querySelector(".vchat-leadform");
     if (existing) {
       var first = existing.querySelector("input");
