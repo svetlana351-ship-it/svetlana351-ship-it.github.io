@@ -1964,6 +1964,24 @@ footer{color:var(--ink-3)}
 .vchat-note a{color:var(--vc-gold-hi); text-decoration:underline; text-underline-offset:2px}
 .vchat-err{margin:0; font-size:12.5px; line-height:1.4; color:#FFB7AA}
 
+/* карточки работ прямо в чате */
+.vchat-work{
+  align-self:stretch; display:flex; flex-direction:column; gap:6px; padding:10px;
+  border:1px solid var(--vc-line); border-radius:18px; background:rgba(242,227,198,.05);
+}
+.vchat-work img{width:100%; height:auto; display:block; border-radius:12px; border:1px solid rgba(192,150,79,.18)}
+.vchat-work__title{margin:2px 0 0; font-family:Philosopher,Georgia,serif; font-size:16px; line-height:1.2; font-weight:700; color:var(--vc-gold-hi)}
+.vchat-work__meta{margin:0; font-size:12px; line-height:1.35; color:var(--vc-ink-2)}
+.vchat-work__text{margin:0; font-size:13.5px; line-height:1.5; color:var(--vc-ink); hyphens:none}
+.vchat-work__actions{display:flex; flex-wrap:wrap; gap:8px; margin-top:2px}
+.vchat-work__btn{
+  flex:1 1 auto; min-height:40px; padding:9px 12px; border-radius:12px; display:flex; align-items:center; justify-content:center;
+  border:1px solid rgba(217,178,106,.75); background:linear-gradient(135deg,#E0BC78,#CFA047); color:#3E0A12;
+  font:700 13px/1.25 Manrope,system-ui,sans-serif; text-align:center; text-decoration:none; cursor:pointer;
+}
+.vchat-work__btn--ghost{background:rgba(217,178,106,.12); color:var(--vc-gold-hi)}
+.vchat-work__btn:hover{filter:brightness(1.05)}
+
 @media (max-width:560px){
   .vchat-launcher{
     right:calc(12px + env(safe-area-inset-right,0px)); bottom:calc(12px + env(safe-area-inset-bottom,0px));
@@ -1979,6 +1997,8 @@ footer{color:var(--ink-3)}
   .vchat-chips{flex-direction:column}
   .vchat-chip{width:100%}
   .vchat-input{font-size:16px}
+  .vchat-work__actions{flex-direction:column}
+  .vchat-work__btn{width:100%}
 }
 
 </style>
@@ -2838,6 +2858,79 @@ footer{color:var(--ink-3)}
     if (e.key === "Escape" && opened) { setOpen(false); launcher.focus(); }
   });
 
+  function isWorksRequest(text) {
+    var n = String(text || "").toLowerCase().replace(/[«».,!?]/g, " ").replace(/\s+/g, " ").trim();
+    return ["покажите работы", "покажи работы", "посмотреть работы", "работы", "портфолио"].indexOf(n) !== -1;
+  }
+  function buildWorkCard(c) {
+    var card = document.createElement("article");
+    card.className = "vchat-work";
+    if (c.photo) {
+      var img = document.createElement("img");
+      img.src = c.photo;
+      img.alt = "Сайт " + (c.title || "");
+      img.loading = "lazy";
+      img.onerror = function () { img.remove(); };
+      card.appendChild(img);
+    }
+    var title = document.createElement("p");
+    title.className = "vchat-work__title";
+    title.textContent = c.title || "";
+    card.appendChild(title);
+    var metaText = [c.niche, c.city].filter(Boolean).join(" · ");
+    if (metaText) {
+      var meta = document.createElement("p");
+      meta.className = "vchat-work__meta";
+      meta.textContent = metaText;
+      card.appendChild(meta);
+    }
+    var text = c.task ? "Задача: " + c.task : (c.about || "");
+    if (c.result) text += (text ? "\n" : "") + "Результат: " + c.result;
+    if (text) {
+      var p = document.createElement("p");
+      p.className = "vchat-work__text";
+      p.textContent = text;
+      card.appendChild(p);
+    }
+    var actions = document.createElement("div");
+    actions.className = "vchat-work__actions";
+    if (c.url) {
+      var a = document.createElement("a");
+      a.className = "vchat-work__btn vchat-work__btn--ghost";
+      a.href = c.url;
+      a.target = "_blank";
+      a.rel = "noopener";
+      a.textContent = "Открыть сайт";
+      actions.appendChild(a);
+    }
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "vchat-work__btn";
+    b.textContent = "Заказать похожий";
+    b.addEventListener("click", openLead);
+    actions.appendChild(b);
+    card.appendChild(actions);
+    return card;
+  }
+  async function showWorks() {
+    var typing = addMsg("bot", "Показываю работы…");
+    typing.classList.add("vchat-msg--typing");
+    var cases = [];
+    try {
+      var res = await fetch(endpoint + "/webworks");
+      var data = await res.json().catch(function () { return {}; });
+      if (data && data.ok && Array.isArray(data.cases)) cases = data.cases;
+    } catch (_) {}
+    typing.remove();
+    if (!cases.length) {
+      addMsg("bot", "Работы не загрузились. Попробуйте ещё раз.");
+      return;
+    }
+    cases.forEach(function (c) { messages.appendChild(buildWorkCard(c)); });
+    scrollBottom();
+    addMsg("bot", "Хотите такой же сайт для своего бизнеса? Нажмите «Заказать похожий» или «Оставить заявку».");
+  }
+
   async function sendMessage(raw) {
     var text = String(raw || "").trim().slice(0, 800);
     if (!text || busy) return;
@@ -2846,18 +2939,28 @@ footer{color:var(--ink-3)}
     input.value = "";
     autoGrow();
     setBusy(true);
+    if (isWorksRequest(text)) {
+      await showWorks();
+      setBusy(false);
+      input.focus();
+      return;
+    }
     var typing = addMsg("bot", "Печатает…");
     typing.classList.add("vchat-msg--typing");
     var reply = "";
+    var ctl = new AbortController();
+    var tm = setTimeout(function () { ctl.abort(); }, 22000);
     try {
       var res = await fetch(endpoint + "/webchat", {
         method: "POST",
         headers: { "content-type": "application/json" },
         body: JSON.stringify({ session: session, message: text }),
+        signal: ctl.signal,
       });
       var data = await res.json().catch(function () { return {}; });
       if (data && data.ok && data.reply) reply = String(data.reply);
     } catch (_) {}
+    clearTimeout(tm);
     typing.remove();
     if (!reply) reply = "Не получилось ответить. Попробуйте ещё раз или напишите Снежанне в Telegram или MAX.";
     addMsg("bot", reply);
@@ -2948,8 +3051,8 @@ footer{color:var(--ink-3)}
     });
   }
   leadBtn.addEventListener("click", openLead);
-  // чат открыт сразу: строка ввода всегда видна внизу справа, свернуть можно крестиком
-  setOpen(true, false);
+  // окно чата закрыто по умолчанию; открывается кнопкой внизу справа (или по ссылке #chat)
+  if (location.hash === "#chat") setOpen(true, false);
 })();
 
 </script>
