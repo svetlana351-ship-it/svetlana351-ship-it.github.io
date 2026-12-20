@@ -1841,6 +1841,7 @@ footer{color:var(--ink-3)}
 .vchat > *{pointer-events:auto}
 .vchat button,.vchat input,.vchat textarea{font-family:inherit}
 .vchat button{display:flex;align-items:center;justify-content:center;text-align:center;hyphens:none}
+.vchat [hidden]{display:none !important}
 .vchat button:focus-visible,.vchat a:focus-visible,.vchat input:focus-visible,.vchat textarea:focus-visible{
   outline:3px solid var(--vc-gold-hi); outline-offset:2px;
 }
@@ -1864,10 +1865,10 @@ footer{color:var(--ink-3)}
 
 /* окно чата */
 .vchat-panel{
-  position:fixed; right:calc(18px + env(safe-area-inset-right,0px)); bottom:calc(84px + env(safe-area-inset-bottom,0px));
+  position:fixed; right:calc(18px + env(safe-area-inset-right,0px)); bottom:calc(18px + env(safe-area-inset-bottom,0px));
   width:min(390px, calc(100vw - 24px));
-  height:min(620px, calc(100vh - 120px));
-  height:min(620px, calc(100dvh - 120px));
+  height:min(620px, calc(100vh - 36px));
+  height:min(620px, calc(100dvh - 36px));
   display:flex; flex-direction:column; overflow:hidden;
   border:1px solid var(--vc-line); border-radius:24px; color:var(--vc-ink);
   background:
@@ -1970,9 +1971,9 @@ footer{color:var(--ink-3)}
   }
   .vchat-panel{
     left:calc(8px + env(safe-area-inset-left,0px)); right:calc(8px + env(safe-area-inset-right,0px));
-    bottom:calc(74px + env(safe-area-inset-bottom,0px)); width:auto;
-    height:min(72vh, 560px); height:min(72dvh, 560px);
-    max-height:calc(100vh - 96px); max-height:calc(100dvh - 96px);
+    bottom:calc(12px + env(safe-area-inset-bottom,0px)); width:auto;
+    height:min(64vh, 560px); height:min(64dvh, 560px);
+    max-height:calc(100vh - 24px); max-height:calc(100dvh - 24px);
     border-radius:20px;
   }
   .vchat-chips{flex-direction:column}
@@ -2775,7 +2776,7 @@ footer{color:var(--ink-3)}
           '<p class="vchat-title">Помощник Снежанны</p>' +
           '<p class="vchat-sub">Сайты для бизнеса – отвечу на вопросы</p>' +
         '</div>' +
-        '<button class="vchat-close" type="button" aria-label="Закрыть чат">×</button>' +
+        '<button class="vchat-close" type="button" aria-label="Свернуть чат">×</button>' +
       '</header>' +
       '<div class="vchat-messages" role="log" aria-live="polite"></div>' +
       '<div class="vchat-chips" aria-label="Быстрые вопросы">' +
@@ -2825,17 +2826,18 @@ footer{color:var(--ink-3)}
     input.style.height = "auto";
     input.style.height = Math.min(input.scrollHeight, 110) + "px";
   }
-  function setOpen(v) {
+  function setOpen(v, focus) {
     opened = v;
     panel.hidden = !v;
+    launcher.hidden = v;
     launcher.setAttribute("aria-expanded", String(v));
     if (v) {
       if (!greeted) { greeted = true; addMsg("bot", greeting); }
-      window.setTimeout(function () { input.focus(); }, 30);
+      if (focus) window.setTimeout(function () { input.focus(); }, 30);
     }
   }
 
-  launcher.addEventListener("click", function () { setOpen(!opened); });
+  launcher.addEventListener("click", function () { setOpen(true, true); });
   closeBtn.addEventListener("click", function () { setOpen(false); launcher.focus(); });
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape" && opened) { setOpen(false); launcher.focus(); }
@@ -2951,7 +2953,8 @@ footer{color:var(--ink-3)}
     });
   }
   leadBtn.addEventListener("click", openLead);
-  if (location.hash === "#chat") setOpen(true);
+  // чат открыт сразу: строка ввода всегда видна внизу справа, свернуть можно крестиком
+  setOpen(true, false);
 })();
 
 </script>
