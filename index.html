@@ -1489,6 +1489,54 @@ footer{color:var(--ink-3)}
   border-color: #EFCF94;
 }
 
+/* ── «Полезные статьи» на главной: четыре ссылки без карточек ─────────── */
+.articles-home {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 34px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--line);
+}
+
+.articles-home li {
+  border-bottom: 1px solid var(--line);
+}
+
+.articles-home a {
+  display: block;
+  padding: 16px 0;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.articles-home b {
+  display: block;
+  font: 700 21px/1.25 var(--display);
+  color: var(--gold-hi);
+  transition: color .2s ease;
+}
+
+.articles-home span {
+  display: block;
+  margin-top: 5px;
+  color: var(--ink-2);
+  font-size: 14.5px;
+  line-height: 1.45;
+}
+
+.articles-home a:hover b,
+.articles-home a:focus-visible b {
+  color: #EFCF94;
+}
+
+@media (max-width: 760px) {
+  .articles-home {
+    grid-template-columns: 1fr;
+  }
+}
+
 .promo__list {
   display: grid;
   gap: 12px;
@@ -2031,6 +2079,7 @@ footer{color:var(--ink-3)}
     <a href="#packages">Пакеты и цены</a>
     <a href="#included">Что входит</a>
     <a href="#how">Как работаю</a>
+    <a href="stati/">Статьи</a>
   </nav>
   <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="nav" aria-label="Открыть меню"><span></span><span></span><span></span></button>
   <a class="btn btn-main" href="#write">Написать</a>
@@ -2171,6 +2220,16 @@ footer{color:var(--ink-3)}
     </div>
   </section>
 
+  <section class="block" id="articles">
+    <div class="block-head reveal"><div><div class="eyebrow">Статьи</div><h2>Полезные статьи</h2></div><p>Отвечаю на вопросы, которые задают до заказа сайта: про цены, выбор страницы и перенос на домен.</p></div>
+    <ul class="articles-home reveal">
+      <li><a href="stati/skolko-stoit-sait-v-2026/"><b>Сколько стоит сайт в 2026 году</b><span>Визитка, лендинг или сайт под ключ: цены, состав работы и что оплачивается отдельно.</span></a></li>
+      <li><a href="stati/chem-vizitka-otlichaetsya-ot-landinga/"><b>Чем визитка отличается от лендинга</b><span>Разница в задаче, объёме, контенте и цене. Подсказка, что выбрать для вашего бизнеса.</span></a></li>
+      <li><a href="stati/kak-perenesti-sait-na-svoy-domen/"><b>Как перенести сайт на свой домен</b><span>Домен, DNS-записи, HTTPS и проверка сайта – понятная последовательность действий.</span></a></li>
+      <li><a href="stati/chto-nuzhno-chtoby-zakazat-sait/"><b>Что нужно, чтобы заказать сайт</b><span>Минимум для старта, полезные материалы и готовая анкета для первого сообщения.</span></a></li>
+    </ul>
+  </section>
+
   <section class="final reveal" id="write">
     <div>
       <div class="eyebrow" style="color:var(--gold-hi)">Написать</div>
@@ -2200,6 +2259,7 @@ footer{color:var(--ink-3)}
       <a href="#packages">Пакеты и цены</a>
       <a href="#included">Что входит</a>
       <a href="#how">Как работаю</a>
+      <a href="stati/">Статьи</a>
       <a href="#faq">Вопросы</a>
     </div>
     <div class="foot__col">
