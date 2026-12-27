@@ -695,7 +695,11 @@ footer{color:var(--ink-3)}
 }
 
 /* ── меню на телефоне: выпадает из шапки, ссылки столбиком ────────────── */
-@media (max-width: 900px) {
+@media (max-width: 1080px) {
+  .top .wrap {
+    gap: 8px;
+  }
+
   .burger {
     display: inline-flex;
     margin-left: auto;
@@ -1468,6 +1472,23 @@ footer{color:var(--ink-3)}
   color: var(--ink-2);
 }
 
+.promo__more {
+  display: inline-block;
+  margin-top: 10px;
+  color: var(--gold-hi);
+  font-size: 14.5px;
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(217, 178, 106, .45);
+  padding-bottom: 1px;
+}
+
+.promo__more:hover,
+.promo__more:focus-visible {
+  color: #EFCF94;
+  border-color: #EFCF94;
+}
+
 .promo__list {
   display: grid;
   gap: 12px;
@@ -2005,6 +2026,7 @@ footer{color:var(--ink-3)}
 <header class="top"><div class="wrap">
   <a class="brand" href="/"><i id="brandInit"></i><span id="brandName"></span></a>
   <nav class="nav" id="nav" aria-label="Разделы страницы">
+    <a href="sayt-vizitka/">Сайт-визитка</a>
     <a href="#works">Работы</a>
     <a href="#packages">Пакеты и цены</a>
     <a href="#included">Что входит</a>
@@ -2085,6 +2107,7 @@ footer{color:var(--ink-3)}
     <aside class="promo reveal">
       <div class="promo__head"><h3>Промостраница или визитка</h3><span class="promo__price">7 000 ₽</span></div>
       <p class="promo__note">Одна страница: визитка для малого бизнеса или промо под акцию, распродажу, запуск – без каталога и лишних разделов.</p>
+      <a class="promo__more" href="sayt-vizitka/">Подробнее о сайте-визитке</a>
       <ul class="promo__list"><li><b>Первый экран с оффером</b><span>Крупный заголовок с сутью акции, таймер до конца и одна яркая кнопка.</span></li><li><b>Условия акции</b><span>Сроки, какие товары участвуют, как получить скидку – промокодом или автоматом в корзине.</span></li><li><b>Витрина</b><span>6–12 отобранных позиций с пометкой «хит акции» или «лучший подарок», а не весь каталог.</span></li><li><b>Доверие</b><span>Отзывы, гарантии и сроки доставки – до Нового года это критично.</span></li><li><b>Повторный призыв</b><span>Кнопка и напоминание о дедлайне внизу страницы.</span></li></ul>
     </aside>
     <p class="pack-note reveal">От вас: логотип и фото, если есть, список услуг и цены, контакты и адрес. Остальное – моя работа.</p>
@@ -2172,6 +2195,7 @@ footer{color:var(--ink-3)}
     </div>
     <div class="foot__col">
       <p class="foot__label">Разделы</p>
+      <a href="sayt-vizitka/">Сайт-визитка</a>
       <a href="#works">Работы</a>
       <a href="#packages">Пакеты и цены</a>
       <a href="#included">Что входит</a>
