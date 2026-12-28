@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Шар предсказаний на 2027 год – Снежанна, сайты под ключ</title>
-<meta name="description" content="Потрясите стеклянный шар с зимним лесом и Дедом Морозом – и узнайте, что 2027 год приготовил вашему бизнесу.">
+<meta name="description" content="Потрясите стеклянный шар с заснеженным лесом и Дедом Морозом – и узнайте, что 2027 год приготовил вам.">
 <meta property="og:title" content="Шар предсказаний на 2027 год">
 <meta property="og:description" content="Потрясите шар – и он расскажет, что 2027 год приготовил вашему бизнесу.">
 <meta property="og:type" content="website">
@@ -102,108 +102,47 @@ h1{
 
 .globe-wrap{
   position:relative;
-  width:clamp(240px,60vw,330px);
+  width:clamp(310px,76vw,440px);
   margin:clamp(8px,2.2vh,18px) auto 0;
-  padding-bottom:64px;
+}
+.globe-wrap::before{
+  content:""; position:absolute; inset:-6% -10%; z-index:-1; pointer-events:none;
+  background:radial-gradient(ellipse at 50% 45%, rgba(82,152,255,.25), transparent 66%);
+  filter:blur(24px);
 }
 .globe-btn{
-  position:relative; z-index:3;
+  position:relative; z-index:1;
   display:block; width:100%; padding:0; border:0; background:none;
-  border-radius:50%; cursor:pointer; touch-action:manipulation;
+  cursor:pointer; touch-action:manipulation;
   -webkit-tap-highlight-color:transparent;
 }
-.globe-btn:focus-visible{outline:2px solid var(--ice-200); outline-offset:8px}
+.globe-btn:focus-visible{outline:2px solid var(--ice-200); outline-offset:6px; border-radius:20px}
 .globe{
   position:relative;
   display:block;
   width:100%;
   aspect-ratio:1/1;
-  border-radius:50%;
-  overflow:hidden;
-  background:#061b33;
-  box-shadow:
-    0 0 26px rgba(130,200,255,.38),
-    0 0 86px rgba(55,130,210,.26);
+  transform-origin:50% 86%;
 }
-.scene{position:absolute; inset:0; display:block; width:100%; height:100%}
-.snow-canvas{position:absolute; inset:0; width:100%; height:100%; border-radius:50%; pointer-events:none; z-index:2}
-.glass{
-  position:absolute; inset:0; z-index:3; border-radius:50%; pointer-events:none;
-  border:1px solid rgba(222,245,255,.58);
-  box-shadow:
-    inset 0 0 22px rgba(213,240,255,.28),
-    inset -14px -18px 44px rgba(2,13,32,.52),
-    inset 12px 14px 32px rgba(200,235,255,.14);
+.globe-pic{display:block; width:100%; height:100%}
+.globe-img{
+  display:block; width:100%; height:100%;
+  user-select:none; pointer-events:none;
+  filter:drop-shadow(0 18px 26px rgba(0,0,0,.36)) drop-shadow(0 0 30px rgba(74,145,235,.15));
 }
-.glass::before{
-  content:""; position:absolute; left:10%; top:5%; width:38%; height:24%;
-  border-radius:50%;
-  background:radial-gradient(ellipse at 35% 35%, rgba(255,255,255,.82), rgba(255,255,255,.26) 40%, rgba(255,255,255,0) 72%);
-  filter:blur(1px);
-  transform:rotate(-20deg);
-}
-.glass::after{
-  content:""; position:absolute; right:8%; bottom:9%; width:28%; height:16%;
-  border-radius:50%;
-  background:radial-gradient(ellipse, rgba(200,240,255,.36), transparent 70%);
-  filter:blur(2px);
-  transform:rotate(-25deg);
+.snow-canvas{
+  position:absolute; left:13.09%; top:1.76%; width:73.83%; height:65.63%;
+  z-index:2; pointer-events:none;
 }
 .orb-shake .globe{animation:orbRock .95s cubic-bezier(.36,.07,.19,.97) both}
 @keyframes orbRock{
   0%,100%{transform:rotate(0) translateX(0)}
-  12%{transform:rotate(-7deg) translateX(-8px)}
-  28%{transform:rotate(7deg) translateX(8px)}
-  44%{transform:rotate(-5deg) translateX(-6px)}
-  60%{transform:rotate(5deg) translateX(6px)}
-  76%{transform:rotate(-3deg) translateX(-3px)}
-  88%{transform:rotate(2deg) translateX(2px)}
+  14%{transform:rotate(-3.5deg) translateX(-4px)}
+  30%{transform:rotate(3.5deg) translateX(4px)}
+  46%{transform:rotate(-2.6deg) translateX(-3px)}
+  62%{transform:rotate(2.6deg) translateX(3px)}
+  80%{transform:rotate(-1.4deg) translateX(-1.5px)}
 }
-.santa-fly{fill:#061a2e; color:#061a2e; filter:drop-shadow(0 0 2px rgba(190,230,255,.45)); transform:translate(60px,80px); animation:santaFly 20s linear infinite; animation-delay:-5s}
-@keyframes santaFly{
-  from{transform:translate(-190px,84px)}
-  to{transform:translate(470px,72px)}
-}
-.santa-bob{animation:santaBob 2.8s ease-in-out infinite alternate}
-@keyframes santaBob{from{transform:translateY(-2.5px)} to{transform:translateY(2.5px)}}
-.star{fill:#fff5d6; animation:twinkle 4s ease-in-out infinite}
-@keyframes twinkle{0%,100%{opacity:.18} 50%{opacity:.95}}
-
-.stand{
-  position:absolute; left:50%; bottom:18px; transform:translateX(-50%);
-  width:62%; z-index:2;
-  filter:drop-shadow(0 8px 10px rgba(0,0,0,.3));
-}
-.stand__top{
-  display:block; width:100%; height:16px; border-radius:50%;
-  background:radial-gradient(ellipse at 50% 30%, #e2ae6c 0%, #ab6c36 45%, #5d3118 82%, #3a1d0c 100%);
-  box-shadow:inset 0 2px 3px rgba(255,225,180,.5), 0 3px 5px rgba(0,0,0,.3);
-}
-.stand__stem{
-  position:relative; display:block; width:38%; height:30px; margin:-8px auto 0;
-  border-radius:3px;
-  background:linear-gradient(90deg,#331708 0%,#77441f 20%,#bd7b3c 43%,#9a592b 62%,#5a3016 82%,#2a1206 100%);
-  box-shadow:inset 0 0 6px rgba(0,0,0,.45);
-}
-.stand__stem::before{
-  content:""; position:absolute; left:28%; right:28%; top:6px; bottom:6px; border-radius:50%;
-  background:repeating-linear-gradient(180deg, rgba(255,220,170,.2) 0 2px, transparent 2px 6px);
-}
-.stand__base{
-  display:block; width:90%; height:20px; margin:-8px auto 0; border-radius:50%;
-  background:radial-gradient(ellipse at 50% 30%, #d9995c 0%, #9b5c2a 45%, #5e3016 82%, #321507 100%);
-  box-shadow:inset 0 2px 3px rgba(255,225,180,.45), 0 6px 10px rgba(0,0,0,.45);
-}
-.snow-back,.snow-front{
-  position:absolute; left:50%; width:145%; height:auto; pointer-events:none;
-  transform:translateX(-50%);
-  -webkit-mask-image:linear-gradient(90deg, transparent 0%, #000 13%, #000 87%, transparent 100%);
-  mask-image:linear-gradient(90deg, transparent 0%, #000 13%, #000 87%, transparent 100%);
-}
-.snow-back{bottom:4px; z-index:1; height:76px}
-.snow-front{bottom:0; z-index:4; height:42px}
-.snow-back path{fill:url(#snowBackGrad)}
-.snow-front path{fill:url(#snowFrontGrad)}
 
 .result{width:min(100%,560px); margin:18px auto 0}
 .note{
@@ -263,17 +202,13 @@ h1{
 .poster-foot{display:none; margin:24px 0 0; font-size:25px; color:var(--muted)}
 .poster-foot b{color:var(--ice-200); font-weight:600}
 
-/* Короткие телефоны: шар чуть меньше, чтобы предсказание и кнопка были видны */
 @media (max-width:600px) and (max-height:720px){
   .page{padding-top:12px; padding-bottom:20px}
   .brand{margin-bottom:8px}
   h1{font-size:34px}
   .year{margin-top:4px; font-size:20px}
   .lead{margin-top:6px; font-size:14px; line-height:1.45}
-  .globe-wrap{width:222px; margin-top:4px; padding-bottom:58px}
-  .stand{bottom:14px}
-  .snow-back{height:62px}
-  .snow-front{height:34px}
+  .globe-wrap{width:268px; margin-top:4px}
   .result{margin-top:18px}
   .note{min-height:104px; padding:18px 18px 16px}
   .note p{font-size:18px}
@@ -288,52 +223,45 @@ h1{
 
 /* Режим картинки для поста: 1080 × 1350 */
 body.poster{width:1080px; height:1350px; overflow:hidden}
-body.poster .santa-fly{animation-play-state:paused; animation-delay:-8s}
-body.poster .santa-bob{animation:none}
 body.poster .page{
   max-width:1000px; height:100%;
   display:flex; flex-direction:column; align-items:center; justify-content:center;
-  padding:56px 70px;
+  padding:50px 70px;
 }
-body.poster .brand{font-size:26px; margin-bottom:18px}
-body.poster h1{font-size:98px}
-body.poster .year{font-size:44px}
-body.poster .lead{font-size:29px; max-width:700px; margin-top:14px}
-body.poster .globe-wrap{width:470px; margin-top:18px; padding-bottom:84px}
-body.poster .stand{bottom:20px}
-body.poster .snow-back{height:86px}
-body.poster .snow-front{height:48px}
-body.poster .result{margin-top:22px; width:640px}
+body.poster .brand{font-size:26px; margin-bottom:16px}
+body.poster h1{font-size:94px}
+body.poster .year{font-size:42px}
+body.poster .lead{font-size:28px; max-width:700px; margin-top:12px}
+body.poster .globe-wrap{width:590px; margin-top:16px}
+body.poster .result{margin-top:20px; width:640px}
 body.poster .note{min-height:150px; padding:26px 32px}
-body.poster .note p{font-size:33px}
+body.poster .note p{font-size:32px}
 body.poster .actions,
 body.poster .footer,
 body.poster .share{display:none}
 body.poster .poster-foot{display:block}
+body.poster .globe-btn{cursor:default}
 
 /* Режим превью ссылки: 1200 × 630 */
 body.og{width:1200px; height:630px; overflow:hidden}
-body.og .santa-fly{animation-play-state:paused; animation-delay:-8s}
-body.og .santa-bob{animation:none}
 body.og .page{
   max-width:none; height:100%;
   display:flex; flex-direction:row; align-items:center; justify-content:center;
-  gap:52px; padding:40px 70px; text-align:left;
+  gap:50px; padding:40px 70px; text-align:left;
 }
 body.og .intro{max-width:560px; text-align:left}
 body.og .brand{font-size:24px; margin-bottom:16px}
 body.og h1{font-size:88px}
 body.og .year{font-size:42px; margin-top:10px}
 body.og .lead{font-size:27px; max-width:540px; margin:14px 0 0}
-body.og .globe-wrap{width:390px; margin:0; padding-bottom:76px; flex:none}
+body.og .globe-wrap{width:440px; margin:0; flex:none}
 body.og .note,
 body.og .actions,
 body.og .footer,
 body.og .poster-foot{display:none}
 
 @media (prefers-reduced-motion:reduce){
-  .sky-snow span,.santa-bob,.star,.santa-fly{animation:none}
-  .sky-snow span{top:var(--top,10vh)}
+  .sky-snow span{animation:none; top:var(--top,10vh)}
   .orb-shake .globe{animation:none}
   .note p.is-new{animation:none}
 }
@@ -359,114 +287,13 @@ body.og .poster-foot{display:none}
   <div class="globe-wrap">
     <button class="globe-btn" id="orbBtn" type="button" aria-label="Потрясти шар предсказаний">
       <span class="globe" id="globe" aria-hidden="true">
-        <svg class="scene" viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-          <defs>
-            <clipPath id="globeClip"><circle cx="200" cy="200" r="200"/></clipPath>
-            <radialGradient id="skyGrad" cx="50%" cy="32%" r="78%">
-              <stop offset="0%" stop-color="#235a8f"/>
-              <stop offset="55%" stop-color="#0d3158"/>
-              <stop offset="100%" stop-color="#04152a"/>
-            </radialGradient>
-            <radialGradient id="moonGlow" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stop-color="#fff2c4" stop-opacity=".7"/>
-              <stop offset="100%" stop-color="#fff2c4" stop-opacity="0"/>
-            </radialGradient>
-            <radialGradient id="moonGrad" cx="38%" cy="35%" r="72%">
-              <stop offset="0%" stop-color="#fffbe9"/>
-              <stop offset="58%" stop-color="#f4e3b1"/>
-              <stop offset="100%" stop-color="#d7b76e"/>
-            </radialGradient>
-            <linearGradient id="snowGrad" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#f4fbff"/>
-              <stop offset="100%" stop-color="#b9dcf3"/>
-            </linearGradient>
-            <linearGradient id="snowBackGrad" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#effaff"/>
-              <stop offset="100%" stop-color="#a5cfed"/>
-            </linearGradient>
-            <linearGradient id="snowFrontGrad" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#ffffff"/>
-              <stop offset="100%" stop-color="#cbe7f8"/>
-            </linearGradient>
-            <symbol id="pine" viewBox="0 0 60 160">
-              <path fill="currentColor" d="M30 0 L42 32 L36 32 L48 62 L41 62 L55 96 L43 96 L58 128 L36 128 L36 160 L24 160 L24 128 L2 128 L17 96 L5 96 L19 62 L12 62 L24 32 L18 32 Z"/>
-              <path fill="none" stroke="#d4efff" stroke-width="1.5" stroke-linecap="round" d="M30 4 L25 26 M30 4 L35 26 M21 38 L16 56 M21 38 L27 56 M12 68 L8 88 M12 68 L20 88 M6 102 L4 120 M6 102 L16 120 M21 132 L16 150 M21 132 L27 150" opacity=".62"/>
-              <path fill="#e8f6ff" d="M30 0 L35.5 14 L30 10 L24.5 14 Z" opacity=".95"/>
-            </symbol>
-            <symbol id="deer" viewBox="0 0 100 110" overflow="visible">
-              <path fill="currentColor" d="M22 64 C16 58 18 50 28 48 C38 46 50 46 58 50 C64 53 68 57 72 62 C78 66 82 70 86 74 L92 80 C94 84 92 88 88 88 L78 86 C74 84 72 80 70 76 L62 72 L38 74 C30 76 24 74 20 70 Z"/>
-              <path fill="currentColor" d="M72 62 C70 52 72 42 76 32 C78 26 84 24 88 28 C92 32 90 38 86 40 C84 48 82 56 80 64 Z"/>
-              <path fill="currentColor" d="M88 28 L94 18 L98 30 Z"/>
-              <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M86 26 C84 16 80 10 74 6 M86 18 L78 14 M86 22 L94 14 M88 12 L96 6"/>
-              <path fill="currentColor" d="M34 72 L16 94 L12 98 L18 96 L42 78 Z"/>
-              <path fill="currentColor" d="M48 74 L34 100 L30 104 L36 102 L56 80 Z"/>
-              <path fill="currentColor" d="M70 78 L88 98 L92 102 L86 102 L66 84 Z"/>
-              <path fill="currentColor" d="M78 82 L96 100 L100 104 L94 104 L74 88 Z"/>
-              <path fill="currentColor" d="M16 58 L4 52 L8 64 Z"/>
-            </symbol>
-            <g id="santaSleigh">
-              <path d="M18 80 Q26 60 50 57 L104 55 Q118 55 124 65 L118 78 Q70 88 26 86 Z"/>
-              <path d="M22 80 Q12 68 22 58 L30 60 Q24 68 28 78 Z"/>
-              <path d="M8 98 Q26 106 62 104 L112 102 Q124 102 128 94 Q130 106 118 110 L60 112 Q26 112 8 104 Z"/>
-              <path d="M38 86 L40 100 L46 100 L44 86 Z M88 82 L90 98 L96 98 L94 82 Z"/>
-              <path d="M30 36 Q24 22 40 18 Q56 16 60 32 Q62 48 48 54 Q36 56 30 46 Z"/>
-              <path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" d="M40 18 Q44 12 50 18"/>
-              <path d="M56 76 Q50 56 64 46 Q78 38 90 48 Q98 56 96 74 Z"/>
-              <circle cx="80" cy="32" r="10"/>
-              <path d="M70 28 Q76 12 88 14 Q100 16 104 24 Q96 24 90 32 Z"/>
-              <circle cx="106" cy="24" r="4"/>
-              <path d="M72 36 Q76 50 84 50 Q92 46 90 34 Z"/>
-              <path d="M84 52 Q96 52 102 60 L98 64 Q90 60 84 60 Z"/>
-              <path fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" d="M100 58 Q155 42 210 32 M102 62 Q170 50 280 28"/>
-              <use href="#deer" x="130" y="2" width="100" height="110"/>
-              <use href="#deer" x="200" y="-4" width="100" height="110"/>
-              <circle cx="14" cy="70" r="3" fill="#f6cf8b"/>
-              <circle cx="50" cy="54" r="2" fill="#f6cf8b" opacity=".8"/>
-              <circle cx="2" cy="56" r="1.5" fill="#f6cf8b" opacity=".65"/>
-              <circle cx="34" cy="44" r="1.2" fill="#f6cf8b" opacity=".5"/>
-            </g>
-          </defs>
-          <g clip-path="url(#globeClip)">
-            <rect width="400" height="400" fill="url(#skyGrad)"/>
-            <circle cx="300" cy="90" r="78" fill="url(#moonGlow)" opacity=".75"/>
-            <circle cx="300" cy="90" r="38" fill="url(#moonGrad)"/>
-            <g id="starsInside"></g>
-            <g id="farForest"></g>
-            <g class="santa-fly" id="santaFly">
-              <g class="santa-bob">
-                <g transform="scale(.62)">
-                  <use href="#santaSleigh"/>
-                </g>
-              </g>
-            </g>
-            <g id="nearForest"></g>
-            <path d="M0 326 C70 310 130 322 200 316 C270 310 330 324 400 312 L400 400 L0 400 Z" fill="url(#snowGrad)"/>
-            <path d="M0 350 C90 334 160 346 240 340 C310 334 360 346 400 338 L400 400 L0 400 Z" fill="#eefaff" opacity=".92"/>
-            <g id="cabin">
-              <path d="M92 336 L118 316 L144 336 L144 356 L92 356 Z" fill="#0a2238"/>
-              <path d="M86 337 L118 313 L150 337 L146 340 L118 320 L90 340 Z" fill="#eaf7ff" opacity=".92"/>
-              <rect x="124" y="338" width="10" height="11" rx="1" fill="#f5c56b"/>
-              <circle cx="129" cy="343" r="16" fill="#f5c56b" opacity=".16"/>
-            </g>
-          </g>
-        </svg>
+        <picture class="globe-pic">
+          <source srcset="../assets/shar-globe.webp" type="image/webp">
+          <img class="globe-img" src="../assets/shar-globe.png" alt="" draggable="false">
+        </picture>
         <canvas class="snow-canvas" id="snowCanvas" aria-hidden="true"></canvas>
-        <span class="glass" aria-hidden="true"></span>
       </span>
     </button>
-
-    <div class="stand" aria-hidden="true">
-      <span class="stand__top"></span>
-      <span class="stand__stem"></span>
-      <span class="stand__base"></span>
-    </div>
-
-    <svg class="snow-back" viewBox="0 0 600 120" preserveAspectRatio="none" aria-hidden="true">
-      <path d="M0 120 C70 120 90 92 170 74 C250 56 350 56 430 74 C510 92 530 120 600 120 Z"/>
-    </svg>
-    <svg class="snow-front" viewBox="0 0 600 90" preserveAspectRatio="none" aria-hidden="true">
-      <path d="M0 90 C60 90 90 72 170 58 C250 44 350 44 430 58 C510 72 540 90 600 90 Z"/>
-    </svg>
   </div>
 
   <div class="result">
@@ -493,88 +320,43 @@ body.og .poster-foot{display:none}
 <script>
 (function(){
   var predictions = [
-    'В 2027 году клиенты найдут вас быстрее, чем вы успеете допить кофе.',
-    'Ваш сайт перестанет стесняться и наконец покажет цену.',
-    'Вас ждёт заявка. Неожиданно, приятно и очень вовремя.',
-    'В 2027-м слово «лендинг» перестанет вас пугать.',
-    'Год подходит для того, чтобы вынести кнопку «Записаться» на первый экран.',
-    'Кто-то скажет вам «спасибо» за сайт. Возможно, даже клиент.',
-    'Вашему бизнесу предстоит апгрейд. Начните с заголовка.',
-    'В 2027 году вы получите знак свыше. Скорее всего, он придёт в сообщения.',
-    'Хороший год для новых клиентов и старых добрых цен.',
-    'В 2027-м вы перестанете говорить «у меня и так есть ВК». И, о чудо, появится сайт.',
-    'Вас ждёт удача. Только не потеряйте её среди 47 открытых вкладок.',
-    'В 2027-м вы услышите: «Я нашёл вас в интернете». И это будет приятно.',
-    'Вам перестанет быть неловко давать ссылку на свой сайт.',
-    'Вас ждёт неожиданная прибыль. Возможно, потому что кто-то нажмёт кнопку.',
-    'Ваша заявка придёт сама. Но сайт всё же лучше сделать заранее.',
-    'В 2027 году вы наконец-то поймёте, что «красиво» и «продаёт» – не одно и то же.',
-    'Год сулит много общения. Часть будет начинаться со слов: «Здравствуйте, сколько стоит?»',
-    'В 2027-м ваша страница «Услуги» перестанет быть списком из 40 пунктов.',
-    'Вас ждёт маленькая победа: вы найдёте кнопку на своём сайте с первого раза.',
-    'Прогноз: клиенты будут возвращаться. Особенно если у них будет куда нажать.',
-    'В 2027 году звёзды советуют не ждать понедельника. Начните с одной ссылки.',
-    'Вас ждёт вдохновение. Возможно, даже в 2 часа ночи. Запишите, пока не ушло.',
-    'В 2027-м ваш конкурент захочет сделать сайт. Вы уже будете готовы.',
-    'Год подходит для экспериментов. Например, для сайта, который не стыдно показать маме.',
-    'В 2027 году вас ждёт большой успех. Возможно, он начнётся с одной кнопки.',
-    'Вам предстоит важный разговор. Он начнётся с фразы: «Нам нужен сайт».',
-    'В 2027 году ваш бизнес станет заметнее. Особенно если вы ему в этом поможете.',
-    'Звёзды обещают рост. Если не цен, то возможностей.',
-    'В 2027-м вам перестанут сниться несохранённые макеты.',
-    'Год сулит большую любовь. К своему делу. И к сайту.'
+    'В 2027 году вы наконец выспитесь. Даже если для этого придётся лечь спать.',
+    'Вас ждёт очень вкусный год: как минимум один торт точно по плану.',
+    'В 2027-м удача будет ходить за вами по пятам. Иногда – прямо в булочную.',
+    'В новом году вы найдёте вторую пару носков, которую искали с прошлой зимы.',
+    'Вас ждёт путешествие. Пусть даже до ближайшей кофейни – настроение будет курортным.',
+    'В 2027 году ваши любимые люди станут ещё ближе. Некоторые – буквально: приедут в гости.',
+    'Звёзды обещают много поводов для смеха. Хотя бы один из них – ваш собственный.',
+    'В новом году вы станете чуточку мудрее. Совсем чуть-чуть – но это тоже считается.',
+    'В 2027-м вы получите подарок, который давно хотели, но не говорили вслух.',
+    'Вас ждёт год, когда всё сложится. Если не сразу, то к концу – обязательно.',
+    'В новом году ваш кот (или другой пушистый начальник) будет спать на вашей подушке. И это к удаче.',
+    'В 2027 году вам перестанет казаться, что все всё успевают. Вы тоже успеете. И ещё отдохнёте.',
+    'Вас ждёт неожиданная радость в тот день, когда она будет особенно нужна.',
+    'В 2027-м вы приготовите что-то новое. И, скорее всего, это будет съедобно!',
+    'В новом году вы найдёте хорошего друга. Возможно, он уже сидит рядом.',
+    'Вас ждёт год спокойствия. Ну, почти: жизнь будет интересной, но без лишней драмы.',
+    'В 2027 году сбудется одно маленькое желание, о котором вы забыли. Приятный сюрприз.',
+    'В новом году вы будете чаще говорить «да» хорошему и «нет» – скучному.',
+    'Вас ждёт прекрасный сон, после которого захочется свернуть горы. Или хотя бы гору посуды.',
+    'В 2027-м удача постучится в дверь. Если не услышите – она постучит ещё раз, погромче.',
+    'В новом году вы увидите самый красивый закат. Сфотографировать не получится – зато запомните.',
+    'Вас ждёт приятная новость в сообщениях. Не от банка. Обещаем.',
+    'В 2027 году у вас появится любимая вещь, которую вы будете носить каждый день.',
+    'В новом году вы поймёте, что счастье – в мелочах. А ещё в мороженом.',
+    'Вас ждёт уютный вечер с любимым фильмом. И, что важно, никто не будет дёргать.',
+    'В 2027-м вы удивите себя: сделаете то, на что давно не решались. И останетесь собой довольны.',
+    'В новом году вас поддержат в самый нужный момент. Возможно, даже словом. Или пирожком.',
+    'Вас ждёт много хороших совпадений. Особенно с номером вагона и местом у окна.',
+    'В 2027 году звёзды советуют больше улыбаться. Они это любят.',
+    'В новом году вы наконец-то услышите: «А пойдём сегодня никуда не пойдём». И согласитесь.'
   ];
 
   var posterMode = document.body.classList.contains('poster');
-  var ogMode = document.body.classList.contains('og');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-  var NS = 'http://www.w3.org/2000/svg';
-  function addTree(parent, x, baseY, scale, color, opacity) {
-    var use = document.createElementNS(NS, 'use');
-    use.setAttribute('href', '#pine');
-    use.setAttribute('transform', 'translate(' + (x - 30 * scale).toFixed(2) + ' ' + (baseY - 160 * scale).toFixed(2) + ') scale(' + scale.toFixed(3) + ')');
-    use.style.color = color;
-    use.setAttribute('opacity', opacity);
-    parent.appendChild(use);
-  }
   var seed = 2027;
   function rnd() { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; }
-
-  // Звёзды в шаре
-  var starsInside = document.getElementById('starsInside');
-  for (var s = 0; s < 26; s++) {
-    var c = document.createElementNS(NS, 'circle');
-    c.setAttribute('cx', (rnd() * 380 + 10).toFixed(1));
-    c.setAttribute('cy', (rnd() * 190 + 8).toFixed(1));
-    c.setAttribute('r', (rnd() * 1.4 + 0.5).toFixed(2));
-    c.setAttribute('class', 'star');
-    c.style.animationDelay = (rnd() * 4).toFixed(2) + 's';
-    c.style.animationDuration = (3 + rnd() * 3).toFixed(2) + 's';
-    starsInside.appendChild(c);
-  }
-
-  // Дальний лес
-  var farForest = document.getElementById('farForest');
-  for (var i = 0; i < 20; i++) {
-    var fx = -18 + i * 22 + rnd() * 10;
-    var fb = 318 + rnd() * 12;
-    var fs = 0.34 + rnd() * 0.28;
-    addTree(farForest, fx, fb, fs, '#2b5c80', (0.45 + rnd() * 0.18).toFixed(2));
-  }
-
-  // Ближний лес
-  var nearForest = document.getElementById('nearForest');
-  var nearTrees = [
-    [8, 356, 0.78], [48, 366, 1.02], [92, 350, 0.68], [158, 366, 0.95],
-    [202, 352, 0.62], [242, 368, 1.02], [286, 360, 0.8], [330, 370, 1.06],
-    [372, 358, 0.82], [402, 372, 1.12]
-  ];
-  for (var j = 0; j < nearTrees.length; j++) {
-    addTree(nearForest, nearTrees[j][0], nearTrees[j][1], nearTrees[j][2], '#061a2d', 1);
-  }
-  // Два больших дерева по краям для глубины
-  addTree(nearForest, -10, 392, 1.35, '#041322', 1);
-  addTree(nearForest, 414, 394, 1.4, '#041322', 1);
 
   // Снег на странице
   var skySnow = document.getElementById('skySnow');
@@ -592,13 +374,11 @@ body.og .poster-foot{display:none}
     skySnow.appendChild(flake);
   }
 
-  // Внутренний снег на canvas
-  var globe = document.getElementById('globe');
+  // Внутренний снег на canvas: только в стеклянной части шара (до подставки)
   var canvas = document.getElementById('snowCanvas');
   var ctx = canvas.getContext('2d');
-  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
   var particles = [];
-  var w = 0, h = 0, dpr = 1;
+  var w = 0, h = 0, dpr = 1, rafId = null;
   var sprite = document.createElement('canvas');
   var sp = sprite.getContext('2d');
   sprite.width = 64; sprite.height = 64;
@@ -609,15 +389,21 @@ body.og .poster-foot{display:none}
   sg.addColorStop(1, 'rgba(220,240,255,0)');
   sp.fillStyle = sg; sp.fillRect(0, 0, 64, 64);
 
+  function circle() {
+    return { cx: w / 2, cy: h * 0.5625, R: w * 0.48, ground: h - 8 };
+  }
   function makeParticles() {
     particles = [];
-    var count = Math.max(52, Math.min(96, Math.round(w * 0.27)));
+    var count = Math.max(48, Math.min(96, Math.round(w * 0.26)));
+    var c = circle();
     for (var i = 0; i < count; i++) {
+      var ang = Math.random() * Math.PI * 2;
+      var rad = Math.sqrt(Math.random()) * c.R * 0.92;
       var large = Math.random() < 0.12;
       var r = large ? (Math.random() * 2.6 + 2.8) : (Math.random() * 1.5 + 0.9);
       particles.push({
-        x: Math.random() * w,
-        y: Math.random() * h * 0.8,
+        x: c.cx + Math.cos(ang) * rad,
+        y: c.cy + Math.sin(ang) * rad,
         r: r,
         vx: 0,
         vy: 8 + Math.random() * 18,
@@ -631,7 +417,7 @@ body.og .poster-foot{display:none}
     }
   }
   function resizeCanvas() {
-    var rect = globe.getBoundingClientRect();
+    var rect = canvas.getBoundingClientRect();
     if (rect.width < 10) return;
     dpr = Math.min(2, window.devicePixelRatio || 1);
     w = rect.width; h = rect.height;
@@ -643,8 +429,7 @@ body.og .poster-foot{display:none}
   }
   function drawSnow(dt, once) {
     ctx.clearRect(0, 0, w, h);
-    var cx = w / 2, cy = h / 2, R = w / 2;
-    var ground = h * 0.8;
+    var c = circle();
     var t = performance.now() / 1000;
     for (var i = 0; i < particles.length; i++) {
       var p = particles[i];
@@ -661,19 +446,18 @@ body.og .poster-foot{display:none}
         }
         p.x += p.vx * dt;
         p.y += p.vy * dt;
-        // Не вылетать за круг: мягко отталкиваем от стенки
-        var dx = p.x - cx, dy = p.y - cy;
+        var dx = p.x - c.cx, dy = p.y - c.cy;
         var d = Math.sqrt(dx * dx + dy * dy);
-        var lim = R - p.r * 2.2;
+        var lim = c.R - p.r * 2.2;
         if (d > lim) {
           var nx = dx / d, ny = dy / d;
-          p.x = cx + nx * lim;
-          p.y = cy + ny * lim;
+          p.x = c.cx + nx * lim;
+          p.y = c.cy + ny * lim;
           var dot = p.vx * nx + p.vy * ny;
           if (dot > 0) { p.vx -= 1.7 * dot * nx; p.vy -= 1.7 * dot * ny; }
         }
-        if (p.y > ground + p.r) {
-          p.x = Math.random() * w;
+        if (p.y > c.ground + p.r) {
+          p.x = c.cx + (Math.random() * 2 - 1) * c.R * 0.85;
           p.y = -p.r * 2;
           p.burst = 0;
           p.vx = Math.sin(t * p.sway + p.phase) * p.drift;
@@ -689,10 +473,10 @@ body.og .poster-foot{display:none}
     ctx.globalAlpha = 1;
   }
   function scatterSnow() {
-    var cx = w / 2, cy = h / 2;
+    var c = circle();
     for (var i = 0; i < particles.length; i++) {
       var p = particles[i];
-      var dx = p.x - cx, dy = p.y - cy;
+      var dx = p.x - c.cx, dy = p.y - c.cy;
       var d = Math.sqrt(dx * dx + dy * dy) || 1;
       var push = 110 + Math.random() * 170;
       p.vx = (dx / d) * push + (Math.random() * 230 - 115);
@@ -705,7 +489,16 @@ body.og .poster-foot{display:none}
     var dt = Math.min(0.05, (now - last) / 1000);
     last = now;
     drawSnow(dt, false);
-    requestAnimationFrame(frame);
+    rafId = requestAnimationFrame(frame);
+  }
+  function startLoop() {
+    if (rafId === null && !reduce.matches) {
+      last = performance.now();
+      rafId = requestAnimationFrame(frame);
+    }
+  }
+  function stopLoop() {
+    if (rafId !== null) { cancelAnimationFrame(rafId); rafId = null; }
   }
 
   // Управление
@@ -783,17 +576,19 @@ body.og .poster-foot{display:none}
   });
 
   if (posterMode) {
-    textEl.textContent = 'В 2027 году клиенты найдут вас быстрее, чем вы успеете допить кофе.';
+    textEl.textContent = 'Вас ждёт очень вкусный год: как минимум один торт точно по плану.';
     note.classList.remove('is-empty');
   }
 
   resizeCanvas();
   window.addEventListener('resize', resizeCanvas);
-  if (!reduce.matches) requestAnimationFrame(frame);
-  reduce.addEventListener && reduce.addEventListener('change', function () {
-    resizeCanvas();
-    if (!reduce.matches && !busy) { last = performance.now(); requestAnimationFrame(frame); }
-  });
+  if (reduce.matches) drawSnow(0, true); else startLoop();
+  if (reduce.addEventListener) {
+    reduce.addEventListener('change', function () {
+      if (reduce.matches) { stopLoop(); drawSnow(0, true); }
+      else { resizeCanvas(); startLoop(); }
+    });
+  }
 })();
 </script>
 </body>
