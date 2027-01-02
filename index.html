@@ -2852,6 +2852,9 @@ footer{color:var(--ink-3)}
   var cfg = window.VITRINA_CHAT || {};
   var endpoint = String(cfg.endpoint || "").replace(/\/+$/, "");
   if (!endpoint || document.querySelector(".vchat")) return;
+  function goal(name) {
+    if (typeof window.ym === "function") window.ym(116897558, "reachGoal", name);
+  }
   var greeting =
     cfg.greeting ||
     "Здравствуйте! Я помощник Снежанны. Она делает сайты для малого бизнеса и бесплатно собирает демо по вашему описанию. Спросите про цены или работы – отвечу и помогу с заявкой.";
@@ -2947,7 +2950,7 @@ footer{color:var(--ink-3)}
     }
   }
 
-  launcher.addEventListener("click", function () { setOpen(true, true); });
+  launcher.addEventListener("click", function () { goal("ym-open-chat"); setOpen(true, true); });
   closeBtn.addEventListener("click", function () { setOpen(false); launcher.focus(); });
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape" && opened) { setOpen(false); launcher.focus(); }
@@ -3036,6 +3039,7 @@ footer{color:var(--ink-3)}
   async function sendMessage(raw) {
     var text = String(raw || "").trim().slice(0, 800);
     if (!text || busy) return;
+    goal("ym-send-message");
     addMsg("user", text);
     input.value = "";
     autoGrow();
@@ -3094,6 +3098,7 @@ footer{color:var(--ink-3)}
       scrollBottom();
       return;
     }
+    goal("ym-open-leadform");
     var card = document.createElement("form");
     card.className = "vchat-leadform";
     card.autocomplete = "off";
@@ -3135,6 +3140,7 @@ footer{color:var(--ink-3)}
         });
         var data = await res.json().catch(function () { return {}; });
         if (res.ok && data && data.ok) {
+          goal("ym-submit-leadform");
           card.remove();
           addMsg("bot", "Спасибо! Заявка передана – Снежанна ответит в течение дня.");
           return;
@@ -3156,5 +3162,6 @@ footer{color:var(--ink-3)}
 })();
 
 </script>
+<script src="/assets/metrika-events.js" defer></script>
 </body>
 </html>
