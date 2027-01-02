@@ -57,10 +57,14 @@
       reach("demo_click", { demo: first });
     }
 
-    if (host === "t.me" || host === "telegram.me") {
+    var isTelegram = host === "t.me" || host === "telegram.me";
+    var isVk = host === "vk.com" || host === "vk.ru";
+    var isShare = first === "share" || first === "share.php";
+
+    if (isTelegram && !isShare) {
       reach("telegram_click");
       reach("ym-contact-constractor");
-    } else if (host === "vk.com" || host === "vk.ru") {
+    } else if (isVk && !isShare) {
       reach("vk_click");
       reach("ym-contact-constractor");
     }
